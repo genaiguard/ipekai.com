@@ -239,7 +239,7 @@
         .panel-lede { margin: 0; max-width: 780px; font-size: 18px; line-height: 1.55; color: var(--text); }
 
         /* ---------------- products ---------------- */
-        .works { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+        .works { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
         .work {
             position: relative;
             background: var(--glass);
@@ -251,6 +251,9 @@
             transition: transform .4s var(--ease-out), box-shadow .4s var(--ease-out);
         }
         .work:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
+        .work { display: flex; flex-direction: column; }
+        .work-body { flex: 1; display: flex; flex-direction: column; }
+        .work-links { margin-top: auto; }
         .work-preview {
             position: relative;
             display: block;
@@ -625,12 +628,12 @@
 
                     <!-- PaidOrNot (formerly Affiliate Link Detector) -->
                     <article class="work">
-                        <a class="work-preview work-preview--fit" href="affiliate-link-detector.html" tabindex="-1" style="--tint:linear-gradient(rgb(241,236,224),rgb(223,215,197))">
+                        <a class="work-preview work-preview--fit" href="/paidornot/" tabindex="-1" style="--tint:linear-gradient(rgb(241,236,224),rgb(223,215,197))">
                             <img src="paidornot-card-2.webp" width="2560" height="1280" alt="PaidOrNot - who gets paid on this page? 13 paid links on this page, paid next to not paid" loading="lazy">
                         </a>
                         <div class="work-body">
                             <div class="work-head">
-                                <h3 class="work-title"><a href="affiliate-link-detector.html">PaidOrNot</a></h3>
+                                <h3 class="work-title"><a href="/paidornot/">PaidOrNot</a></h3>
                                 <span class="pill"><i></i>Live</span>
                             </div>
                             <p class="work-desc">Who gets paid when you click? A free Chrome extension that shows which links on a page are affiliate links, who is credited, and whether the page discloses it. Formerly Affiliate Link Detector.</p>
@@ -647,21 +650,21 @@
                             <details class="note feat guides">
                                 <summary>guides.txt</summary>
                                 <ul>
-                                    <li><a href="/guides/how-to-tell-if-a-link-is-an-affiliate-link/">How to tell if a link is an affiliate link</a></li>
-                                    <li><a href="/guides/are-short-links-affiliate-links/">Are amzn.to and other short links affiliate links?</a></li>
-                                    <li><a href="/guides/affiliate-link-vs-referral-link/">Affiliate link vs referral link</a></li>
-                                    <li><a href="/guides/remove-affiliate-tag-from-link/">How to remove the affiliate tag from an Amazon link</a></li>
-                                    <li><a href="/guides/we-may-earn-a-commission-meaning/">What "we may earn a commission" means</a></li>
-                                    <li><a href="/guides/does-an-affiliate-link-cost-more/">Does an affiliate link cost more?</a></li>
-                                    <li><a href="/guides/are-best-of-lists-paid/">Are "best of" lists paid?</a></li>
-                                    <li><a href="/guides/review-sites-without-affiliate-links/">Review sites without affiliate links</a></li>
-                                    <li><a href="/guides/who-gets-credit-when-you-buy/">How to make sure a creator gets credit for your purchase</a></li>
-                                    <li><a href="/guides/coupon-extensions-and-affiliate-links/">Do coupon extensions replace affiliate links?</a></li>
-                                    <li><a href="/guides/which-extension-adds-affiliate-tags/">Which extension adds affiliate tags?</a></li>
-                                    <li><a href="/guides/affiliate-link-checker-extensions/">Affiliate link checker extensions</a></li>
+                                    <li><a href="/paidornot/how-to-tell-if-a-link-is-an-affiliate-link/">How to tell if a link is an affiliate link</a></li>
+                                    <li><a href="/paidornot/are-short-links-affiliate-links/">Are amzn.to and other short links affiliate links?</a></li>
+                                    <li><a href="/paidornot/affiliate-link-vs-referral-link/">Affiliate link vs referral link</a></li>
+                                    <li><a href="/paidornot/remove-affiliate-tag-from-link/">How to remove the affiliate tag from an Amazon link</a></li>
+                                    <li><a href="/paidornot/we-may-earn-a-commission-meaning/">What "we may earn a commission" means</a></li>
+                                    <li><a href="/paidornot/does-an-affiliate-link-cost-more/">Does an affiliate link cost more?</a></li>
+                                    <li><a href="/paidornot/are-best-of-lists-paid/">Are "best of" lists paid?</a></li>
+                                    <li><a href="/paidornot/review-sites-without-affiliate-links/">Review sites without affiliate links</a></li>
+                                    <li><a href="/paidornot/who-gets-credit-when-you-buy/">How to make sure a creator gets credit for your purchase</a></li>
+                                    <li><a href="/paidornot/coupon-extensions-and-affiliate-links/">Do coupon extensions replace affiliate links?</a></li>
+                                    <li><a href="/paidornot/which-extension-adds-affiliate-tags/">Which extension adds affiliate tags?</a></li>
+                                    <li><a href="/paidornot/affiliate-link-checker-extensions/">Affiliate link checker extensions</a></li>
                                 </ul>
                             </details>
-                            <div class="work-links"><a href="affiliate-link-detector.html">Learn more →</a><a href="guides/">All 12 guides →</a></div>
+                            <div class="work-links"><a href="/paidornot/">Learn more →</a><a href="/paidornot/guides/">All 12 guides →</a></div>
                         </div>
                     </article>
 
@@ -758,7 +761,7 @@
                     <div class="notes">
                         <div class="note">
                             <p class="note-name">products.txt</p>
-                            <p><a href="https://www.taglogger.com" target="_blank" rel="noopener">TagLogger</a>, <a href="https://www.webmonitor.fyi" target="_blank" rel="noopener">WebMonitor</a>, <a href="https://www.storyincolor.com" target="_blank" rel="noopener">StoryInColor</a>, <a href="inbox-transaction-viewer/">Inbox Transaction Viewer</a>, <a href="affiliate-link-detector.html">PaidOrNot</a>, <a href="/cleanlot/">CleanLot</a>.</p>
+                            <p><a href="https://www.taglogger.com" target="_blank" rel="noopener">TagLogger</a>, <a href="https://www.webmonitor.fyi" target="_blank" rel="noopener">WebMonitor</a>, <a href="https://www.storyincolor.com" target="_blank" rel="noopener">StoryInColor</a>, <a href="inbox-transaction-viewer/">Inbox Transaction Viewer</a>, <a href="/paidornot/">PaidOrNot</a>, <a href="/cleanlot/">CleanLot</a>.</p>
                         </div>
                         <div class="note">
                             <p class="note-name">past.txt</p>
@@ -970,7 +973,7 @@
                 { g: 'webmonitor', name: '@webmonitor', href: 'https://www.webmonitor.fyi' },
                 { g: 'storyincolor', name: '@storyincolor', href: 'https://www.storyincolor.com' },
                 { g: 'inbox', name: '@inbox-transaction-viewer', href: 'inbox-transaction-viewer/' },
-                { g: 'paidornot', name: '@paidornot', href: 'affiliate-link-detector.html' },
+                { g: 'paidornot', name: '@paidornot', href: '/paidornot/' },
                 { g: 'cleanlot', name: '@cleanlot', href: '/cleanlot/' }
             ];
             var i = 0, timer = null, live = false;
