@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,:before,:after{box-sizing:border-box}
+body{margin:0;font-family:'Poppins',system-ui,sans-serif;color:#1a1a1a;line-height:1.7;-webkit-font-smoothing:antialiased;
+  background:#fff radial-gradient(circle,rgba(0,0,0,.05) 2px,transparent 1px);background-size:40px 40px}
+.site-nav{padding:1.5rem 5%;text-align:center}
+.site-nav a{font-size:2rem;font-weight:800;color:#1a1a1a;letter-spacing:-.02em;text-transform:lowercase;text-decoration:none}
+.page{max-width:760px;margin:0 auto 3rem;padding:2rem clamp(1rem,4vw,3rem);background:#fff;border-radius:1rem;
+  box-shadow:0 4px 24px rgba(0,0,0,.06)}
+h1{font-size:clamp(1.7rem,4.5vw,2.4rem);line-height:1.25;margin:.2rem 0 1rem}
+h2{font-size:1.4rem;line-height:1.3;margin:2.2rem 0 .6rem}
+h3{font-size:1.1rem;margin:1.6rem 0 .4rem}
+p,li{color:#343a40}
+a{color:#2438d6}
+a:focus-visible{outline:3px solid #97a8ff;outline-offset:2px}
+img{max-width:100%;height:auto}
+.site-foot{text-align:center;font-size:.85rem;color:#6c757d;padding:0 5% 2.5rem}
+.site-foot a{color:#6c757d}
+.cl figure{margin:1.25rem 0}
+.cl figure img{display:block;border-radius:.75rem;border:1px solid #e1e5e9}
+.cl figcaption{font-size:.9em;opacity:.8;margin-top:.4rem}
+.cl-brand{display:flex;align-items:center;gap:.8rem;margin-bottom:.4rem}
+.cl-brand img{width:56px;height:56px}
+.cl-brand span{font-weight:700;font-size:1.1rem}
+.cl-soon{display:inline-flex;padding:.55em 1em;border-radius:.5em;background:#eef0ff;color:#2a25d6;border:1px solid #c9ccff;font-weight:600}
+.cl-note{margin-top:.5rem}
+.cl-proof{border-collapse:collapse;width:100%;font-size:.95rem;margin:1rem 0}
+.cl-proof td{border-bottom:1px solid #e9ecef;padding:.45rem .2rem;vertical-align:top}
+.cl-proof td:last-child{text-align:right;font-weight:600;white-space:nowrap}
+.cl-proof tr.real td{color:#0b7a55}
+.cl-small{font-size:.9rem;color:#6c757d}
+</style>
+<title>CleanLot: Ad Blocker for Autotrader, Hide Sponsored Listings (Free Chrome Extension)</title>
+<meta name="description" content="CleanLot is a free Chrome extension that hides sponsored listings, promoted listings and ads on autotrader.com, so the sort order you chose is the order you see. No data collected.">
+<link rel="canonical" href="https://ipekai.com/cleanlot.html">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ipekai.com">
+<meta property="og:url" content="https://ipekai.com/cleanlot.html">
+<meta property="og:title" content="CleanLot: your sort order is the order you see">
+<meta property="og:description" content="Free Chrome extension that hides sponsored listings, promoted listings and ads on autotrader.com. No data collected.">
+<meta property="og:image" content="https://ipekai.com/cleanlot/screenshot-1.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="800">
+<meta property="og:image:alt" content="One test search sorted by lowest price, before and after CleanLot: a $35,725 sponsored banner on top before, the $2,995 car first after.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- SoftwareApplication. Add installUrl and sameAs once the Chrome Web Store listing is live. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "CleanLot: Ad Blocker for Autotrader - Hide Sponsored Listings",
+  "alternateName": ["CleanLot"],
+  "description": "Free Chrome extension that hides sponsored listings, promoted listings and ads on autotrader.com, so the sort order you chose is the order you see. No data collected.",
+  "url": "https://ipekai.com/cleanlot.html",
+  "applicationCategory": "BrowserApplication",
+  "applicationSubCategory": "Shopping",
+  "operatingSystem": "Chrome",
+  "softwareVersion": "1.0.0",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "Hides sponsored and promoted listings on autotrader.com",
+    "Hides display ads and the gaps they leave",
+    "Removes the Picked for You carousel from results",
+    "Blocks requests to 130+ advertising and tracking domains",
+    "Declines non-essential cookies through the site's own banner",
+    "Six shields, each with its own switch",
+    "Pause on any page to see what was hidden"
+  ],
+  "screenshot": [
+    "https://ipekai.com/cleanlot/screenshot-1.webp",
+    "https://ipekai.com/cleanlot/screenshot-2.webp",
+    "https://ipekai.com/cleanlot/screenshot-3.webp",
+    "https://ipekai.com/cleanlot/screenshot-4.webp",
+    "https://ipekai.com/cleanlot/screenshot-5.webp"
+  ],
+  "image": "https://ipekai.com/cleanlot/screenshot-1.png",
+  "publisher": { "@type": "Organization", "name": "IPEK AI", "url": "https://ipekai.com/" }
+}
+</script>
+</head>
+<body>
+<nav class="site-nav"><a href="/">IPEKAI SOLUTIONS</a></nav>
+<main class="cl page">
+
+  <header>
+    <div class="cl-brand"><img src="/cleanlot/icon-128.png" width="56" height="56" alt=""><span>CleanLot</span></div>
+    <h1>CleanLot: an ad blocker for Autotrader that keeps your sort order</h1>
+    <p>CleanLot is a free Chrome extension that hides sponsored listings, promoted listings and ads on autotrader.com, so the sort order you chose is the order you see.</p>
+    <p><span class="cl-soon">Coming soon to the Chrome Web Store</span></p>
+    <p class="cl-note">Free. No account. No data collected.</p>
+    <figure>
+      <img src="/cleanlot/screenshot-1.webp" width="1280" height="800" fetchpriority="high"
+           alt="One test search sorted by lowest price, before and after CleanLot: before, a $35,725 sponsored banner, sponsored cards and a carousel sit above the first real result; after, the $2,995 car is first.">
+    </figure>
+  </header>
+
+  <section id="why">
+    <h2>Sorted by price should mean sorted by price</h2>
+    <p>One test search, sorted "Price - Lowest", opened like this:</p>
+    <table class="cl-proof">
+      <tr><td>A sponsored dealer banner</td><td>$35,725</td></tr>
+      <tr><td>Three sponsored cards</td><td>$28,608 to $41,908</td></tr>
+      <tr><td>A "Picked for You" carousel</td><td>$20,975 to $26,092</td></tr>
+      <tr class="real"><td>Then the first real result</td><td>$2,995</td></tr>
+    </table>
+    <p>With CleanLot on, that search opened with the $2,995 car.</p>
+  </section>
+
+  <section id="what-it-hides">
+    <h2>What it hides</h2>
+    <ul>
+      <li>"Sponsored by [dealer]" cards and the sponsored dealer banner</li>
+      <li>Promoted listings: "Featured", "Recommended" and "Consider Buying New" cards, and the "Picked for You" carousel</li>
+      <li>Display ads (banners, grid cards, sidebar, footer) and the gaps they leave</li>
+      <li>Home page takeover text and paid dealer row, plus partner promos</li>
+      <li>The site's AI assistant prompts and floating button</li>
+    </ul>
+    <figure>
+      <img src="/cleanlot/screenshot-2.webp" width="1280" height="800" loading="lazy"
+           alt="A results page with each removed item outlined and labelled: Sponsored, Featured, Picked for You, Ad.">
+    </figure>
+    <h3>In the background</h3>
+    <ul>
+      <li>Blocks requests to 130+ advertising and tracking domains</li>
+      <li>Declines non-essential cookies through the site's own banner</li>
+      <li>Unticks the pre-ticked "alerts and offers" box on contact forms</li>
+    </ul>
+  </section>
+
+  <section id="switches">
+    <h2>Six shields, six switches</h2>
+    <p>Sponsored listings, Ads, Recommended carousels, Promos and upsells, Trackers, Cookie banner: each has its own switch, so you can hide sponsored listings but keep the carousels. Optional extras, off by default, hide "Similar Match" listings, "Beyond Radius" listings (extra results from outside your search distance) and footer link directories.</p>
+    <p>The toolbar icon counts what was removed on the page; the popup adds a breakdown and an all-time total. "Pause on this page" shows what was hidden.</p>
+    <figure>
+      <img src="/cleanlot/screenshot-3.webp" width="1280" height="800" loading="lazy"
+           alt="The CleanLot popup: 15 removed from this page, a breakdown by type, and six shields with switches.">
+    </figure>
+  </section>
+
+  <section id="good-to-know">
+    <h2>Good to know</h2>
+    <ul>
+      <li>Made for the US site, autotrader.com. It does not run on the .co.uk or .ca sites.</li>
+      <li>It does not change how the site ranks "relevance". It removes sponsored listings and other promotional items, so your sort is what you see.</li>
+      <li>Works with "See More Results" scrolling (tested through 300 results).</li>
+      <li>A safety check keeps real results visible if the site changes its pages.</li>
+      <li>Desktop Chrome and Chromium browsers. Light and dark themes. Free.</li>
+    </ul>
+  </section>
+
+  <section id="privacy-policy">
+    <h2 id="privacy">CleanLot privacy policy</h2>
+    <p><em>Last updated: 30 November 2026. Applies to CleanLot version 1.0.0 and later.</em></p>
+    <p>CleanLot is a browser extension that hides ads, sponsored listings and other clutter on autotrader.com. This policy explains what it does with your information. The short version: it does not collect any.</p>
+
+    <h3>What CleanLot collects</h3>
+    <p>Nothing. CleanLot has no servers, no accounts and no analytics. It does not collect, transmit, sell or share any personal information, browsing history, search queries, or the content of the pages you visit.</p>
+
+    <h3>What stays on your device</h3>
+    <p>CleanLot keeps two small pieces of information in your browser's own extension storage:</p>
+    <ul>
+      <li><strong>Your settings</strong>: which shields are switched on or off. If you use Chrome sync, Chrome may sync these settings between your own devices through your Google account. CleanLot's developer never receives them.</li>
+      <li><strong>Counters</strong>: how many ads and sponsored items were hidden, in total and for each open tab. The per-tab counter holds only numbers (no page address), is kept in memory only, and is erased when the browser closes.</li>
+    </ul>
+    <p>You can reset the counters on the extension's settings page, and removing the extension deletes everything.</p>
+
+    <h3>How it works on the page</h3>
+    <p>CleanLot runs only on autotrader.com. On those pages it:</p>
+    <ul>
+      <li>hides page elements (ads, sponsored and promoted listings, recommendation carousels, promotional banners) using style rules inside your browser;</li>
+      <li>blocks requests from autotrader.com pages to advertising and tracking services, using Chrome's built-in content-blocking system with a list that ships inside the extension;</li>
+      <li>if the option is on, clicks the site's own "opt out of non-essential cookies" button for you, and unticks pre-ticked marketing consent boxes on contact forms.</li>
+    </ul>
+    <p>All of this happens locally in your browser. CleanLot does not read or change what you type, and it never loads code from the internet.</p>
+
+    <h3>Permissions and why they are needed</h3>
+    <ul>
+      <li><strong>Access to autotrader.com</strong>: to hide ads and sponsored listings on those pages. CleanLot does not run on any other site.</li>
+      <li><strong>Block content (declarativeNetRequest)</strong>: to stop ad and tracker requests made by autotrader.com pages. The rules only apply to requests that start from autotrader.com.</li>
+      <li><strong>Storage</strong>: to remember your settings and counters on your device.</li>
+      <li><strong>Scripting</strong>: to apply the hiding rules at a level the site's own styles cannot override, and to start working in Autotrader tabs that were already open when you installed or updated CleanLot.</li>
+      <li><strong>Active tab</strong>: to show, when you open the popup, how many requests were blocked on the tab you are looking at.</li>
+    </ul>
+
+    <h3>Third parties</h3>
+    <p>CleanLot shares no data with anyone. It is not affiliated with, endorsed by, or sponsored by Autotrader, Cox Automotive or TPI Holdings. "Autotrader" is a trademark of its owner and is used only to describe the site the extension works on.</p>
+
+    <h3>Changes</h3>
+    <p>If this policy changes, the new version will be published at this address with a new date.</p>
+
+    <h3>Contact</h3>
+    <p>Questions about this policy: <a href="mailto:info@ipekai.com">info@ipekai.com</a></p>
+  </section>
+
+  <p class="cl-small">CleanLot is made by IPEK AI. Not affiliated with, endorsed by or sponsored by Autotrader or Cox Automotive.</p>
+</main>
+<footer class="site-foot"><a href="/">ipekai.com</a> &middot; <a href="#privacy">Privacy</a> &middot; <a href="mailto:info@ipekai.com">info@ipekai.com</a></footer>
+</body>
+</html>
