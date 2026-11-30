@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&amp;family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+<style>
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:600;font-display:swap;
+  src:url(/telltag/fonts/SourceSerif4-Semibold.woff2) format("woff2")}
+.tt{
+  --spruce:#17604f; --spruce-deep:#0f4539; --spruce-tint:#e6f0ec;
+  --tt-serif:"Source Serif 4","Source Serif Pro",Charter,Cambria,Georgia,serif;
+  --accent:var(--spruce);            
+}
+.tt-skip{position:absolute;left:16px;top:-80px;z-index:200;background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;
+  font:400 13px/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+.tt-skip:focus{top:16px}
+.tt:focus{outline:0}
+.tt-brand{display:flex;align-items:center;gap:12px;margin-bottom:22px;color:var(--ink)}
+.tt-brand img{width:40px;height:40px}
+.tt-brand span{font:600 26px/1 var(--tt-serif);letter-spacing:-.01em}
+.btn svg{width:16px;height:16px;flex:none}
+.page .tt-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin:28px 0 16px}
+.page a.tt-more{font:400 13px/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--label)}
+.page .tt-rollout{margin:0 0 16px;font:400 13px/1.5 var(--font-mono);letter-spacing:.02em;color:var(--grey-2)}
+.page ul.tt-facts{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;background:none;border:0;border-radius:0}
+.page .tt-facts li{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 11px;border:1px solid rgba(30,26,21,.08);
+  border-radius:999px;background:#fff;font:400 12px/1.2 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--label)}
+.page .tt-facts li::before{content:"";position:static;flex:none;width:7px;height:7px;border-radius:50%;background:var(--spruce);
+  box-shadow:0 0 0 3px rgba(23,96,79,.16)}
+.page .tt-shot{margin:36px 0 0;padding:clamp(12px,2.6vw,22px);background:var(--spruce);border-radius:var(--radius)}
+.page .tt-shot img{width:100%;border:0;border-radius:8px;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.page .tt-shot figcaption{margin-top:14px;text-align:center;color:rgba(255,255,255,.82)}
+.tt-shot--narrow{display:none}
+@media (max-width:860px){
+  .tt-shot--wide{display:none}
+  .page .tt-shot--narrow{display:block;padding-bottom:14px}
+  .page .tt-shot--narrow img{max-width:320px;margin:0 auto;border-radius:6px;
+    -webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+  .page .tt-shot--narrow figcaption{margin-top:4px}
+}
+.page .tt-kicker{counter-increment:sec;margin:84px 0 14px;font:500 13px/1.3 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--grey-2)}
+.page .tt-kicker::before{content:counter(sec,decimal-leading-zero);margin-right:14px;color:var(--accent)}
+.page .tt-kicker + h2{margin-top:0;counter-increment:none}
+.page .tt-kicker + h2::before{content:none}
+.tt-feature{margin-top:44px}
+.page .tt-feature h3{margin-top:0}
+.page .tt-note{font-size:15px;line-height:1.55;color:var(--grey)}
+.page ul.tt-legend{display:flex;flex-wrap:wrap;gap:8px 24px;margin:0 0 18px;padding:0;background:none;border:0;border-radius:0;font-size:15px}
+.page .tt-legend li{display:flex;align-items:center;gap:8px;padding:0;border:0}
+.page .tt-legend li::before{content:none}
+.tt-legend svg{width:18px;height:18px;flex:none}
+.tt-well{display:flex;justify-content:center;align-items:flex-start;margin:22px 0 0;padding:clamp(16px,3.4vw,28px);background:var(--spruce-tint);border-radius:var(--radius)}
+.tt-well img{display:block;border-radius:8px;outline:1px solid rgba(26,26,24,.16);box-shadow:0 2px 4px rgba(26,26,24,.05),0 14px 32px rgba(15,69,57,.14);background:#fff}
+.tt-well--panel img{width:320px}
+.tt-fade{-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+@media (min-width:761px){
+  .tt-feature--side{display:grid;grid-template-columns:minmax(0,1fr) 352px;gap:30px;align-items:start}
+  .tt-feature--side .tt-text{position:sticky;top:40px;padding-top:8px}
+  .tt-feature--side .tt-well{margin:0;padding:16px}
+}
+@media (max-width:640px){
+  .tt-well--rows{justify-content:flex-start;padding:14px 0 14px 14px}
+  .tt-well--rows img{border-radius:6px 0 0 6px;-webkit-mask-image:linear-gradient(90deg,#000 75%,transparent);mask-image:linear-gradient(90deg,#000 75%,transparent)}
+}
+.tt-well--setup{background:var(--surface);border:1px solid var(--line)}
+.tt-well--setup img{outline:0;box-shadow:none;border-radius:0}
+.tt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:24px 0 22px}
+.tt-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px 20px}
+.page .tt-box h3{margin:0 0 10px;font:500 12px/1.4 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--grey)}
+.page .tt-box p{margin:0;font-size:15px;line-height:1.6}
+@media (max-width:640px){.tt-grid{grid-template-columns:minmax(0,1fr)}}
+.tt-faq{margin:24px 0 0;padding:2px 26px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.tt-faq details + details{border-top:1px solid var(--line-soft)}
+.tt-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 0}
+.tt-faq summary::-webkit-details-marker{display:none}
+.page .tt-faq summary h3{margin:0;font:500 17px/1.4 var(--font-sans);letter-spacing:-.005em}
+.tt-faq summary::after{content:"";flex:none;width:8px;height:8px;border-right:1.5px solid var(--grey);border-bottom:1.5px solid var(--grey);
+  transform:translateY(-25%) rotate(45deg);transition:transform .2s var(--ease-out)}
+.tt-faq details[open] summary::after{transform:translateY(25%) rotate(-135deg)}
+.tt-faq summary:hover h3{color:var(--accent)}
+.page .tt-faq .tt-answer p{margin:0 0 18px;font-size:16px}
+.tt-end{margin-top:84px;padding:clamp(26px,5vw,42px);background:var(--spruce);border-radius:var(--radius);color:#fff}
+.page .tt-end h2{margin:0 0 12px;color:#fff;counter-increment:none}
+.page .tt-end h2::before{content:none}
+.page .tt-end p{margin:0 0 6px;color:rgba(255,255,255,.9)}
+.page .tt-end a:not(.btn){color:#fff;text-decoration-color:rgba(255,255,255,.5)}
+.page .tt-end .btn{margin-top:22px;background:#fff;color:var(--ink)!important;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.tt-end :focus-visible{outline-color:#fff}
+.page .tt-langs ul{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 22px;padding:0;background:none;border:0;border-radius:0;
+  font:400 12px/1.6 var(--font-mono);letter-spacing:.12em;text-transform:uppercase}
+.page .tt-langs li{padding:0;border:0}
+.page .tt-langs li::before{content:none}
+.page .tt-langs a{color:var(--grey-2);text-decoration:none}
+.page .tt-langs [aria-current]{color:var(--ink)}
+.page .tt-lang-note{font:400 13px/1.5 var(--font-mono);color:var(--grey-2)}
+@media (max-width:720px){
+  .page .tt-kicker{margin-top:64px}
+  .tt-end{margin-top:64px}
+  .tt-faq{padding:2px 18px}
+}
+@media (max-width:480px){
+  .page .tt-actions .btn{width:100%;justify-content:center}
+}
+</style>
+<title>Telltag privacy policy</title>
+<meta name="description" content="What the Telltag Chrome extension reads, stores and sends, and to whom; how to remove your data.">
+<link rel="canonical" href="https://ipekai.com/telltag/privacy/">
+<link rel="alternate" hreflang="en" href="https://ipekai.com/telltag/privacy/">
+<link rel="alternate" hreflang="x-default" href="https://ipekai.com/telltag/privacy/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ipekai.com">
+<meta property="og:url" content="https://ipekai.com/telltag/privacy/">
+<meta property="og:title" content="Telltag privacy policy">
+<meta property="og:description" content="What the Telltag Chrome extension reads, stores and sends, and to whom; how to remove your data.">
+<meta property="og:image" content="https://ipekai.com/telltag/img/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Telltag: know what a customer pays before you reply. The Telltag panel with an invented customer: estimated MRR €147.00, total paid €3,381.00, next renewal Dec 14, 2026.">
+<meta property="og:locale" content="en_US">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Telltag privacy policy">
+<meta name="twitter:description" content="What the Telltag Chrome extension reads, stores and sends, and to whom; how to remove your data.">
+<meta name="twitter:image" content="https://ipekai.com/telltag/img/og.png">
+<meta name="twitter:image:alt" content="Telltag: know what a customer pays before you reply. The Telltag panel with an invented customer: estimated MRR €147.00, total paid €3,381.00, next renewal Dec 14, 2026.">
+</head>
+<body class="doc-page">
+<a class="tt-skip" href="#content">Skip to content</a>
+<svg class="svg-defs" aria-hidden="true" focusable="false"><filter id="pixelate" x="-4%" y="-10%" width="108%" height="120%"><feFlood x="1" y="1" width="1" height="1"/><feComposite width="3" height="3"/><feTile result="grid"/><feComposite in="SourceGraphic" in2="grid" operator="in"/><feMorphology operator="dilate" radius="1"/></filter></svg>
+<header class="site-head">
+  <a class="brand" href="/" aria-label="IPEKAI Solutions, home"><svg class="brand-mark" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="18" height="18" rx="4.5"/><rect x="14" y="14" width="8" height="8" rx="1.5"/><path d="M14 9V5M18 9V3.5M22 9V5M14 27v4M18 27v5.5M22 27v4M9 14H5M9 18H3.5M9 22H5M27 14h4M27 18h5.5M27 22h4"/></svg><span class="brand-name">IPEKAI <span>Solutions</span></span></a>
+  <nav class="head-links" aria-label="Site"><a href="/#products" aria-current="true">Products</a><a href="/#about">About</a><a href="mailto:info@ipekai.com">Email</a></nav>
+</header>
+<aside class="doc-side" aria-label="On this page">
+  <a class="back" href="/telltag/" aria-label="Back to the Telltag page"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3 4.5 7l4 4"/></svg>Back</a>
+  <ol class="toc"></ol>
+</aside>
+<main id="content" class="tt page" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">ipekai.com</a> › <a href="/telltag/">Telltag</a></nav>
+<article>
+
+<h1>Telltag privacy policy</h1>
+<p><em>Last updated 1 December 2026. Applies to version 2.0.0 of the Chrome extension Telltag.</em></p>
+<p>Telltag is a Chrome extension for people who answer customer email in Gmail and take payments through Stripe. Beside an email from one of your customers it shows that customer's payment details from your own Stripe account, and it marks inbox rows from customers. It has no server and no account. This page says what it reads, stores and sends, and why. Its main paragraphs on what it reads, stores and sends are shown in the extension in the same words before it does anything.</p>
+<h2 id="what-it-reads">What it reads</h2>
+<p>On mail.google.com, the email addresses of senders and recipients in your inbox list and in the headers of open conversations, and your own address so it can be left out. To find your own address it reads the page title, which also contains the subject of an open conversation; the subject is discarded at once. It does not read message text.</p>
+<p>It reads nothing at all until you have agreed to this notice on the setup page, and nothing while it is paused.</p>
+<h2 id="what-it-stores-in-this-browser">What it stores in this browser</h2>
+<p>Your API key, its type and a shortened form; your settings and choices, including the other addresses you enter and which mailboxes you switched off; the result of the mail page check; a list of your customers' email addresses as salted hashes with their customer IDs; your Stripe account ID; the names of your products for up to 7 days; and how many requests were made each day for 30 days. Payment details, including which customers have a past-due or unpaid subscription, are kept in memory only and are gone when the browser closes.</p>
+<p>The key is stored encrypted. The key that decrypts it is kept by the browser for this extension, so anyone who can use or copy this browser profile can still use it.</p>
+<p>Your customer list is stored as salted hashes, not as readable addresses. The customer IDs are stored next to them.</p>
+<p>Version 1 of the extension kept your key and a list of customer names and addresses in plain text. When version 2 is installed over it, it removes them from the extension's storage. Chrome may keep old copies in the extension's storage files until it rewrites them; uninstalling the extension deletes those files.</p>
+<h2 id="what-it-sends-and-to-whom">What it sends, and to whom</h2>
+<p>Requests to api.stripe.com with your key, to download your customer list and changes to it and, when you open an email from a customer, that customer's subscriptions, payments and invoices. While you browse, addresses of people who are not your customers are not sent anywhere; Look up sends the one address you choose to Stripe. We have no server; your customer and payment data is never sent to us.</p>
+<p>The extension only reads from Stripe: it sends no request that changes anything in your Stripe account. Use a restricted key with read permissions only; the setup page lists them.</p>
+<h2 id="what-we-do-not-do">What we do not do</h2>
+<p>We do not sell or transfer your data to anyone, use it for advertising, or use it to decide on credit. The only service the extension contacts is Stripe, with your key.</p>
+<h2 id="removing-your-data">Removing your data</h2>
+<p>In the extension's settings, "Remove key and customer list" removes the key, the customer list and the payment details held in memory. "Delete all data" removes the key, the customer list, your settings and your choices from the extension's storage. Uninstalling the extension deletes its files.</p>
+<h2 id="permissions">Permissions</h2>
+<ul>
+<li>Storage: to keep the items listed above in this browser.</li>
+<li>Alarms: to update the customer list in the background while Gmail is in use.</li>
+<li>Access to api.stripe.com: to send the requests described above.</li>
+<li>Access to mail.google.com: to read the addresses described above and to show the marks and the panel.</li>
+</ul>
+<h2 id="changes-and-contact">Changes and contact</h2>
+<p>If this policy changes, the new version is published on this page with a new date.</p>
+<p>Questions: <a href="mailto:info@ipekai.com">info@ipekai.com</a></p>
+<p>Telltag is an independent product and is not affiliated with, endorsed by, or sponsored by Stripe or Google. Gmail is a trademark of Google LLC.</p>
+</article>
+</main>
+<footer class="site-foot">
+  <p><a href="/telltag/">Telltag</a> · <a href="/telltag/privacy/">Privacy policy</a> · <a href="mailto:info@ipekai.com">info@ipekai.com</a></p>
+  <p>Telltag is an independent product and is not affiliated with, endorsed by or sponsored by Stripe or Google. Stripe is a trademark of Stripe, LLC. Gmail is a trademark of Google LLC. Use of this trademark is subject to Google Permissions.</p>
+  <p>© 2024-2026 IPEK AI</p>
+</footer>
+<nav class="dock" aria-label="Sections">
+  <a class="dock-item" href="/#products" aria-current="true"><span class="dock-icon"><svg viewBox="0 0 50 50" aria-hidden="true"><path d="M4 13.5A3.5 3.5 0 0 1 7.5 10h11.2a3 3 0 0 1 2.1.9l3 3h18.7a3.5 3.5 0 0 1 3.5 3.5V38a3.5 3.5 0 0 1-3.5 3.5h-35A3.5 3.5 0 0 1 4 38z" fill="#8fbcf1"/><rect x="8" y="16" width="34" height="14" rx="2" fill="#fff"/><rect x="10" y="14" width="30" height="10" rx="2" fill="#f4f4f2"/><path class="folder-flap" d="M4 20.5A3.5 3.5 0 0 1 7.5 17h35a3.5 3.5 0 0 1 3.5 3.5V38a3.5 3.5 0 0 1-3.5 3.5h-35A3.5 3.5 0 0 1 4 38z" fill="#b6d6fb"/><path d="M4.6 21h40.8" stroke="#fff" stroke-opacity=".7" class="folder-flap"/></svg></span><span class="dock-label">products</span></a>
+  <a class="dock-item" href="/#about"><span class="dock-icon"><svg viewBox="0 0 50 50" aria-hidden="true"><rect x="3" y="3" width="44" height="44" rx="12" fill="#fff" stroke="#000" stroke-opacity=".07"/><path d="M16 11l3-2.5 3 2.5 3-2.5 3 2.5 3-2.5 3 2.5V27H16z" fill="#fbfaf5" stroke="#d8d4ca"/><path d="M19.5 15h11M19.5 18.5h11M19.5 22h7" stroke="#a7a399" stroke-width="1.3" stroke-linecap="round"/><rect x="12" y="24" width="26" height="6" rx="3" fill="#2a2d34"/><rect x="8" y="27" width="34" height="14" rx="5" fill="#ebe8e0"/><rect x="15" y="26.6" width="20" height="1.6" rx=".8" fill="#0c0d10"/><circle cx="35.5" cy="34" r="2.4" fill="#ffbf00"/></svg></span><span class="dock-label">about</span></a>
+  <a class="dock-item" href="mailto:info@ipekai.com"><span class="dock-icon"><svg viewBox="0 0 50 50" aria-hidden="true"><rect x="4" y="10" width="42" height="30" rx="5" fill="#fff3d1"/><path d="M7 14.5l18 13.5 18-13.5" fill="none" stroke="#e0ad45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="34" y="14" width="8" height="9.5" rx="1.2" fill="#ff8a65"/><path d="M35.5 16.5h5M35.5 19h5" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/></svg></span><span class="dock-label">contact</span></a>
+</nav>
+</body>
+</html>

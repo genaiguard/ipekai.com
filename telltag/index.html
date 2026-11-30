@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&amp;family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+<link rel="preload" href="/telltag/fonts/SourceSerif4-Semibold.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:600;font-display:swap;
+  src:url(/telltag/fonts/SourceSerif4-Semibold.woff2) format("woff2")}
+.tt{
+  --spruce:#17604f; --spruce-deep:#0f4539; --spruce-tint:#e6f0ec;
+  --tt-serif:"Source Serif 4","Source Serif Pro",Charter,Cambria,Georgia,serif;
+  --accent:var(--spruce);            
+}
+.tt-skip{position:absolute;left:16px;top:-80px;z-index:200;background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;
+  font:400 13px/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+.tt-skip:focus{top:16px}
+.tt:focus{outline:0}
+.tt-brand{display:flex;align-items:center;gap:12px;margin-bottom:22px;color:var(--ink)}
+.tt-brand img{width:40px;height:40px}
+.tt-brand span{font:600 26px/1 var(--tt-serif);letter-spacing:-.01em}
+.btn svg{width:16px;height:16px;flex:none}
+.page .tt-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin:28px 0 16px}
+.page a.tt-more{font:400 13px/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--label)}
+.page .tt-rollout{margin:0 0 16px;font:400 13px/1.5 var(--font-mono);letter-spacing:.02em;color:var(--grey-2)}
+.page ul.tt-facts{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;background:none;border:0;border-radius:0}
+.page .tt-facts li{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 11px;border:1px solid rgba(30,26,21,.08);
+  border-radius:999px;background:#fff;font:400 12px/1.2 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--label)}
+.page .tt-facts li::before{content:"";position:static;flex:none;width:7px;height:7px;border-radius:50%;background:var(--spruce);
+  box-shadow:0 0 0 3px rgba(23,96,79,.16)}
+.page .tt-shot{margin:36px 0 0;padding:clamp(12px,2.6vw,22px);background:var(--spruce);border-radius:var(--radius)}
+.page .tt-shot img{width:100%;border:0;border-radius:8px;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.page .tt-shot figcaption{margin-top:14px;text-align:center;color:rgba(255,255,255,.82)}
+.tt-shot--narrow{display:none}
+@media (max-width:860px){
+  .tt-shot--wide{display:none}
+  .page .tt-shot--narrow{display:block;padding-bottom:14px}
+  .page .tt-shot--narrow img{max-width:320px;margin:0 auto;border-radius:6px;
+    -webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+  .page .tt-shot--narrow figcaption{margin-top:4px}
+}
+.page .tt-kicker{counter-increment:sec;margin:84px 0 14px;font:500 13px/1.3 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--grey-2)}
+.page .tt-kicker::before{content:counter(sec,decimal-leading-zero);margin-right:14px;color:var(--accent)}
+.page .tt-kicker + h2{margin-top:0;counter-increment:none}
+.page .tt-kicker + h2::before{content:none}
+.tt-feature{margin-top:44px}
+.page .tt-feature h3{margin-top:0}
+.page .tt-note{font-size:15px;line-height:1.55;color:var(--grey)}
+.page ul.tt-legend{display:flex;flex-wrap:wrap;gap:8px 24px;margin:0 0 18px;padding:0;background:none;border:0;border-radius:0;font-size:15px}
+.page .tt-legend li{display:flex;align-items:center;gap:8px;padding:0;border:0}
+.page .tt-legend li::before{content:none}
+.tt-legend svg{width:18px;height:18px;flex:none}
+.tt-well{display:flex;justify-content:center;align-items:flex-start;margin:22px 0 0;padding:clamp(16px,3.4vw,28px);background:var(--spruce-tint);border-radius:var(--radius)}
+.tt-well img{display:block;border-radius:8px;outline:1px solid rgba(26,26,24,.16);box-shadow:0 2px 4px rgba(26,26,24,.05),0 14px 32px rgba(15,69,57,.14);background:#fff}
+.tt-well--panel img{width:320px}
+.tt-fade{-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+@media (min-width:761px){
+  .tt-feature--side{display:grid;grid-template-columns:minmax(0,1fr) 352px;gap:30px;align-items:start}
+  .tt-feature--side .tt-text{position:sticky;top:40px;padding-top:8px}
+  .tt-feature--side .tt-well{margin:0;padding:16px}
+}
+@media (max-width:640px){
+  .tt-well--rows{justify-content:flex-start;padding:14px 0 14px 14px}
+  .tt-well--rows img{border-radius:6px 0 0 6px;-webkit-mask-image:linear-gradient(90deg,#000 75%,transparent);mask-image:linear-gradient(90deg,#000 75%,transparent)}
+}
+.tt-well--setup{background:var(--surface);border:1px solid var(--line)}
+.tt-well--setup img{outline:0;box-shadow:none;border-radius:0}
+.tt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:24px 0 22px}
+.tt-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px 20px}
+.page .tt-box h3{margin:0 0 10px;font:500 12px/1.4 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--grey)}
+.page .tt-box p{margin:0;font-size:15px;line-height:1.6}
+@media (max-width:640px){.tt-grid{grid-template-columns:minmax(0,1fr)}}
+.tt-faq{margin:24px 0 0;padding:2px 26px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.tt-faq details + details{border-top:1px solid var(--line-soft)}
+.tt-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 0}
+.tt-faq summary::-webkit-details-marker{display:none}
+.page .tt-faq summary h3{margin:0;font:500 17px/1.4 var(--font-sans);letter-spacing:-.005em}
+.tt-faq summary::after{content:"";flex:none;width:8px;height:8px;border-right:1.5px solid var(--grey);border-bottom:1.5px solid var(--grey);
+  transform:translateY(-25%) rotate(45deg);transition:transform .2s var(--ease-out)}
+.tt-faq details[open] summary::after{transform:translateY(25%) rotate(-135deg)}
+.tt-faq summary:hover h3{color:var(--accent)}
+.page .tt-faq .tt-answer p{margin:0 0 18px;font-size:16px}
+.tt-end{margin-top:84px;padding:clamp(26px,5vw,42px);background:var(--spruce);border-radius:var(--radius);color:#fff}
+.page .tt-end h2{margin:0 0 12px;color:#fff;counter-increment:none}
+.page .tt-end h2::before{content:none}
+.page .tt-end p{margin:0 0 6px;color:rgba(255,255,255,.9)}
+.page .tt-end a:not(.btn){color:#fff;text-decoration-color:rgba(255,255,255,.5)}
+.page .tt-end .btn{margin-top:22px;background:#fff;color:var(--ink)!important;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.tt-end :focus-visible{outline-color:#fff}
+.page .tt-langs ul{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 22px;padding:0;background:none;border:0;border-radius:0;
+  font:400 12px/1.6 var(--font-mono);letter-spacing:.12em;text-transform:uppercase}
+.page .tt-langs li{padding:0;border:0}
+.page .tt-langs li::before{content:none}
+.page .tt-langs a{color:var(--grey-2);text-decoration:none}
+.page .tt-langs [aria-current]{color:var(--ink)}
+.page .tt-lang-note{font:400 13px/1.5 var(--font-mono);color:var(--grey-2)}
+@media (max-width:720px){
+  .page .tt-kicker{margin-top:64px}
+  .tt-end{margin-top:64px}
+  .tt-faq{padding:2px 18px}
+}
+@media (max-width:480px){
+  .page .tt-actions .btn{width:100%;justify-content:center}
+}
+</style>
+<title>Telltag: Customer payment details for Gmail™ | Chrome extension</title>
+<meta name="description" content="See what a customer pays and whether something is wrong, beside their email in Gmail™. Free, read-only. Works with Stripe. Formerly InboxTransactionViewer.">
+<link rel="canonical" href="https://ipekai.com/telltag/">
+<link rel="alternate" hreflang="en" href="https://ipekai.com/telltag/">
+<link rel="alternate" hreflang="x-default" href="https://ipekai.com/telltag/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ipekai.com">
+<meta property="og:url" content="https://ipekai.com/telltag/">
+<meta property="og:title" content="Telltag: Customer payment details for Gmail™">
+<meta property="og:description" content="Before you reply to a customer, see what they pay and whether something is wrong, beside their email. Read-only. Works with Stripe.">
+<meta property="og:image" content="https://ipekai.com/telltag/img/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Telltag: know what a customer pays before you reply. The Telltag panel with an invented customer: estimated MRR €147.00, total paid €3,381.00, next renewal Dec 14, 2026.">
+<meta property="og:locale" content="en_US">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Telltag: Customer payment details for Gmail™">
+<meta name="twitter:description" content="Before you reply to a customer, see what they pay and whether something is wrong, beside their email. Read-only. Works with Stripe.">
+<meta name="twitter:image" content="https://ipekai.com/telltag/img/og.png">
+<meta name="twitter:image:alt" content="Telltag: know what a customer pays before you reply. The Telltag panel with an invented customer: estimated MRR €147.00, total paid €3,381.00, next renewal Dec 14, 2026.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ "name": "Telltag",
+ "alternateName": [
+  "Telltag: Customer payment details for Gmail™",
+  "InboxTransactionViewer",
+  "Inbox Transaction Viewer"
+ ],
+ "description": "Free Chrome extension that shows a customer’s payment details from your own Stripe account beside their email in Gmail, marks inbox rows from customers and puts payment problems first. Read-only, no account, no server.",
+ "url": "https://ipekai.com/telltag/",
+ "installUrl": "https://chromewebstore.google.com/detail/mailfnnagpmjbhpajaccjnhecaccceak",
+ "sameAs": [
+  "https://chromewebstore.google.com/detail/mailfnnagpmjbhpajaccjnhecaccceak"
+ ],
+ "applicationCategory": "BrowserApplication",
+ "applicationSubCategory": "Workflow & Planning",
+ "operatingSystem": "Chrome 140 or later",
+ "softwareVersion": "2.0.0",
+ "inLanguage": "en",
+ "isAccessibleForFree": true,
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "featureList": [
+  "Panel beside an open email: subscriptions, recent payments and invoices with their status, and a link to the customer record",
+  "Warning signs first: payment failed, past due, cancelling, trial ending, open dispute, recent refund",
+  "Estimated MRR and total paid, per currency, never converted",
+  "Inbox marks on rows from customers, with a second shape when one needs attention",
+  "Read-only: sends only read requests to Stripe",
+  "Look up any address from the toolbar popup"
+ ],
+ "screenshot": [
+  "https://ipekai.com/telltag/img/hero-inbox-panel.webp",
+  "https://ipekai.com/telltag/img/panel-customer.webp",
+  "https://ipekai.com/telltag/img/inbox-marks.webp",
+  "https://ipekai.com/telltag/img/panel-warnings.webp",
+  "https://ipekai.com/telltag/img/setup-permissions.webp"
+ ],
+ "image": "https://ipekai.com/telltag/img/og.png",
+ "publisher": {
+  "@type": "Organization",
+  "name": "IPEK AI",
+  "url": "https://ipekai.com/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Which key does Telltag need?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A restricted key from your Stripe account with Read permission for Customers, Charges and Refunds, Subscriptions, Invoices and Products, and optionally Disputes and Events; everything else set to None. The setup page links to the API keys page, lists the permissions and tests the key. Secret keys (sk_) and publishable keys (pk_) are refused when you enter them. Your key is stored in this browser only and is sent only to api.stripe.com."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does Telltag read my email?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It does not read message text. On mail.google.com it reads the addresses of senders and recipients in your inbox list and in the headers of open conversations, and the page title to find your own address; the subject in that title is discarded at once. It reads nothing until you agree on the setup page, and nothing while it is paused."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can Telltag change anything in my account or my mail?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Telltag sends only read requests; nothing in your account changes. With a restricted key that has only Read permissions, Stripe enforces this as well. It does not send, delete or change email."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What does Telltag cost?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nothing. Telltag is free, with no account and no sign-up. Its requests count toward your Stripe account’s API allowance, so Telltag keeps to a 30-day request limit, 5,000 by default, which you can change in its settings."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where does my data go?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Your key, and your customer list as salted hashes, are stored in this browser. Requests go to api.stripe.com with your key. While you browse, addresses of people who are not your customers are not sent anywhere; Look up sends the one address you choose to Stripe. We have no server; your customer and payment data is never sent to us, and Telltag sends no usage statistics."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "I used InboxTransactionViewer. What changes?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "InboxTransactionViewer (also written Inbox Transaction Viewer) is now called Telltag: the same extension in a new version, from the same Chrome Web Store page. After the update a setup page opens and shows what the new version reads, stores and sends. A key you saved in version 1 is kept but not used until you agree there; then it keeps working, with a notice that recommends replacing it with a restricted, read-only key. The plain-text customer list of version 1 is removed from the extension’s storage. Reload any Gmail tab that is already open."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I remove my data?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "In Telltag’s settings, “Remove key and customer list” removes the key, the customer list and the payment details held in memory. “Delete all data” removes the key, the customer list, your settings and your choices from the extension’s storage. Uninstalling the extension deletes its files."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body class="doc-page">
+<a class="tt-skip" href="#content">Skip to content</a>
+<svg class="svg-defs" aria-hidden="true" focusable="false"><filter id="pixelate" x="-4%" y="-10%" width="108%" height="120%"><feFlood x="1" y="1" width="1" height="1"/><feComposite width="3" height="3"/><feTile result="grid"/><feComposite in="SourceGraphic" in2="grid" operator="in"/><feMorphology operator="dilate" radius="1"/></filter></svg>
+<header class="site-head">
+  <a class="brand" href="/" aria-label="IPEKAI Solutions, home"><svg class="brand-mark" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="18" height="18" rx="4.5"/><rect x="14" y="14" width="8" height="8" rx="1.5"/><path d="M14 9V5M18 9V3.5M22 9V5M14 27v4M18 27v5.5M22 27v4M9 14H5M9 18H3.5M9 22H5M27 14h4M27 18h5.5M27 22h4"/></svg><span class="brand-name">IPEKAI <span>Solutions</span></span></a>
+  <nav class="head-links" aria-label="Site"><a href="/#products" aria-current="true">Products</a><a href="/#about">About</a><a href="mailto:info@ipekai.com">Email</a></nav>
+</header>
+<aside class="doc-side" aria-label="On this page">
+  <a class="back" href="/#products"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3 4.5 7l4 4"/></svg>Back</a>
+  <ol class="toc"></ol>
+</aside>
+<main id="content" class="tt page" tabindex="-1">
+
+<header>
+  <div class="tt-brand"><img src="/telltag/img/icon-128.png" width="40" height="40" alt=""><span>Telltag</span></div>
+  <h1><span class="sr-only">Telltag: </span>Know what a customer pays before you reply</h1>
+  <p>Telltag shows what a customer pays and whether something is wrong (a failed payment, a plan set to cancel, an open dispute) beside their email in Gmail™. It marks their emails in your inbox and reads from your Stripe account. For founders and small teams who answer support themselves.</p>
+  <div class="tt-actions">
+    <a class="btn" href="https://chromewebstore.google.com/detail/mailfnnagpmjbhpajaccjnhecaccceak">Add to Chrome<span class="sr-only"> (Chrome Web Store)</span><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 14 14 6M7.5 6H14v6.5"/></svg></a>
+    <a class="tt-more" href="#how">See how it works</a>
+  </div>
+  <p class="tt-rollout">Version 2.0 is rolling out: until it reaches you, the Chrome Web Store may still show InboxTransactionViewer 1.2.</p>
+  <ul class="tt-facts"><li>Free</li><li>No account</li><li>Read-only</li><li>Formerly InboxTransactionViewer</li></ul>
+  <figure class="tt-shot tt-shot--wide">
+    <picture>
+      <source media="(max-width: 860px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+      <img src="/telltag/img/hero-inbox-panel.webp" width="1200" height="750" fetchpriority="high" alt="An inbox with a small tag beside an email from Maya Okafor, her email open, and the Telltag panel beside it: estimated MRR €147.00, total paid €3,381.00, next renewal Dec 14, 2026, the Team plan and her recent payments. Invented example data.">
+    </picture>
+    <figcaption>Telltag’s own panel and marks, drawn by its code, on a stand-in mail screen with invented customers.</figcaption>
+  </figure>
+  <figure class="tt-shot tt-shot--narrow">
+    <picture>
+      <source media="(min-width: 861px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+      <img src="/telltag/img/hero-panel-top.webp" width="320" height="410" fetchpriority="high" alt="The Telltag panel for Maya Okafor: estimated MRR €147.00, total paid €3,381.00, next renewal Dec 14, 2026, and her Team plan. Invented example data.">
+    </picture>
+    <figcaption>Telltag’s own panel, drawn by its code, with an invented customer.</figcaption>
+  </figure>
+</header>
+
+<section id="how" aria-labelledby="how-h">
+  <p class="tt-kicker">How it works</p>
+  <h2 id="how-h">Two places in your mail, nothing to switch to</h2>
+  <div class="tt-feature">
+    <h3>Marks in your inbox</h3>
+    <p>A small tag appears at the start of the subject of each email from a customer. It changes shape when a customer’s subscription is past due or unpaid, so you know before you open the email.</p>
+    <ul class="tt-legend">
+      <li><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="#17604f" fill-rule="evenodd" d="M2.146 7.354L7.354 2.146A0.5 0.5 0 0 1 7.707 2L12.25 2A1.75 1.75 0 0 1 14 3.75L14 12.25A1.75 1.75 0 0 1 12.25 14L3.75 14A1.75 1.75 0 0 1 2 12.25L2 7.707A0.5 0.5 0 0 1 2.146 7.354ZM5.75 5A0.75 0.75 0 0 0 5 5.75L5 7.25A0.75 0.75 0 0 0 5.75 8L7.25 8A0.75 0.75 0 0 0 8 7.25L8 5.75A0.75 0.75 0 0 0 7.25 5Z"/></svg><span>Customer</span></li>
+      <li><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="#a3223c" fill-rule="evenodd" d="M1.146 7.354L7.354 1.146A0.5 0.5 0 0 1 7.707 1L13 1A2 2 0 0 1 15 3L15 13A2 2 0 0 1 13 15L3 15A2 2 0 0 1 1 13L1 7.707A0.5 0.5 0 0 1 1.146 7.354ZM8.4 4A0.4 0.4 0 0 0 8 4.4L8 9.6A0.4 0.4 0 0 0 8.4 10L9.6 10A0.4 0.4 0 0 0 10 9.6L10 4.4A0.4 0.4 0 0 0 9.6 4ZM8.4 11A0.4 0.4 0 0 0 8 11.4L8 12.6A0.4 0.4 0 0 0 8.4 13L9.6 13A0.4 0.4 0 0 0 10 12.6L10 11.4A0.4 0.4 0 0 0 9.6 11Z"/></svg><span>Customer, needs attention</span></li>
+    </ul>
+    <p class="tt-note">A mark means the sender’s address is on a customer record in your account, as of the last update of your customer list.</p>
+    <div class="tt-well tt-well--rows"><picture><source media="(max-width: 640px)" srcset="/telltag/img/inbox-marks-narrow.webp" width="324" height="225"><img src="/telltag/img/inbox-marks.webp" width="584" height="225" loading="lazy" decoding="async" alt="Five rows of an inbox. Maya Okafor’s row has the customer tag; Jonas Weber’s row has the tag with an exclamation mark, because he needs attention. The other senders have no mark."></picture></div>
+  </div>
+  <div class="tt-feature tt-feature--side">
+    <div class="tt-text">
+      <h3>The panel beside the email</h3>
+      <p>Open an email from a customer and their billing appears beside it: estimated MRR, total paid, next renewal, subscriptions, recent payments and invoices with their status, and a button that opens their customer record.</p>
+      <p class="tt-note">Amounts stay in their own currency and are never added across currencies. Estimated MRR counts active and past-due subscriptions per month, before discounts; the label in the panel shows the full rule when you point at it.</p>
+    </div>
+    <div class="tt-well tt-well--panel"><img src="/telltag/img/panel-customer.webp" width="320" height="939" loading="lazy" decoding="async" alt="The Telltag panel for Maya Okafor: customer since Mar 14, 2024; estimated MRR €147.00; total paid €3,381.00; next renewal Dec 14, 2026; Team plan × 3, active; recent payments and invoices, all paid; the button Open customer record. Invented example data."></div>
+  </div>
+  <div class="tt-feature tt-feature--side">
+    <div class="tt-text">
+      <h3>Warning signs first</h3>
+      <p>When something is wrong, it is the first thing in the panel, above the numbers: payment failed, past due, cancelling, trial ending, open dispute or recent refund.</p>
+      <p class="tt-note">So you can answer “why was I charged?” or “my card stopped working” without opening another tab.</p>
+    </div>
+    <div class="tt-well tt-well--panel"><img class="tt-fade" src="/telltag/img/panel-warnings.webp" width="320" height="440" loading="lazy" decoding="async" alt="The Telltag panel for Jonas Weber, starting with a red warning: Payment failed on Nov 26, 2026, card declined, and Subscription is past due. Below it, estimated MRR $29.00 and total paid ¥12,000 and $493.00. Invented example data."></div>
+  </div>
+</section>
+
+<section id="setup" aria-labelledby="setup-h">
+  <p class="tt-kicker">Setup</p>
+  <h2 id="setup-h">Set up in four steps</h2>
+  <p>A setup page opens when you add Telltag. It walks you through the key and tests it.</p>
+  <ol><li>Read what Telltag reads, stores and sends, and press “Agree and continue”.</li><li>Open the API keys page from setup and create a restricted key with the listed Read permissions.</li><li>Paste the key and press “Test connection”. Any missing permission is named.</li><li>When the setup page says “Ready”, press “Open Gmail”.</li></ol>
+  <p class="tt-note">The permissions: Customers, Charges and Refunds, Subscriptions, Invoices and Products: Read. Disputes and Events: Read, optional. Everything else: None.</p>
+  <div class="tt-well tt-well--setup"><picture><source media="(max-width: 640px)" srcset="/telltag/img/setup-permissions-narrow.webp" width="270" height="340"><img src="/telltag/img/setup-permissions.webp" width="416" height="340" loading="lazy" decoding="async" alt="The setup page after Test connection: seven permissions, each marked Allowed: Customers, Charges and Refunds, Subscriptions, Invoices, Products, Disputes and Events."></picture></div>
+</section>
+
+<section id="data" aria-labelledby="data-h">
+  <p class="tt-kicker">Your data</p>
+  <h2 id="data-h">What Telltag reads, stores and sends</h2>
+  <div class="tt-grid">
+    <div class="tt-box"><h3>Reads</h3><p>On mail.google.com: sender and recipient addresses, and the page title to find your own address; its subject is discarded. It does not read message text.</p></div>
+    <div class="tt-box"><h3>Stores in this browser</h3><p>Your key, settings, account ID, product names, daily request counts, the mail page check and your customer list as salted hashes with their IDs (not readable addresses). Payment details are kept in memory only.</p></div>
+    <div class="tt-box"><h3>Sends to the payment service</h3><p>Requests with your key for your customer list, past-due subscriptions and the billing shown beside an open email. Matching is local, so no address is sent while you browse; Look up, in the toolbar popup, sends the one address you type.</p></div>
+    <div class="tt-box"><h3>What reaches us</h3><p>We have no server; your customer and payment data is never sent to us. Telltag sends no usage statistics.</p></div>
+  </div>
+  <p><a href="/telltag/privacy/">Read the full privacy policy</a></p>
+</section>
+
+<section id="faq" aria-labelledby="faq-h">
+  <p class="tt-kicker">Questions</p>
+  <h2 id="faq-h">Frequently asked questions</h2>
+  <div class="tt-faq">
+<details id="q1"><summary><h3>Which key does Telltag need?</h3></summary><div class="tt-answer"><p>A restricted key from your Stripe account with Read permission for Customers, Charges and Refunds, Subscriptions, Invoices and Products, and optionally Disputes and Events; everything else set to None. The setup page links to the API keys page, lists the permissions and tests the key. Secret keys (<code>sk_</code>) and publishable keys (<code>pk_</code>) are refused when you enter them. Your key is stored in this browser only and is sent only to api.stripe.com.</p></div></details>
+<details id="q2"><summary><h3>Does Telltag read my email?</h3></summary><div class="tt-answer"><p>It does not read message text. On mail.google.com it reads the addresses of senders and recipients in your inbox list and in the headers of open conversations, and the page title to find your own address; the subject in that title is discarded at once. It reads nothing until you agree on the setup page, and nothing while it is paused.</p></div></details>
+<details id="q3"><summary><h3>Can Telltag change anything in my account or my mail?</h3></summary><div class="tt-answer"><p>No. Telltag sends only read requests; nothing in your account changes. With a restricted key that has only Read permissions, Stripe enforces this as well. It does not send, delete or change email.</p></div></details>
+<details id="q4"><summary><h3>What does Telltag cost?</h3></summary><div class="tt-answer"><p>Nothing. Telltag is free, with no account and no sign-up. Its requests count toward your Stripe account’s API allowance, so Telltag keeps to a 30-day request limit, 5,000 by default, which you can change in its settings.</p></div></details>
+<details id="q5"><summary><h3>Where does my data go?</h3></summary><div class="tt-answer"><p>Your key, and your customer list as salted hashes, are stored in this browser. Requests go to api.stripe.com with your key. While you browse, addresses of people who are not your customers are not sent anywhere; Look up sends the one address you choose to Stripe. We have no server; your customer and payment data is never sent to us, and Telltag sends no usage statistics.</p></div></details>
+<details id="q6"><summary><h3>I used InboxTransactionViewer. What changes?</h3></summary><div class="tt-answer"><p>InboxTransactionViewer (also written Inbox Transaction Viewer) is now called Telltag: the same extension in a new version, from the same Chrome Web Store page. After the update a setup page opens and shows what the new version reads, stores and sends. A key you saved in version 1 is kept but not used until you agree there; then it keeps working, with a notice that recommends replacing it with a restricted, read-only key. The plain-text customer list of version 1 is removed from the extension’s storage. Reload any Gmail tab that is already open.</p></div></details>
+<details id="q7"><summary><h3>How do I remove my data?</h3></summary><div class="tt-answer"><p>In Telltag’s settings, “Remove key and customer list” removes the key, the customer list and the payment details held in memory. “Delete all data” removes the key, the customer list, your settings and your choices from the extension’s storage. Uninstalling the extension deletes its files.</p></div></details>
+  </div>
+</section>
+
+<section class="tt-end" id="support" aria-labelledby="end-h">
+  <h2 id="end-h">Add Telltag to Chrome</h2>
+  <p>Free. No account. Read-only. Needs Chrome 140 or later.</p>
+  <p>Questions or a problem? Write to <a href="mailto:info@ipekai.com">info@ipekai.com</a>.</p>
+  <a class="btn" href="https://chromewebstore.google.com/detail/mailfnnagpmjbhpajaccjnhecaccceak">Add to Chrome<span class="sr-only"> (Chrome Web Store)</span><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 14 14 6M7.5 6H14v6.5"/></svg></a>
+</section>
+
+</main>
+<footer class="site-foot">
+  <p><a href="/telltag/">Telltag</a> · <a href="/telltag/privacy/">Privacy policy</a> · <a href="mailto:info@ipekai.com">info@ipekai.com</a></p>
+  <p>Telltag is an independent product and is not affiliated with, endorsed by or sponsored by Stripe or Google. Stripe is a trademark of Stripe, LLC. Gmail is a trademark of Google LLC. Use of this trademark is subject to Google Permissions.</p>
+  <p>© 2024-2026 IPEK AI</p>
+</footer>
+<nav class="dock" aria-label="Sections">
+  <a class="dock-item" href="/#products" aria-current="true"><span class="dock-icon"><svg viewBox="0 0 50 50" aria-hidden="true"><path d="M4 13.5A3.5 3.5 0 0 1 7.5 10h11.2a3 3 0 0 1 2.1.9l3 3h18.7a3.5 3.5 0 0 1 3.5 3.5V38a3.5 3.5 0 0 1-3.5 3.5h-35A3.5 3.5 0 0 1 4 38z" fill="#8fbcf1"/><rect x="8" y="16" width="34" height="14" rx="2" fill="#fff"/><rect x="10" y="14" width="30" height="10" rx="2" fill="#f4f4f2"/><path class="folder-flap" d="M4 20.5A3.5 3.5 0 0 1 7.5 17h35a3.5 3.5 0 0 1 3.5 3.5V38a3.5 3.5 0 0 1-3.5 3.5h-35A3.5 3.5 0 0 1 4 38z" fill="#b6d6fb"/><path d="M4.6 21h40.8" stroke="#fff" stroke-opacity=".7" class="folder-flap"/></svg></span><span class="dock-label">products</span></a>
+  <a class="dock-item" href="/#about"><span class="dock-icon"><svg viewBox="0 0 50 50" aria-hidden="true"><rect x="3" y="3" width="44" height="44" rx="12" fill="#fff" stroke="#000" stroke-opacity=".07"/><path d="M16 11l3-2.5 3 2.5 3-2.5 3 2.5 3-2.5 3 2.5V27H16z" fill="#fbfaf5" stroke="#d8d4ca"/><path d="M19.5 15h11M19.5 18.5h11M19.5 22h7" stroke="#a7a399" stroke-width="1.3" stroke-linecap="round"/><rect x="12" y="24" width="26" height="6" rx="3" fill="#2a2d34"/><rect x="8" y="27" width="34" height="14" rx="5" fill="#ebe8e0"/><rect x="15" y="26.6" width="20" height="1.6" rx=".8" fill="#0c0d10"/><circle cx="35.5" cy="34" r="2.4" fill="#ffbf00"/></svg></span><span class="dock-label">about</span></a>
+  <a class="dock-item" href="mailto:info@ipekai.com"><span class="dock-icon"><svg viewBox="0 0 50 50" aria-hidden="true"><rect x="4" y="10" width="42" height="30" rx="5" fill="#fff3d1"/><path d="M7 14.5l18 13.5 18-13.5" fill="none" stroke="#e0ad45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="34" y="14" width="8" height="9.5" rx="1.2" fill="#ff8a65"/><path d="M35.5 16.5h5M35.5 19h5" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/></svg></span><span class="dock-label">contact</span></a>
+</nav>
+</body>
+</html>

@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>IPEK AI - AI Solution and Services</title>
-    <meta name="description" content="IPEKAI Solutions - AI-powered products and digital solutions. TagLogger, WebMonitor, StoryInColor, Inbox Transaction Viewer, PaidOrNot, CleanLot, and more.">
-    <meta name="keywords" content="digital products, AI solutions, TagLogger, WebMonitor, StoryInColor, Inbox Transaction Viewer, PaidOrNot, CleanLot, cybersecurity">
+    <meta name="description" content="IPEKAI Solutions - AI-powered products and digital solutions. TagLogger, WebMonitor, StoryInColor, Telltag, PaidOrNot, CleanLot, and more.">
+    <meta name="keywords" content="digital products, AI solutions, TagLogger, WebMonitor, StoryInColor, Telltag, PaidOrNot, CleanLot, cybersecurity">
     <meta name="author" content="IPEK AI">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://ipekai.com/">
@@ -550,6 +550,31 @@
                         </div>
                     </article>
 
+                    <!-- Telltag (formerly Inbox Transaction Viewer) -->
+                    <article class="work">
+                        <a class="work-preview" href="/telltag/" tabindex="-1">
+                            <span class="shot" style="--pos:50% 0"><span class="shot-bar"><i></i><i></i><i></i><span>ipekai.com/telltag</span></span>
+                            <img src="/telltag/img/telltag-card.webp" width="1920" height="1200" alt="Telltag: the panel beside an open email, with an invented customer's estimated MRR, total paid and next renewal" loading="lazy"></span>
+                        </a>
+                        <div class="work-body">
+                            <div class="work-head">
+                                <h3 class="work-title"><a href="/telltag/">Telltag</a></h3>
+                                <span class="pill"><i></i>Live</span>
+                            </div>
+                            <p class="work-desc">Know what a customer pays before you reply. A free Chrome extension that shows a customer's payments, and whether something is wrong, beside their email in your inbox. Formerly Inbox Transaction Viewer.</p>
+                            <details class="note feat">
+                                <summary>features.txt</summary>
+                                <ul>
+                                    <li>Estimated MRR, total paid and next renewal</li>
+                                    <li>Warning signs first: failed payment, past due, dispute</li>
+                                    <li>Marks emails from customers in your inbox</li>
+                                    <li>Read-only, free, no account</li>
+                                </ul>
+                            </details>
+                            <div class="work-links"><a href="/telltag/">Learn more →</a></div>
+                        </div>
+                    </article>
+
                     <!-- StoryInColor -->
                     <article class="work">
                         <a class="work-preview" href="https://www.storyincolor.com" target="_blank" rel="noopener" tabindex="-1">
@@ -573,31 +598,6 @@
                                 </ul>
                             </details>
                             <div class="work-links"><a href="https://www.storyincolor.com" target="_blank" rel="noopener">storyincolor.com ↗</a></div>
-                        </div>
-                    </article>
-
-                    <!-- Inbox Transaction Viewer -->
-                    <article class="work">
-                        <a class="work-preview" href="inbox-transaction-viewer/" tabindex="-1">
-                            <span class="shot" style="--pos:50% 0"><span class="shot-bar"><i></i><i></i><i></i><span>ipekai.com/inbox-transaction-viewer</span></span>
-                            <img src="Inbox Transaction Viewer.webp" width="2112" height="1518" alt="Inbox Transaction Viewer - Gmail Stripe integration showing customer data" loading="lazy"></span>
-                        </a>
-                        <div class="work-body">
-                            <div class="work-head">
-                                <h3 class="work-title"><a href="inbox-transaction-viewer/">Inbox Transaction Viewer</a></h3>
-                                <span class="pill"><i></i>Live</span>
-                            </div>
-                            <p class="work-desc">View Stripe customer data directly in Gmail. See subscription details, transaction history, and customer value without leaving your inbox.</p>
-                            <details class="note feat">
-                                <summary>features.txt</summary>
-                                <ul>
-                                    <li>View MRR and total customer spend</li>
-                                    <li>Track active subscriptions and purchases</li>
-                                    <li>Review invoices within your inbox</li>
-                                    <li>Easily identify paying customers</li>
-                                </ul>
-                            </details>
-                            <div class="work-links"><a href="inbox-transaction-viewer/">Learn more →</a></div>
                         </div>
                     </article>
 
@@ -739,7 +739,7 @@
                     <div class="notes">
                         <div class="note">
                             <p class="note-name">products.txt</p>
-                            <p><a href="https://www.taglogger.com" target="_blank" rel="noopener">TagLogger</a>, <a href="https://www.webmonitor.fyi" target="_blank" rel="noopener">WebMonitor</a>, <a href="https://www.storyincolor.com" target="_blank" rel="noopener">StoryInColor</a>, <a href="inbox-transaction-viewer/">Inbox Transaction Viewer</a>, <a href="/paidornot/">PaidOrNot</a>, <a href="/cleanlot/">CleanLot</a>.</p>
+                            <p><a href="https://www.taglogger.com" target="_blank" rel="noopener">TagLogger</a>, <a href="https://www.webmonitor.fyi" target="_blank" rel="noopener">WebMonitor</a>, <a href="/telltag/">Telltag</a>, <a href="https://www.storyincolor.com" target="_blank" rel="noopener">StoryInColor</a>, <a href="/paidornot/">PaidOrNot</a>, <a href="/cleanlot/">CleanLot</a>.</p>
                         </div>
                         <div class="note">
                             <p class="note-name">past.txt</p>
@@ -804,7 +804,7 @@
         var RECEIPTS = [
             { handle: '@ipekai', href: '#about', go: 'about', intro: true, title: 'IPEKAI',
               text: 'AI-powered products and digital solutions.',
-              items: [['TagLogger', 'LIVE'], ['WebMonitor', 'LIVE'], ['StoryInColor', 'LIVE'], ['Inbox Transaction Viewer', 'LIVE'], ['PaidOrNot', 'LIVE'], ['CleanLot', 'COMING SOON']],
+              items: [['TagLogger', 'LIVE'], ['WebMonitor', 'LIVE'], ['Telltag', 'LIVE'], ['StoryInColor', 'LIVE'], ['PaidOrNot', 'LIVE'], ['CleanLot', 'COMING SOON']],
               total: '6 PRODUCTS', foot: 'EST. 2024 · TAP TO PRINT' },
             { handle: '@taglogger', href: 'https://www.taglogger.com', title: 'TagLogger',
               text: 'Find My–compatible asset tracking for teams.',
@@ -812,12 +812,12 @@
             { handle: '@webmonitor', href: 'https://www.webmonitor.fyi', title: 'WebMonitor',
               text: 'Tell WebMonitor what to watch for in plain English — no selectors, no regex.',
               rows: [['Status', 'LIVE'], ['Web', 'webmonitor.fyi'], ['Customers', '360+'], ['Checks', '500k+']] },
+            { handle: '@telltag', href: '/telltag/', title: 'Telltag',
+              text: 'Know what a customer pays before you reply.',
+              rows: [['Status', 'LIVE'], ['Price', 'Free'], ['Languages', '7']] },
             { handle: '@storyincolor', href: 'https://www.storyincolor.com', title: 'StoryInColor',
               text: 'Upload a single photo and receive a magazine-quality editorial reading.',
               rows: [['Status', 'LIVE'], ['Web', 'storyincolor.com'], ['Readings', '11']] },
-            { handle: '@inbox-transaction-viewer', href: 'inbox-transaction-viewer/', title: 'Inbox Transaction Viewer',
-              text: 'View Stripe customer data directly in Gmail.',
-              rows: [['Status', 'LIVE'], ['Works in', 'Gmail']] },
             { handle: '@paidornot', href: '/paidornot/', title: 'PaidOrNot',
               text: 'Who gets paid when you click?',
               rows: [['Status', 'LIVE'], ['Price', 'Free'], ['Languages', '6']] },
