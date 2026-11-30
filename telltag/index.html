@@ -188,7 +188,7 @@
    "name": "Which key does Telltag need?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "A restricted key from your Stripe account with Read permission for Customers, Charges and Refunds, Subscriptions, Invoices and Products, and optionally Disputes and Events; everything else set to None. The setup page links to the API keys page, lists the permissions and tests the key. Secret keys (sk_) and publishable keys (pk_) are refused when you enter them. Your key is stored in this browser only and is sent only to api.stripe.com."
+    "text": "A restricted key from your Stripe account with Read permission for Customers, Charges and Refunds, Subscriptions, Invoices and Products, and optionally Payment Disputes and Events; everything else set to None. The setup page links to the API keys page, lists the permissions and tests the key. Secret keys (sk_) and publishable keys (pk_) are refused when you enter them. Your key is stored in this browser only and is sent only to api.stripe.com."
    }
   },
   {
@@ -196,7 +196,7 @@
    "name": "Does Telltag read my email?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "It does not read message text. On mail.google.com it reads the addresses of senders and recipients in your inbox list and in the headers of open conversations, and the page title to find your own address; the subject in that title is discarded at once. It reads nothing until you agree on the setup page, and nothing while it is paused."
+    "text": "It does not read message text. On mail.google.com it reads the addresses of senders and recipients in your inbox list and in the headers of open conversations, and the label of your account button and the page title to find your own address; only the address is kept, your name and the subject are discarded at once. It reads nothing until you agree on the setup page, and nothing while it is paused."
    }
   },
   {
@@ -220,7 +220,7 @@
    "name": "Where does my data go?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Your key, and your customer list as salted hashes, are stored in this browser. Requests go to api.stripe.com with your key. While you browse, addresses of people who are not your customers are not sent anywhere; Look up sends the one address you choose to Stripe. We have no server; your customer and payment data is never sent to us, and Telltag sends no usage statistics."
+    "text": "Your key, and your customer list as salted hashes, are stored in this browser. Requests go to api.stripe.com with your key. While you browse, addresses of people who are not your customers are not sent anywhere; Look up sends the one address you choose to Stripe. We have no server; your customer and payment data is never sent to us. If you turn on usage statistics, the reports go to Google Analytics, where we can see them; they never contain email addresses, names, amounts or your key."
    }
   },
   {
@@ -317,18 +317,18 @@
   <h2 id="setup-h">Set up in four steps</h2>
   <p>A setup page opens when you add Telltag. It walks you through the key and tests it.</p>
   <ol><li>Read what Telltag reads, stores and sends, and press “Agree and continue”.</li><li>Open the API keys page from setup and create a restricted key with the listed Read permissions.</li><li>Paste the key and press “Test connection”. Any missing permission is named.</li><li>When the setup page says “Ready”, press “Open Gmail”.</li></ol>
-  <p class="tt-note">The permissions: Customers, Charges and Refunds, Subscriptions, Invoices and Products: Read. Disputes and Events: Read, optional. Everything else: None.</p>
-  <div class="tt-well tt-well--setup"><picture><source media="(max-width: 640px)" srcset="/telltag/img/setup-permissions-narrow.webp" width="270" height="340"><img src="/telltag/img/setup-permissions.webp" width="416" height="340" loading="lazy" decoding="async" alt="The setup page after Test connection: seven permissions, each marked Allowed: Customers, Charges and Refunds, Subscriptions, Invoices, Products, Disputes and Events."></picture></div>
+  <p class="tt-note">The permissions: Customers, Charges and Refunds, Subscriptions, Invoices and Products: Read. Payment Disputes and Events: Read, optional. Everything else: None.</p>
+  <div class="tt-well tt-well--setup"><picture><source media="(max-width: 640px)" srcset="/telltag/img/setup-permissions-narrow.webp" width="270" height="340"><img src="/telltag/img/setup-permissions.webp" width="416" height="340" loading="lazy" decoding="async" alt="The setup page after Test connection: seven permissions, each marked Allowed: Customers, Charges and Refunds, Subscriptions, Invoices, Products, Payment Disputes and Events."></picture></div>
 </section>
 
 <section id="data" aria-labelledby="data-h">
   <p class="tt-kicker">Your data</p>
   <h2 id="data-h">What Telltag reads, stores and sends</h2>
   <div class="tt-grid">
-    <div class="tt-box"><h3>Reads</h3><p>On mail.google.com: sender and recipient addresses, and the page title to find your own address; its subject is discarded. It does not read message text.</p></div>
-    <div class="tt-box"><h3>Stores in this browser</h3><p>Your key, settings, account ID, product names, daily request counts, the mail page check and your customer list as salted hashes with their IDs (not readable addresses). Payment details are kept in memory only.</p></div>
+    <div class="tt-box"><h3>Reads</h3><p>On mail.google.com: sender and recipient addresses, and your account button’s label and the page title to find your own address; only the address is kept, your name and the subject are discarded. It does not read message text.</p></div>
+    <div class="tt-box"><h3>Stores in this browser</h3><p>Your key, settings, account ID, product names, daily request counts, the mail page check, your customer list as salted hashes with their IDs (not readable addresses) and, if you opt in, usage statistics. Payment details are kept in memory only.</p></div>
     <div class="tt-box"><h3>Sends to the payment service</h3><p>Requests with your key for your customer list, past-due subscriptions and the billing shown beside an open email. Matching is local, so no address is sent while you browse; Look up, in the toolbar popup, sends the one address you type.</p></div>
-    <div class="tt-box"><h3>What reaches us</h3><p>We have no server; your customer and payment data is never sent to us. Telltag sends no usage statistics.</p></div>
+    <div class="tt-box"><h3>What reaches us</h3><p>We have no server; your customer and payment data is never sent to us. Usage statistics, off until you turn them on, go to Google Analytics, where we can see them: never addresses, names or amounts.</p></div>
   </div>
   <p><a href="/telltag/privacy/">Read the full privacy policy</a></p>
 </section>
@@ -337,11 +337,11 @@
   <p class="tt-kicker">Questions</p>
   <h2 id="faq-h">Frequently asked questions</h2>
   <div class="tt-faq">
-<details id="q1"><summary><h3>Which key does Telltag need?</h3></summary><div class="tt-answer"><p>A restricted key from your Stripe account with Read permission for Customers, Charges and Refunds, Subscriptions, Invoices and Products, and optionally Disputes and Events; everything else set to None. The setup page links to the API keys page, lists the permissions and tests the key. Secret keys (<code>sk_</code>) and publishable keys (<code>pk_</code>) are refused when you enter them. Your key is stored in this browser only and is sent only to api.stripe.com.</p></div></details>
-<details id="q2"><summary><h3>Does Telltag read my email?</h3></summary><div class="tt-answer"><p>It does not read message text. On mail.google.com it reads the addresses of senders and recipients in your inbox list and in the headers of open conversations, and the page title to find your own address; the subject in that title is discarded at once. It reads nothing until you agree on the setup page, and nothing while it is paused.</p></div></details>
+<details id="q1"><summary><h3>Which key does Telltag need?</h3></summary><div class="tt-answer"><p>A restricted key from your Stripe account with Read permission for Customers, Charges and Refunds, Subscriptions, Invoices and Products, and optionally Payment Disputes and Events; everything else set to None. The setup page links to the API keys page, lists the permissions and tests the key. Secret keys (<code>sk_</code>) and publishable keys (<code>pk_</code>) are refused when you enter them. Your key is stored in this browser only and is sent only to api.stripe.com.</p></div></details>
+<details id="q2"><summary><h3>Does Telltag read my email?</h3></summary><div class="tt-answer"><p>It does not read message text. On mail.google.com it reads the addresses of senders and recipients in your inbox list and in the headers of open conversations, and the label of your account button and the page title to find your own address; only the address is kept, your name and the subject are discarded at once. It reads nothing until you agree on the setup page, and nothing while it is paused.</p></div></details>
 <details id="q3"><summary><h3>Can Telltag change anything in my account or my mail?</h3></summary><div class="tt-answer"><p>No. Telltag sends only read requests; nothing in your account changes. With a restricted key that has only Read permissions, Stripe enforces this as well. It does not send, delete or change email.</p></div></details>
 <details id="q4"><summary><h3>What does Telltag cost?</h3></summary><div class="tt-answer"><p>Nothing. Telltag is free, with no account and no sign-up. Its requests count toward your Stripe account’s API allowance, so Telltag keeps to a 30-day request limit, 5,000 by default, which you can change in its settings.</p></div></details>
-<details id="q5"><summary><h3>Where does my data go?</h3></summary><div class="tt-answer"><p>Your key, and your customer list as salted hashes, are stored in this browser. Requests go to api.stripe.com with your key. While you browse, addresses of people who are not your customers are not sent anywhere; Look up sends the one address you choose to Stripe. We have no server; your customer and payment data is never sent to us, and Telltag sends no usage statistics.</p></div></details>
+<details id="q5"><summary><h3>Where does my data go?</h3></summary><div class="tt-answer"><p>Your key, and your customer list as salted hashes, are stored in this browser. Requests go to api.stripe.com with your key. While you browse, addresses of people who are not your customers are not sent anywhere; Look up sends the one address you choose to Stripe. We have no server; your customer and payment data is never sent to us. If you turn on usage statistics, the reports go to Google Analytics, where we can see them; they never contain email addresses, names, amounts or your key.</p></div></details>
 <details id="q6"><summary><h3>I used InboxTransactionViewer. What changes?</h3></summary><div class="tt-answer"><p>InboxTransactionViewer (also written Inbox Transaction Viewer) is now called Telltag: the same extension in a new version, from the same Chrome Web Store page. After the update a setup page opens and shows what the new version reads, stores and sends. A key you saved in version 1 is kept but not used until you agree there; then it keeps working, with a notice that recommends replacing it with a restricted, read-only key. The plain-text customer list of version 1 is removed from the extension’s storage. Reload any Gmail tab that is already open.</p></div></details>
 <details id="q7"><summary><h3>How do I remove my data?</h3></summary><div class="tt-answer"><p>In Telltag’s settings, “Remove key and customer list” removes the key, the customer list and the payment details held in memory. “Delete all data” removes the key, the customer list, your settings and your choices from the extension’s storage. Uninstalling the extension deletes its files.</p></div></details>
   </div>
