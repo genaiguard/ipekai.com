@@ -85,7 +85,10 @@
     <style>
         .home { overflow-x: hidden; }
         .js .panel { display: none; }
-        body[data-panel="products"] .corner, body[data-panel="guides"] .corner { display: none; }
+        html.dealing body { overflow: hidden; }
+        html.dealing .work { -webkit-backdrop-filter: none; backdrop-filter: none; }
+        .js .panel.leaving { display: block; position: fixed; left: 0; right: 0; z-index: 5; pointer-events: none; overflow: hidden; }
+        body[data-panel="products"] .corner { display: none; }
         .js .panel.is-active { display: block; }
         .panel:focus { outline: none; }
 
@@ -224,7 +227,7 @@
         @keyframes drop { from { opacity: 0; transform: translateY(-60px) rotate(-8deg) scale(.92); } to { opacity: 1; transform: none; } }
 
         /* ---------------- shared panel bits ---------------- */
-        .panel--products, .panel--guides { padding: 100px 24px 200px; }
+        .panel--products { padding: 100px 24px 200px; }
         .wrap { width: min(1272px, 100%); margin: 0 auto; }
         .panel-head { margin: 0 0 34px; }
         .panel-title {
@@ -276,19 +279,8 @@
         }
         .work:hover .work-preview--inset img { transform: translateY(-4px); }
         .work-body { padding: 18px 16px 14px; }
-        .work-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-        .work-kind { display: flex; align-items: center; gap: 11px; font: 500 16px/1.2 var(--font-sans); color: var(--ink); }
-        .gtile {
-            width: 30px;
-            height: 30px;
-            flex: none;
-            display: grid;
-            place-items: center;
-            border-radius: 8px;
-            background: linear-gradient(160deg, #353a45, #1d2027);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 1px 2px rgba(0, 0, 0, .15);
-        }
-        .gtile svg { width: 21px; height: 16px; display: block; }
+        .work-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 16px; margin: 2px 0 12px; }
+        .work-head .work-title { margin: 0; }
         .work-title { margin: 12px 0 10px; font: 400 italic clamp(34px, 3.1vw, 44px)/1.04 var(--font-serif); letter-spacing: -.005em; color: var(--ink); }
         .work-title a { color: inherit; text-decoration: none; }
         .work-desc { margin: 0 0 16px; font-size: 15.5px; line-height: 1.6; color: var(--grey); }
@@ -308,6 +300,9 @@
         .feat[open] summary::after { transform: rotate(45deg); }
         .feat ul { margin: 10px 0 0; padding: 0; list-style: none; }
         .feat li { position: relative; padding: 8px 0 8px 18px; font-size: 14.5px; line-height: 1.5; color: var(--text); border-top: 1px solid var(--line-soft); }
+        .feat li a { color: var(--ink); text-decoration: underline; text-decoration-color: rgba(30, 26, 21, .25); text-underline-offset: 3px; }
+        .feat li a:hover { color: var(--accent); text-decoration-color: currentColor; }
+        .feat + .feat { margin-top: -6px; }
         .feat li::before { content: ""; position: absolute; left: 1px; top: calc(8px + .75em - 3px); width: 6px; height: 6px; border-radius: 1px; background: var(--accent); }
         .work-links { display: flex; flex-wrap: wrap; gap: 8px 22px; }
         .work-links a, .work-links span {
@@ -326,58 +321,6 @@
         .work--wide .work-body { padding: 18px 28px; }
         .work-preview--fit img { object-fit: contain; }
         .work--past .work-preview img { filter: grayscale(.4); opacity: .9; }
-
-        /* ---------------- guides ---------------- */
-        .topics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: start; }
-        .topic-label { margin: 0 0 12px 4px; font: 400 12px/1.5 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--grey-2); }
-        .win {
-            display: block;
-            margin: 0 0 14px;
-            background: var(--glass);
-            -webkit-backdrop-filter: blur(6px);
-            backdrop-filter: blur(6px);
-            border: 1px solid rgba(255, 255, 255, .9);
-            border-radius: 12px;
-            box-shadow: var(--shadow-card);
-            overflow: hidden;
-            color: inherit;
-            text-decoration: none;
-            transition: transform .35s var(--ease-out), box-shadow .35s var(--ease-out);
-        }
-        .win:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); }
-        .win-bar {
-            position: relative;
-            display: flex;
-            align-items: center;
-            height: 26px;
-            padding: 0 10px;
-            background: linear-gradient(#fbfbfa, #f2f2f0);
-            border-bottom: 1px solid var(--line);
-        }
-        .win-dots { display: flex; gap: 5px; }
-        .win-dots i { width: 8px; height: 8px; border-radius: 50%; background: #dcdcd7; transition: background .2s; }
-        .win:hover .win-dots i:nth-child(1) { background: #ff5f57; }
-        .win:hover .win-dots i:nth-child(2) { background: #febc2e; }
-        .win:hover .win-dots i:nth-child(3) { background: #28c840; }
-        .win-name {
-            position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
-            max-width: calc(100% - 100px);
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-            font: 400 11.5px/1 var(--font-mono);
-            letter-spacing: .02em;
-            color: var(--grey);
-        }
-        .win-body, .win-title, .win-desc { display: block; }
-        .win-body { padding: 16px 18px 18px; }
-        .win-title { margin: 0 0 8px; font: 500 18px/1.3 var(--font-sans); letter-spacing: -.01em; color: var(--ink); }
-        .win-desc { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--grey); }
-        .win-go { display: block; margin-top: 14px; font: 400 12px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--link); }
-        .panel-foot { margin-top: 30px; display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
-        .panel-foot p { margin: 0; font: 400 13px/1.5 var(--font-mono); color: var(--grey-2); letter-spacing: .02em; }
 
         /* ---------------- about ---------------- */
         .panel--about { min-height: 100vh; min-height: 100svh; padding: 104px 24px 200px; }
@@ -419,9 +362,6 @@
         .note a:hover { color: var(--accent); }
 
         /* ---------------- responsive ---------------- */
-        @media (max-width: 1100px) {
-            .topics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        }
         @media (max-width: 900px) {
             .panel--welcome { padding: 88px 20px 150px; }
             .poster {
@@ -441,12 +381,11 @@
             .works { grid-template-columns: 1fr; }
             .work--wide { display: block; }
             .work--wide .work-body { padding: 18px 16px 14px; }
-            .topics { grid-template-columns: 1fr; }
             .about { grid-template-columns: 1fr; }
             .prints { width: min(440px, 100%); margin: 0 auto; }
         }
         @media (max-width: 720px) {
-            .panel--products, .panel--guides { padding: 90px 14px 170px; }
+            .panel--products { padding: 90px 14px 170px; }
             .panel--about { padding: 90px 20px 170px; }
             .work-title { font-size: 36px; }
         }
@@ -478,7 +417,7 @@
         </a>
         <nav class="head-links" aria-label="Site">
             <a href="#products" data-go="products">Products</a>
-            <a href="/guides/">Guides</a>
+            <a href="#about" data-go="about">About</a>
             <a href="mailto:info@ipekai.com">Email</a>
         </nav>
     </header>
@@ -587,11 +526,10 @@
                             <img src="TagLogger.webp" width="2400" height="1200" alt="TagLogger - location visibility for tools, vehicles, and field equipment" loading="lazy">
                         </a>
                         <div class="work-body">
-                            <div class="work-meta">
-                                <span class="work-kind"><span class="gtile" data-glyph="taglogger"></span>Asset tracking</span>
+                            <div class="work-head">
+                                <h3 class="work-title"><a href="https://www.taglogger.com" target="_blank" rel="noopener">TagLogger</a></h3>
                                 <span class="pill"><i></i>Live</span>
                             </div>
-                            <h3 class="work-title"><a href="https://www.taglogger.com" target="_blank" rel="noopener">TagLogger</a></h3>
                             <p class="work-desc">Find My–compatible asset tracking for teams. Add the control and action layer for fleet operations at scale—live placement of tags across your region, geofence alerts, worldwide tracking via the Find My network, and export for proof of delivery, audits, and reporting. An independent service, not affiliated with Apple Inc.</p>
                             <details class="note feat">
                                 <summary>features.txt</summary>
@@ -615,11 +553,10 @@
                             <img src="WebMonitor.jpg" width="1200" height="630" alt="WebMonitor.fyi - AI that watches the web for you, dashboard showing active price and restock monitors" loading="lazy">
                         </a>
                         <div class="work-body">
-                            <div class="work-meta">
-                                <span class="work-kind"><span class="gtile" data-glyph="webmonitor"></span>Website monitoring</span>
+                            <div class="work-head">
+                                <h3 class="work-title"><a href="https://www.webmonitor.fyi" target="_blank" rel="noopener">WebMonitor</a></h3>
                                 <span class="pill"><i></i>Live</span>
                             </div>
-                            <h3 class="work-title"><a href="https://www.webmonitor.fyi" target="_blank" rel="noopener">WebMonitor</a></h3>
                             <p class="work-desc">Tell WebMonitor what to watch for in plain English — no selectors, no regex. The AI reads each page like a human and alerts you only when your criteria are met: price drops, restocks, job postings, regulatory filings, competitor changes, and more.</p>
                             <details class="note feat">
                                 <summary>features.txt</summary>
@@ -642,11 +579,10 @@
                             <img src="StoryInColor.webp" width="1200" height="630" alt="StoryInColor - editorial AI photo readings, magazine-quality palm, face, aura and more" loading="lazy">
                         </a>
                         <div class="work-body">
-                            <div class="work-meta">
-                                <span class="work-kind"><span class="gtile" data-glyph="storyincolor"></span>AI photo readings</span>
+                            <div class="work-head">
+                                <h3 class="work-title"><a href="https://www.storyincolor.com" target="_blank" rel="noopener">StoryInColor</a></h3>
                                 <span class="pill"><i></i>Live</span>
                             </div>
-                            <h3 class="work-title"><a href="https://www.storyincolor.com" target="_blank" rel="noopener">StoryInColor</a></h3>
                             <p class="work-desc">Upload a single photo and receive a magazine-quality editorial reading. Choose from 11 readings — palm, face, aura, iridology, handwriting, beauty report, hairstyle analysis, color analysis, skincare, style audit, and coloring page. Each output is a durable, shareable portrait spread.</p>
                             <details class="note feat">
                                 <summary>features.txt</summary>
@@ -668,11 +604,10 @@
                             <img src="Inbox Transaction Viewer.webp" width="2112" height="1518" alt="Inbox Transaction Viewer - Gmail Stripe integration showing customer data" loading="lazy">
                         </a>
                         <div class="work-body">
-                            <div class="work-meta">
-                                <span class="work-kind"><span class="gtile" data-glyph="inbox"></span>Stripe in Gmail</span>
+                            <div class="work-head">
+                                <h3 class="work-title"><a href="inbox-transaction-viewer/">Inbox Transaction Viewer</a></h3>
                                 <span class="pill"><i></i>Live</span>
                             </div>
-                            <h3 class="work-title"><a href="inbox-transaction-viewer/">Inbox Transaction Viewer</a></h3>
                             <p class="work-desc">View Stripe customer data directly in Gmail. See subscription details, transaction history, and customer value without leaving your inbox.</p>
                             <details class="note feat">
                                 <summary>features.txt</summary>
@@ -693,11 +628,10 @@
                             <img src="paidornot-card-2.webp" width="2560" height="1280" alt="PaidOrNot - who gets paid on this page? 13 paid links on this page, paid next to not paid" loading="lazy">
                         </a>
                         <div class="work-body">
-                            <div class="work-meta">
-                                <span class="work-kind"><span class="gtile" data-glyph="paidornot"></span>Chrome extension</span>
+                            <div class="work-head">
+                                <h3 class="work-title"><a href="affiliate-link-detector.html">PaidOrNot</a></h3>
                                 <span class="pill"><i></i>Live</span>
                             </div>
-                            <h3 class="work-title"><a href="affiliate-link-detector.html">PaidOrNot</a></h3>
                             <p class="work-desc">Who gets paid when you click? A free Chrome extension that shows which links on a page are affiliate links, who is credited, and whether the page discloses it. Formerly Affiliate Link Detector.</p>
                             <details class="note feat">
                                 <summary>features.txt</summary>
@@ -709,7 +643,24 @@
                                     <li>No network requests, no account</li>
                                 </ul>
                             </details>
-                            <div class="work-links"><a href="affiliate-link-detector.html">Learn more →</a><a href="guides/">Shopper guides →</a></div>
+                            <details class="note feat guides">
+                                <summary>guides.txt</summary>
+                                <ul>
+                                    <li><a href="/guides/how-to-tell-if-a-link-is-an-affiliate-link/">How to tell if a link is an affiliate link</a></li>
+                                    <li><a href="/guides/are-short-links-affiliate-links/">Are amzn.to and other short links affiliate links?</a></li>
+                                    <li><a href="/guides/affiliate-link-vs-referral-link/">Affiliate link vs referral link</a></li>
+                                    <li><a href="/guides/remove-affiliate-tag-from-link/">How to remove the affiliate tag from an Amazon link</a></li>
+                                    <li><a href="/guides/we-may-earn-a-commission-meaning/">What "we may earn a commission" means</a></li>
+                                    <li><a href="/guides/does-an-affiliate-link-cost-more/">Does an affiliate link cost more?</a></li>
+                                    <li><a href="/guides/are-best-of-lists-paid/">Are "best of" lists paid?</a></li>
+                                    <li><a href="/guides/review-sites-without-affiliate-links/">Review sites without affiliate links</a></li>
+                                    <li><a href="/guides/who-gets-credit-when-you-buy/">How to make sure a creator gets credit for your purchase</a></li>
+                                    <li><a href="/guides/coupon-extensions-and-affiliate-links/">Do coupon extensions replace affiliate links?</a></li>
+                                    <li><a href="/guides/which-extension-adds-affiliate-tags/">Which extension adds affiliate tags?</a></li>
+                                    <li><a href="/guides/affiliate-link-checker-extensions/">Affiliate link checker extensions</a></li>
+                                </ul>
+                            </details>
+                            <div class="work-links"><a href="affiliate-link-detector.html">Learn more →</a><a href="guides/">All 12 guides →</a></div>
                         </div>
                     </article>
 
@@ -719,11 +670,10 @@
                             <img src="cleanlot-card.webp" width="960" height="600" alt="CleanLot - one car search sorted by lowest price, before and after: the $2,995 car first instead of a $35,725 sponsored banner" loading="lazy">
                         </a>
                         <div class="work-body">
-                            <div class="work-meta">
-                                <span class="work-kind"><span class="gtile" data-glyph="cleanlot"></span>Chrome extension</span>
+                            <div class="work-head">
+                                <h3 class="work-title"><a href="cleanlot.html">CleanLot</a></h3>
                                 <span class="pill pill--soon"><i></i>Coming soon</span>
                             </div>
-                            <h3 class="work-title"><a href="cleanlot.html">CleanLot</a></h3>
                             <p class="work-desc">Your sort order is the order you see. A free Chrome extension that hides sponsored listings, promoted listings and ads on autotrader.com. Coming soon to the Chrome Web Store.</p>
                             <details class="note feat">
                                 <summary>features.txt</summary>
@@ -735,7 +685,16 @@
                                     <li>No data collected, no account</li>
                                 </ul>
                             </details>
-                            <div class="work-links"><a href="cleanlot.html">Learn more →</a></div>
+                            <details class="note feat guides">
+                                <summary>guides.txt</summary>
+                                <ul>
+                                    <li><a href="/cleanlot/autotrader-ad-blocker/">Ad blocker for Autotrader: how to hide ads and sponsored listings</a></li>
+                                    <li><a href="/cleanlot/autotrader-sort-by-price/">Why Autotrader's "Price - Lowest" sort does not start with the cheapest car</a></li>
+                                    <li><a href="/cleanlot/autotrader-sponsored-featured-labels/">What "Sponsored", "Featured", "Picked for You" and "Similar Match" mean on Autotrader</a></li>
+                                    <li><a href="/cleanlot/autotrader-beyond-radius/">What "Beyond Radius" means on Autotrader</a></li>
+                                </ul>
+                            </details>
+                            <div class="work-links"><a href="cleanlot.html">Learn more →</a><a href="cleanlot.html#guides">Autotrader guides →</a></div>
                         </div>
                     </article>
 
@@ -745,11 +704,10 @@
                             <img src="RangeExtenderApp.webp" width="1536" height="1024" alt="Drone Range Extender - Mobile app interface for drone signal amplification" loading="lazy">
                         </div>
                         <div class="work-body">
-                            <div class="work-meta">
-                                <span class="work-kind"><span class="gtile" data-glyph="drone"></span>Mobile app</span>
+                            <div class="work-head">
+                                <h3 class="work-title">Drone Range Extender</h3>
                                 <span class="pill pill--past"><i></i>Exited</span>
                             </div>
-                            <h3 class="work-title">Drone Range Extender</h3>
                             <p class="work-desc">Mobile app for extending drone flight range and improving signal strength. Enhanced connectivity and extended flight capabilities for drone enthusiasts.</p>
                             <details class="note feat">
                                 <summary>features.txt</summary>
@@ -763,83 +721,6 @@
                         </div>
                     </article>
 
-                </div>
-            </div>
-        </section>
-
-        <!-- ============ GUIDES ============ -->
-        <section class="panel panel--guides" id="guides" data-panel="guides" tabindex="-1" aria-labelledby="guides-title">
-            <div class="wrap">
-                <header class="panel-head">
-                    <h2 class="panel-title px" id="guides-title">Shopper guides</h2>
-                    <p class="panel-lede">Affiliate link guides for shoppers: for anyone reading a review, a gift guide or a creator's post who wants to know which links pay the site, what the line "we may earn a commission" means, and who gets paid when they buy. Written from the reader's side.</p>
-                </header>
-
-                <div class="topics">
-                    <div class="topic">
-                        <p class="topic-label">Is this link paid?</p>
-                        <a class="win" href="/guides/how-to-tell-if-a-link-is-an-affiliate-link/">
-                            <span class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-name">how-to-tell-if-a-link-is-an-affiliate-link</span></span>
-                            <span class="win-body"><span class="win-title" role="heading" aria-level="3">How to tell if a link is an affiliate link</span><span class="win-desc">Five signs you can read in an address (store tags, network addresses, short links, the site's own redirects and the rel="sponsored" label), and what no address can show.</span><span class="win-go">Read →</span></span>
-                        </a>
-                        <a class="win" href="/guides/are-short-links-affiliate-links/">
-                            <span class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-name">are-short-links-affiliate-links</span></span>
-                            <span class="win-body"><span class="win-title" role="heading" aria-level="3">Are amzn.to and other short links affiliate links?</span><span class="win-desc">Why short links made by stores and affiliate tools usually carry a commission, why a generic shortener may or may not, and how to find out where one leads.</span><span class="win-go">Read →</span></span>
-                        </a>
-                        <a class="win" href="/guides/affiliate-link-vs-referral-link/">
-                            <span class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-name">affiliate-link-vs-referral-link</span></span>
-                            <span class="win-body"><span class="win-title" role="heading" aria-level="3">Affiliate link vs referral link</span><span class="win-desc">How an affiliate link differs from a referral link or a personal code, who pays in each case, and why a code alone does not prove anyone is paid.</span><span class="win-go">Read →</span></span>
-                        </a>
-                        <a class="win" href="/guides/remove-affiliate-tag-from-link/">
-                            <span class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-name">remove-affiliate-tag-from-link</span></span>
-                            <span class="win-body"><span class="win-title" role="heading" aria-level="3">How to remove the affiliate tag from an Amazon link</span><span class="win-desc">How to delete the affiliate part of an Amazon, eBay or affiliate network address by hand, what tag-remover tools do, and the fair trade-off: the person who helped you is then not paid.</span><span class="win-go">Read →</span></span>
-                        </a>
-                    </div>
-
-                    <div class="topic">
-                        <p class="topic-label">Disclosures and the price you pay</p>
-                        <a class="win" href="/guides/we-may-earn-a-commission-meaning/">
-                            <span class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-name">we-may-earn-a-commission-meaning</span></span>
-                            <span class="win-body"><span class="win-title" role="heading" aria-level="3">What "we may earn a commission" means</span><span class="win-desc">Who pays the commission, why it can cover more than the item you clicked, and where on the page the line should sit.</span><span class="win-go">Read →</span></span>
-                        </a>
-                        <a class="win" href="/guides/does-an-affiliate-link-cost-more/">
-                            <span class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-name">does-an-affiliate-link-cost-more</span></span>
-                            <span class="win-body"><span class="win-title" role="heading" aria-level="3">Does an affiliate link cost more?</span><span class="win-desc">Who pays the commission, what store terms say about the price you are charged, and the one question an affiliate link cannot answer: whether another store is cheaper.</span><span class="win-go">Read →</span></span>
-                        </a>
-                        <a class="win" href="/guides/are-best-of-lists-paid/">
-                            <span class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-name">are-best-of-lists-paid</span></span>
-                            <span class="win-body"><span class="win-title" role="heading" aria-level="3">Are "best of" lists paid?</span><span class="win-desc">Five checks that show how a review page earns, and the signs that someone actually used what they recommend.</span><span class="win-go">Read →</span></span>
-                        </a>
-                        <a class="win" href="/guides/review-sites-without-affiliate-links/">
-                            <span class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-name">review-sites-without-affiliate-links</span></span>
-                            <span class="win-body"><span class="win-title" role="heading" aria-level="3">Review sites without affiliate links</span><span class="win-desc">The other ways review sites fund themselves, why even member-funded ones may earn some commission, and six checks that show how any review site is paid.</span><span class="win-go">Read →</span></span>
-                        </a>
-                    </div>
-
-                    <div class="topic">
-                        <p class="topic-label">Who gets the commission</p>
-                        <a class="win" href="/guides/who-gets-credit-when-you-buy/">
-                            <span class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-name">who-gets-credit-when-you-buy</span></span>
-                            <span class="win-body"><span class="win-title" role="heading" aria-level="3">How to make sure a creator gets credit for your purchase</span><span class="win-desc">How stores usually decide which link is credited, and what to do if you want the commission to go to someone you follow.</span><span class="win-go">Read →</span></span>
-                        </a>
-                        <a class="win" href="/guides/coupon-extensions-and-affiliate-links/">
-                            <span class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-name">coupon-extensions-and-affiliate-links</span></span>
-                            <span class="win-body"><span class="win-title" role="heading" aria-level="3">Do coupon extensions replace affiliate links?</span><span class="win-desc">What Chrome's 2025 rules allow, what was reported about coupon extensions, with dates and sources, and how to check your own browser.</span><span class="win-go">Read →</span></span>
-                        </a>
-                        <a class="win" href="/guides/which-extension-adds-affiliate-tags/">
-                            <span class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-name">which-extension-adds-affiliate-tags</span></span>
-                            <span class="win-body"><span class="win-title" role="heading" aria-level="3">Which extension adds affiliate tags?</span><span class="win-desc">A step-by-step way to find out whether one of your own extensions changes store links: compare one link in an Incognito window and your normal window, then switch extensions off in halves until one is left.</span><span class="win-go">Read →</span></span>
-                        </a>
-                        <a class="win" href="/guides/affiliate-link-checker-extensions/">
-                            <span class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-name">affiliate-link-checker-extensions</span></span>
-                            <span class="win-body"><span class="win-title" role="heading" aria-level="3">Affiliate link checker extensions</span><span class="win-desc">Five kinds of checker extension sorted by the question each answers, and the questions none of them can.</span><span class="win-go">Read →</span></span>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="panel-foot">
-                    <a class="btn" href="/guides/">All guides →</a>
-                    <p>Written by ipekai.com. No affiliate links.</p>
                 </div>
             </div>
         </section>
@@ -905,17 +786,6 @@
             </span>
             <span class="dock-label">products</span>
         </a>
-        <a class="dock-item" href="#guides" data-go="guides">
-            <span class="dock-icon">
-                <svg viewBox="0 0 50 50" aria-hidden="true">
-                    <rect x="9" y="5" width="33" height="40" rx="5" fill="#ffd7e0"/>
-                    <rect x="9" y="5" width="8" height="40" rx="4" fill="#ffbccb"/>
-                    <path d="M22 17h14M22 22.5h14M22 28h9" stroke="#ef8ea6" stroke-width="2.2" stroke-linecap="round"/>
-                    <path d="M33 5v13l3.2-2.6L39.4 18V5z" fill="#ff6f8e"/>
-                </svg>
-            </span>
-            <span class="dock-label">guides</span>
-        </a>
         <a class="dock-item" href="#about" data-go="about">
             <span class="dock-icon">
                 <svg viewBox="0 0 50 50" aria-hidden="true">
@@ -928,6 +798,17 @@
                 </svg>
             </span>
             <span class="dock-label">about</span>
+        </a>
+        <a class="dock-item" href="mailto:info@ipekai.com">
+            <span class="dock-icon">
+                <svg viewBox="0 0 50 50" aria-hidden="true">
+                    <rect x="4" y="10" width="42" height="30" rx="5" fill="#fff3d1"/>
+                    <path d="M7 14.5l18 13.5 18-13.5" fill="none" stroke="#e0ad45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="34" y="14" width="8" height="9.5" rx="1.2" fill="#ff8a65"/>
+                    <path d="M35.5 16.5h5M35.5 19h5" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/>
+                </svg>
+            </span>
+            <span class="dock-label">contact</span>
         </a>
     </nav>
 
@@ -1054,27 +935,8 @@
             ]
         };
 
-        /* small LED tiles next to each product name */
+
         var NS = 'http://www.w3.org/2000/svg';
-        document.querySelectorAll('[data-glyph]').forEach(function (el) {
-            var g = G[el.getAttribute('data-glyph')];
-            if (!g) return;
-            var s = document.createElementNS(NS, 'svg');
-            s.setAttribute('viewBox', '0 0 16 12');
-            s.setAttribute('aria-hidden', 'true');
-            s.setAttribute('shape-rendering', 'crispEdges');
-            g.forEach(function (row, y) {
-                for (var x = 0; x < 16; x++) {
-                    if (row.charAt(x) !== '#') continue;
-                    var r = document.createElementNS(NS, 'rect');
-                    r.setAttribute('x', x); r.setAttribute('y', y);
-                    r.setAttribute('width', 1); r.setAttribute('height', 1);
-                    r.setAttribute('fill', '#ffc21a');
-                    s.appendChild(r);
-                }
-            });
-            el.appendChild(s);
-        });
 
         /* ---------- the chip ---------- */
         var chip = (function () {
@@ -1171,17 +1033,29 @@
             };
         })();
 
-        /* ---------- panels: welcome / products / guides / about ---------- */
+        /* ---------- panels: welcome / products / guides / about ----------
+           Scrolling down on the hero flicks it away, the product cards land
+           one by one in a small fanned deck where the chip was, then deal out
+           to the grid. Scrolling up at the top of the grid pushes the cards
+           down and drops the hero back in. */
         var panels = {};
         document.querySelectorAll('[data-panel]').forEach(function (p) { panels[p.getAttribute('data-panel')] = p; });
         var current = null;
+        var busy = false;
+        var root = document.documentElement;
+        var canAnimate = !reduce && !!Element.prototype.animate;
+        var EASE = 'cubic-bezier(.18,.85,.25,1)';
+        var LAND = 'cubic-bezier(.22,1,.36,1)';    // fast, then a long soft landing
+        var FLICK = 'cubic-bezier(.55,0,.85,.4)';  // speeds up, like a flicked scroll
+        var SWING = 'cubic-bezier(.65,0,.35,1)';   // eases in and out
 
         function fromHash() {
             var h = location.hash.replace('#', '');
             return panels[h] ? h : 'welcome';
         }
 
-        function show(name, origin) {
+        /* switch the visible panel, no animation */
+        function show(name) {
             if (name === current) return;
             var first = current === null;
             current = name;
@@ -1196,74 +1070,160 @@
             if (!first) {
                 window.scrollTo(0, 0);
                 panels[name].focus({ preventScroll: true });
-                enter(name, origin);
             }
         }
 
-        function centerOf(el) {
-            var r = el.getBoundingClientRect();
-            return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+        function go(name, push) {
+            if (busy || name === current) return;
+            var from = current;
+            if (push !== false) history.pushState({ panel: name }, '', name === 'welcome' ? location.pathname + location.search : '#' + name);
+            if (!canAnimate) { show(name); return; }
+            if (from === 'welcome' && name === 'products') { flickToProducts(); return; }
+            if (from === 'products' && name === 'welcome') { pushBackToWelcome(); return; }
+            show(name);
+            if (name === 'products') deal(); else enter(name);
         }
 
-        function enter(name, origin) {
-            if (reduce || !Element.prototype.animate) return;
-            var ease = 'cubic-bezier(.18,.85,.25,1)';
-            if (name === 'products') {
-                /* cards spill out of the folder that was clicked */
-                var src = (origin && origin.closest && origin.closest('.dock')) ? origin : document.querySelector('.dock [data-go="products"]');
-                var o = centerOf(src.querySelector('.dock-icon') || src);
-                document.querySelectorAll('.work').forEach(function (card, n) {
-                    var c = centerOf(card);
-                    var rot = (n % 2 ? 1 : -1) * (5 + Math.random() * 7);
-                    card.animate([
-                        { transform: 'translate(' + (o.x - c.x) + 'px,' + (o.y - c.y) + 'px) scale(.14) rotate(' + rot + 'deg)', opacity: 0 },
-                        { opacity: 1, offset: .3 },
-                        { transform: 'none', opacity: 1 }
-                    ], { duration: 860, delay: n * 60, easing: ease, fill: 'backwards' });
+        /* the hero leaves upward, fast, then the deck */
+        function flickToProducts() {
+            busy = true;
+            var poster = panels.welcome.querySelector('.poster');
+            var flick = poster.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-105vh)' }],
+                { duration: 400, easing: FLICK, fill: 'forwards' });
+            flick.onfinish = function () {
+                show('products');
+                flick.cancel();
+                deal();
+            };
+        }
+
+        /* cards land one by one in a fanned deck, then deal out to the grid */
+        function deal() {
+            var cards = [].slice.call(panels.products.querySelectorAll('.work'));
+            if (!cards.length) { busy = false; return; }
+            busy = true;
+            if (window.innerWidth <= 900) {
+                cards.forEach(function (c, i) {
+                    c.animate([{ opacity: 0, transform: 'translateY(40px)' }, { opacity: 1, transform: 'none' }],
+                        { duration: 700, delay: i * 70, easing: LAND, fill: 'backwards' });
                 });
-            } else if (name === 'guides') {
-                var head = panels.guides.querySelector('.panel-head');
-                head.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 600, easing: ease, fill: 'backwards' });
-                panels.guides.querySelectorAll('.topic').forEach(function (t, col) {
-                    t.querySelectorAll('.topic-label, .win').forEach(function (w, row) {
-                        w.animate([{ opacity: 0, transform: 'translateY(26px) scale(.98)' }, { opacity: 1, transform: 'none' }],
-                            { duration: 700, delay: 80 + col * 70 + row * 55, easing: ease, fill: 'backwards' });
-                    });
+                busy = false;
+                return;
+            }
+            root.classList.add('dealing');
+            var n = cards.length;
+            var cx = window.innerWidth / 2, cy = window.innerHeight * 0.44;
+            var unit = cards[0].getBoundingClientRect().width;
+            var pose = cards.map(function (c, i) {
+                var r = c.getBoundingClientRect();
+                var k = i - (n - 1) / 2;                       // -3 .. 3 for seven cards
+                var dx = cx - (r.left + r.width / 2) + k * 9;  // a slight fan
+                var dy = cy - (r.top + r.height / 2) - Math.abs(k) * 3;
+                var sc = 0.35 * unit / r.width;                // the wide card shrinks to the same size
+                return function (lift) {
+                    return 'translate(' + dx.toFixed(1) + 'px,' + (dy - lift).toFixed(1) + 'px) scale(' + sc.toFixed(3) + ') rotate(' + (k * 2.5) + 'deg)';
+                };
+            });
+            var landing = cards.map(function (c, i) {
+                return c.animate([{ opacity: 0, transform: pose[i](48) }, { opacity: 1, transform: pose[i](0) }],
+                    { duration: 300, delay: i * 95, easing: LAND, fill: 'both' });
+            });
+            setTimeout(function () {
+                cards.forEach(function (c, i) {
+                    c.animate([{ opacity: 1, transform: pose[i](0) }, { opacity: 1, transform: 'none' }],
+                        { duration: 850, delay: i * 30, easing: LAND, fill: 'backwards' });
+                    landing[i].cancel();
                 });
-            } else if (name === 'about') {
+                setTimeout(function () { root.classList.remove('dealing'); busy = false; }, 850 + (n - 1) * 30);
+            }, (n - 1) * 95 + 300 + 140);
+        }
+
+        /* the cards drop away and the hero comes back down from above */
+        function pushBackToWelcome() {
+            busy = true;
+            var panel = panels.products;
+            var r = panel.getBoundingClientRect();
+            panel.classList.add('leaving');
+            panel.style.top = r.top + 'px';
+            panel.style.height = r.height + 'px';
+            var cards = [].slice.call(panel.querySelectorAll('.work'));
+            cards.forEach(function (c) {
+                c.animate([{ transform: 'none' }, { transform: 'translateY(104vh)' }], { duration: 550, easing: SWING, fill: 'forwards' });
+            });
+            show('welcome');
+            panels.welcome.querySelector('.poster').animate([{ transform: 'translateY(-105vh)' }, { transform: 'translateY(0)' }],
+                { duration: 550, easing: SWING });
+            setTimeout(function () {
+                panel.classList.remove('leaving');
+                panel.style.top = panel.style.height = '';
+                cards.forEach(function (c) { c.getAnimations().forEach(function (a) { a.cancel(); }); });
+                busy = false;
+            }, 580);
+        }
+
+        function enter(name) {
+            if (name === 'about') {
                 var back = panels.about.querySelector('.print--back');
                 var front = panels.about.querySelector('.print--front');
-                back.animate([{ opacity: 0, transform: 'translate(40px,-60px) rotate(18deg)' }, { opacity: 1, transform: 'rotate(6deg)' }], { duration: 900, easing: ease, fill: 'backwards' });
-                front.animate([{ opacity: 0, transform: 'translate(-40px,-80px) rotate(-16deg)' }, { opacity: 1, transform: 'rotate(-5deg)' }], { duration: 900, delay: 90, easing: ease, fill: 'backwards' });
-                panels.about.querySelector('.clip').animate([{ opacity: 0, transform: 'translateY(-30px) rotate(30deg)' }, { opacity: 1, transform: 'rotate(10deg)' }], { duration: 700, delay: 380, easing: ease, fill: 'backwards' });
-                panels.about.querySelectorAll('.about-copy > *, .note').forEach(function (el, n) {
-                    el.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 650, delay: 120 + n * 60, easing: ease, fill: 'backwards' });
+                back.animate([{ opacity: 0, transform: 'translate(40px,-60px) rotate(18deg)' }, { opacity: 1, transform: 'rotate(6deg)' }], { duration: 900, easing: EASE, fill: 'backwards' });
+                front.animate([{ opacity: 0, transform: 'translate(-40px,-80px) rotate(-16deg)' }, { opacity: 1, transform: 'rotate(-5deg)' }], { duration: 900, delay: 90, easing: EASE, fill: 'backwards' });
+                panels.about.querySelector('.clip').animate([{ opacity: 0, transform: 'translateY(-30px) rotate(30deg)' }, { opacity: 1, transform: 'rotate(10deg)' }], { duration: 700, delay: 380, easing: EASE, fill: 'backwards' });
+                panels.about.querySelectorAll('.about-copy > *, .note').forEach(function (el, i) {
+                    el.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 650, delay: 120 + i * 60, easing: EASE, fill: 'backwards' });
                 });
             } else if (name === 'welcome') {
-                panels.welcome.querySelectorAll('.poster-l > *, .poster-r > *').forEach(function (el, n) {
-                    el.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: n * 60, easing: ease, fill: 'backwards' });
-                });
-                document.querySelector('.poster-chip').animate([{ opacity: 0, transform: 'translateY(-40px) rotate(-6deg) scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 900, easing: 'cubic-bezier(.2,.9,.3,1.15)', fill: 'backwards' });
+                panels.welcome.querySelector('.poster').animate([{ opacity: 0, transform: 'translateY(-40px)' }, { opacity: 1, transform: 'none' }],
+                    { duration: 700, easing: LAND, fill: 'backwards' });
             }
-        }
-
-        function go(name, origin) {
-            var url = name === 'welcome' ? location.pathname + location.search : '#' + name;
-            if (name !== current) history.pushState({ panel: name }, '', url);
-            show(name, origin);
         }
 
         document.addEventListener('click', function (e) {
             var a = e.target.closest('[data-go]');
             if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
             e.preventDefault();
-            go(a.getAttribute('data-go'), a);
+            go(a.getAttribute('data-go'));
         });
-        window.addEventListener('popstate', function () { show(fromHash()); });
-        window.addEventListener('hashchange', function () { show(fromHash()); });
+        function sync() {
+            if (busy) { setTimeout(sync, 120); return; }
+            go(fromHash(), false);
+        }
+        window.addEventListener('popstate', sync);
+        window.addEventListener('hashchange', sync);
         document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape' && current !== 'welcome') go('welcome');
         });
+
+        /* scroll down on the hero opens the products; scroll up at their top goes back */
+        if (window.matchMedia('(hover: hover)').matches) {
+            var wheelDown = 0, wheelUp = 0, quietUntil = 0, lockUntil = 0;
+            window.addEventListener('wheel', function (e) {
+                var now = performance.now();
+                if (busy || now < lockUntil) { wheelDown = wheelUp = 0; return; }
+                if (current === 'welcome') {
+                    if (e.deltaY > 0) {
+                        wheelDown += e.deltaY;
+                        if (wheelDown >= 40) { wheelDown = 0; lockUntil = now + 1500; go('products'); }
+                    } else wheelDown = 0;
+                } else if (current === 'products') {
+                    if (window.scrollY > 1) { wheelUp = 0; quietUntil = now + 600; }
+                    else if (e.deltaY < 0) {
+                        if (now >= quietUntil) {
+                            wheelUp -= e.deltaY;
+                            if (wheelUp >= 60) { wheelUp = 0; lockUntil = now + 1500; go('welcome'); }
+                        }
+                    } else wheelUp = 0;
+                }
+            }, { passive: true });
+        }
+        /* on touch screens, a swipe up on the hero does the same */
+        var touchY = null;
+        panels.welcome.addEventListener('touchstart', function (e) { touchY = e.touches[0].clientY; }, { passive: true });
+        panels.welcome.addEventListener('touchend', function (e) {
+            if (touchY === null) return;
+            var dy = e.changedTouches[0].clientY - touchY;
+            touchY = null;
+            if (dy < -60 && root.scrollHeight <= window.innerHeight + 4) go('products');
+        }, { passive: true });
 
         show(fromHash());
     })();
