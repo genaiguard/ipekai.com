@@ -23,14 +23,22 @@ a{color:#2438d6}
 a:focus-visible{outline:3px solid #97a8ff;outline-offset:2px}
 blockquote{margin:1rem 0;padding:.2rem 1rem;border-left:3px solid #ced4da;color:#495057}
 code{font-size:.92em;background:#f1f3f5;padding:.1em .3em;border-radius:.25em;word-break:break-all}
-pre{overflow-x:auto;background:#f1f3f5;padding:1rem;border-radius:.5rem}
-pre code{background:none;padding:0;word-break:normal}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f3f5;padding:1rem;border-radius:.5rem}
+pre code{background:none;padding:0;word-break:break-all}
 .table-wrap{overflow-x:auto;margin:1rem 0}
 table{border-collapse:collapse;width:100%;font-size:.92rem}
 th,td{border:1px solid #dee2e6;padding:.45rem .6rem;text-align:left;vertical-align:top}
 th{background:#f8f9fa}
 img{max-width:100%;height:auto}
 hr{border:0;border-top:1px solid #dee2e6;margin:2rem 0}
+td a,td code{overflow-wrap:anywhere}
+@media (max-width:640px){
+  .table-wrap table,.table-wrap tbody,.table-wrap tr,.table-wrap td{display:block;width:auto}
+  .table-wrap thead{display:none}
+  .table-wrap tr{border:1px solid #dee2e6;border-radius:.6rem;margin:0 0 .8rem;padding:.5rem .75rem;background:#fff}
+  .table-wrap td{border:0;padding:.3rem 0}
+  .table-wrap td[data-label]::before{content:attr(data-label);display:block;font-size:.78rem;font-weight:600;color:#6c757d}
+}
 .site-foot{text-align:center;font-size:.85rem;color:#6c757d;padding:0 5% 2.5rem}
 .site-foot a{color:#6c757d}
 </style>
@@ -125,24 +133,24 @@ hr{border:0;border-top:1px solid #dee2e6;margin:2rem 0}
 </thead>
 <tbody>
 <tr>
-<td>Same tag in both windows, and it is the creator's</td>
-<td>Nothing in your browser changed it during this test.</td>
+<td data-label="What you saw">Same tag in both windows, and it is the creator's</td>
+<td data-label="What it most likely means">Nothing in your browser changed it during this test.</td>
 </tr>
 <tr>
-<td>Different tag on hover, only in your normal window</td>
-<td>Something in your normal window rewrote the link on the page, most likely an extension with access to that site.</td>
+<td data-label="What you saw">Different tag on hover, only in your normal window</td>
+<td data-label="What it most likely means">Something in your normal window rewrote the link on the page, most likely an extension with access to that site.</td>
 </tr>
 <tr>
-<td>Same hover address, different store address, only in your normal window</td>
-<td>A change at the click or in a redirect, again most likely an extension.</td>
+<td data-label="What you saw">Same hover address, different store address, only in your normal window</td>
+<td data-label="What it most likely means">A change at the click or in a redirect, again most likely an extension.</td>
 </tr>
 <tr>
-<td>The same unexpected tag in both windows</td>
-<td>The site or the redirect chain, not your extensions. Some sites convert ordinary store links into affiliate links at the moment of the click.</td>
+<td data-label="What you saw">The same unexpected tag in both windows</td>
+<td data-label="What it most likely means">The site or the redirect chain, not your extensions. Some sites convert ordinary store links into affiliate links at the moment of the click.</td>
 </tr>
 <tr>
-<td>Same address, but extra tabs or history entries only in your normal window</td>
-<td>Possibly a background visit that sets the credit without changing the address you see.</td>
+<td data-label="What you saw">Same address, but extra tabs or history entries only in your normal window</td>
+<td data-label="What it most likely means">Possibly a background visit that sets the credit without changing the address you see.</td>
 </tr>
 </tbody>
 </table></div>

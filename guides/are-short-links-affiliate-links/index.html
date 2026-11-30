@@ -23,14 +23,22 @@ a{color:#2438d6}
 a:focus-visible{outline:3px solid #97a8ff;outline-offset:2px}
 blockquote{margin:1rem 0;padding:.2rem 1rem;border-left:3px solid #ced4da;color:#495057}
 code{font-size:.92em;background:#f1f3f5;padding:.1em .3em;border-radius:.25em;word-break:break-all}
-pre{overflow-x:auto;background:#f1f3f5;padding:1rem;border-radius:.5rem}
-pre code{background:none;padding:0;word-break:normal}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f3f5;padding:1rem;border-radius:.5rem}
+pre code{background:none;padding:0;word-break:break-all}
 .table-wrap{overflow-x:auto;margin:1rem 0}
 table{border-collapse:collapse;width:100%;font-size:.92rem}
 th,td{border:1px solid #dee2e6;padding:.45rem .6rem;text-align:left;vertical-align:top}
 th{background:#f8f9fa}
 img{max-width:100%;height:auto}
 hr{border:0;border-top:1px solid #dee2e6;margin:2rem 0}
+td a,td code{overflow-wrap:anywhere}
+@media (max-width:640px){
+  .table-wrap table,.table-wrap tbody,.table-wrap tr,.table-wrap td{display:block;width:auto}
+  .table-wrap thead{display:none}
+  .table-wrap tr{border:1px solid #dee2e6;border-radius:.6rem;margin:0 0 .8rem;padding:.5rem .75rem;background:#fff}
+  .table-wrap td{border:0;padding:.3rem 0}
+  .table-wrap td[data-label]::before{content:attr(data-label);display:block;font-size:.78rem;font-weight:600;color:#6c757d}
+}
 .site-foot{text-align:center;font-size:.85rem;color:#6c757d;padding:0 5% 2.5rem}
 .site-foot a{color:#6c757d}
 </style>
@@ -114,34 +122,34 @@ hr{border:0;border-top:1px solid #dee2e6;margin:2rem 0}
 </thead>
 <tbody>
 <tr>
-<td><code>amzn.to/xxxxxxx</code></td>
-<td>Amazon</td>
-<td>Usually made with Amazon's Associates link tool, which puts the member's ID inside. Likely an affiliate link.</td>
+<td data-label="Short link"><code>amzn.to/xxxxxxx</code></td>
+<td data-label="Who runs it">Amazon</td>
+<td data-label="What it usually means">Usually made with Amazon's Associates link tool, which puts the member's ID inside. Likely an affiliate link.</td>
 </tr>
 <tr>
-<td><code>link.amazon/xxxxxxx</code></td>
-<td>Amazon (the <code>.amazon</code> domain is managed by Amazon Registry Services, according to the <a href="https://www.iana.org/domains/root/db/amazon.html" rel="noopener">IANA root zone database</a>)</td>
-<td>A newer Amazon short address. The ones we followed by hand in our own measurement on 29-30 November 2026 led to affiliate links.</td>
+<td data-label="Short link"><code>link.amazon/xxxxxxx</code></td>
+<td data-label="Who runs it">Amazon (the <code>.amazon</code> domain is managed by Amazon Registry Services, according to the <a href="https://www.iana.org/domains/root/db/amazon.html" rel="noopener">IANA root zone database</a>)</td>
+<td data-label="What it usually means">A newer Amazon short address. The ones we followed by hand in our own measurement on 29-30 November 2026 led to affiliate links.</td>
 </tr>
 <tr>
-<td><code>geni.us/xxxxxxx</code></td>
-<td>Geniuslink, a link service for creators</td>
-<td>Geniuslink says its links work by "automatically adding the appropriate affiliate tracking parameters" (<a href="https://geniuslink.com/blog/what-is-a-geni-us-link/" rel="noopener">Geniuslink, What is a geni.us link?</a>, 18 May 2026). Likely an affiliate link.</td>
+<td data-label="Short link"><code>geni.us/xxxxxxx</code></td>
+<td data-label="Who runs it">Geniuslink, a link service for creators</td>
+<td data-label="What it usually means">Geniuslink says its links work by "automatically adding the appropriate affiliate tracking parameters" (<a href="https://geniuslink.com/blog/what-is-a-geni-us-link/" rel="noopener">Geniuslink, What is a geni.us link?</a>, 18 May 2026). Likely an affiliate link.</td>
 </tr>
 <tr>
-<td>An affiliate network's or link plugin's own short domain</td>
-<td>The network or plugin</td>
-<td>Built for paid links. Likely an affiliate link.</td>
+<td data-label="Short link">An affiliate network's or link plugin's own short domain</td>
+<td data-label="Who runs it">The network or plugin</td>
+<td data-label="What it usually means">Built for paid links. Likely an affiliate link.</td>
 </tr>
 <tr>
-<td><code>bit.ly/xxxxxxx</code>, <code>tinyurl.com/xxxxxxx</code></td>
-<td>General-purpose shorteners</td>
-<td>Anything at all: a store, a news article, an affiliate link. The short address says nothing about payment.</td>
+<td data-label="Short link"><code>bit.ly/xxxxxxx</code>, <code>tinyurl.com/xxxxxxx</code></td>
+<td data-label="Who runs it">General-purpose shorteners</td>
+<td data-label="What it usually means">Anything at all: a store, a news article, an affiliate link. The short address says nothing about payment.</td>
 </tr>
 <tr>
-<td><code>t.co/xxxxxxx</code></td>
-<td>X (formerly Twitter)</td>
-<td>X says links shared on its service "will automatically be processed and shortened to an http://t.co link" (<a href="https://help.x.com/en/using-x/url-shortener" rel="noopener">X Help Center</a>). Every link posted there gets one, paid or not.</td>
+<td data-label="Short link"><code>t.co/xxxxxxx</code></td>
+<td data-label="Who runs it">X (formerly Twitter)</td>
+<td data-label="What it usually means">X says links shared on its service "will automatically be processed and shortened to an http://t.co link" (<a href="https://help.x.com/en/using-x/url-shortener" rel="noopener">X Help Center</a>). Every link posted there gets one, paid or not.</td>
 </tr>
 </tbody>
 </table></div>

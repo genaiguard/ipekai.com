@@ -23,14 +23,22 @@ a{color:#2438d6}
 a:focus-visible{outline:3px solid #97a8ff;outline-offset:2px}
 blockquote{margin:1rem 0;padding:.2rem 1rem;border-left:3px solid #ced4da;color:#495057}
 code{font-size:.92em;background:#f1f3f5;padding:.1em .3em;border-radius:.25em;word-break:break-all}
-pre{overflow-x:auto;background:#f1f3f5;padding:1rem;border-radius:.5rem}
-pre code{background:none;padding:0;word-break:normal}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f3f5;padding:1rem;border-radius:.5rem}
+pre code{background:none;padding:0;word-break:break-all}
 .table-wrap{overflow-x:auto;margin:1rem 0}
 table{border-collapse:collapse;width:100%;font-size:.92rem}
 th,td{border:1px solid #dee2e6;padding:.45rem .6rem;text-align:left;vertical-align:top}
 th{background:#f8f9fa}
 img{max-width:100%;height:auto}
 hr{border:0;border-top:1px solid #dee2e6;margin:2rem 0}
+td a,td code{overflow-wrap:anywhere}
+@media (max-width:640px){
+  .table-wrap table,.table-wrap tbody,.table-wrap tr,.table-wrap td{display:block;width:auto}
+  .table-wrap thead{display:none}
+  .table-wrap tr{border:1px solid #dee2e6;border-radius:.6rem;margin:0 0 .8rem;padding:.5rem .75rem;background:#fff}
+  .table-wrap td{border:0;padding:.3rem 0}
+  .table-wrap td[data-label]::before{content:attr(data-label);display:block;font-size:.78rem;font-weight:600;color:#6c757d}
+}
 .site-foot{text-align:center;font-size:.85rem;color:#6c757d;padding:0 5% 2.5rem}
 .site-foot a{color:#6c757d}
 </style>
@@ -196,34 +204,34 @@ hr{border:0;border-top:1px solid #dee2e6;margin:2rem 0}
 </thead>
 <tbody>
 <tr>
-<td>Is this link paid?</td>
-<td>Highlighter or detector</td>
-<td>Links a script converts only when clicked; whether the recommendation is honest</td>
+<td data-label="Your question">Is this link paid?</td>
+<td data-label="Kind of tool">Highlighter or detector</td>
+<td data-label="What it cannot tell you">Links a script converts only when clicked; whether the recommendation is honest</td>
 </tr>
 <tr>
-<td>Can I take the commission part out?</td>
-<td>Tag remover</td>
-<td>Stores and link shapes it does not cover. Once removed, the person who sent you is not paid</td>
+<td data-label="Your question">Can I take the commission part out?</td>
+<td data-label="Kind of tool">Tag remover</td>
+<td data-label="What it cannot tell you">Stores and link shapes it does not cover. Once removed, the person who sent you is not paid</td>
 </tr>
 <tr>
-<td>Where does this link go?</td>
-<td>Redirect tracer or link expander</td>
-<td>Nothing until it follows the link, and following an affiliate link can count as a click</td>
+<td data-label="Your question">Where does this link go?</td>
+<td data-label="Kind of tool">Redirect tracer or link expander</td>
+<td data-label="What it cannot tell you">Nothing until it follows the link, and following an affiliate link can count as a click</td>
 </tr>
 <tr>
-<td>Does the page say it is paid?</td>
-<td>Disclosure checker</td>
-<td>Whether the review is fair, or how big the commission is</td>
+<td data-label="Your question">Does the page say it is paid?</td>
+<td data-label="Kind of tool">Disclosure checker</td>
+<td data-label="What it cannot tell you">Whether the review is fair, or how big the commission is</td>
 </tr>
 <tr>
-<td>Who is credited if I buy now?</td>
-<td>Credit-change alert</td>
-<td>Credit a store keeps on its own servers</td>
+<td data-label="Your question">Who is credited if I buy now?</td>
+<td data-label="Kind of tool">Credit-change alert</td>
+<td data-label="What it cannot tell you">Credit a store keeps on its own servers</td>
 </tr>
 <tr>
-<td>What did the page leave out?</td>
-<td>None</td>
-<td>Products that pay nothing and were never mentioned. Compare two or three unrelated sites</td>
+<td data-label="Your question">What did the page leave out?</td>
+<td data-label="Kind of tool">None</td>
+<td data-label="What it cannot tell you">Products that pay nothing and were never mentioned. Compare two or three unrelated sites</td>
 </tr>
 </tbody>
 </table></div>

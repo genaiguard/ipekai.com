@@ -23,14 +23,22 @@ a{color:#2438d6}
 a:focus-visible{outline:3px solid #97a8ff;outline-offset:2px}
 blockquote{margin:1rem 0;padding:.2rem 1rem;border-left:3px solid #ced4da;color:#495057}
 code{font-size:.92em;background:#f1f3f5;padding:.1em .3em;border-radius:.25em;word-break:break-all}
-pre{overflow-x:auto;background:#f1f3f5;padding:1rem;border-radius:.5rem}
-pre code{background:none;padding:0;word-break:normal}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f3f5;padding:1rem;border-radius:.5rem}
+pre code{background:none;padding:0;word-break:break-all}
 .table-wrap{overflow-x:auto;margin:1rem 0}
 table{border-collapse:collapse;width:100%;font-size:.92rem}
 th,td{border:1px solid #dee2e6;padding:.45rem .6rem;text-align:left;vertical-align:top}
 th{background:#f8f9fa}
 img{max-width:100%;height:auto}
 hr{border:0;border-top:1px solid #dee2e6;margin:2rem 0}
+td a,td code{overflow-wrap:anywhere}
+@media (max-width:640px){
+  .table-wrap table,.table-wrap tbody,.table-wrap tr,.table-wrap td{display:block;width:auto}
+  .table-wrap thead{display:none}
+  .table-wrap tr{border:1px solid #dee2e6;border-radius:.6rem;margin:0 0 .8rem;padding:.5rem .75rem;background:#fff}
+  .table-wrap td{border:0;padding:.3rem 0}
+  .table-wrap td[data-label]::before{content:attr(data-label);display:block;font-size:.78rem;font-weight:600;color:#6c757d}
+}
 .site-foot{text-align:center;font-size:.85rem;color:#6c757d;padding:0 5% 2.5rem}
 .site-foot a{color:#6c757d}
 </style>
@@ -121,33 +129,33 @@ hr{border:0;border-top:1px solid #dee2e6;margin:2rem 0}
 <tbody>
 <tr>
 <td>Who usually shares it</td>
-<td>A review site, blog or creator, to a wide audience</td>
-<td>A customer, to people they know</td>
-<td>The advertiser, through a site or platform</td>
+<td data-label="Affiliate link">A review site, blog or creator, to a wide audience</td>
+<td data-label="Referral link or code">A customer, to people they know</td>
+<td data-label="Sponsored link or ad">The advertiser, through a site or platform</td>
 </tr>
 <tr>
 <td>Who pays</td>
-<td>The store</td>
-<td>The company running the invite program</td>
-<td>The advertiser</td>
+<td data-label="Affiliate link">The store</td>
+<td data-label="Referral link or code">The company running the invite program</td>
+<td data-label="Sponsored link or ad">The advertiser</td>
 </tr>
 <tr>
 <td>What is paid for</td>
-<td>A sale or signup through the link</td>
-<td>Each new customer referred</td>
-<td>The placement itself</td>
+<td data-label="Affiliate link">A sale or signup through the link</td>
+<td data-label="Referral link or code">Each new customer referred</td>
+<td data-label="Sponsored link or ad">The placement itself</td>
 </tr>
 <tr>
 <td>What you usually get</td>
-<td>Nothing extra</td>
-<td>Often a reward of your own</td>
-<td>Nothing extra</td>
+<td data-label="Affiliate link">Nothing extra</td>
+<td data-label="Referral link or code">Often a reward of your own</td>
+<td data-label="Sponsored link or ad">Nothing extra</td>
 </tr>
 <tr>
 <td>How it usually shows</td>
-<td>A store tag, a network address, a short link or a <code>/go/</code> redirect</td>
-<td>An invite link, a <code>?ref=</code> label or a code</td>
-<td>A "Sponsored" or "Ad" label</td>
+<td data-label="Affiliate link">A store tag, a network address, a short link or a <code>/go/</code> redirect</td>
+<td data-label="Referral link or code">An invite link, a <code>?ref=</code> label or a code</td>
+<td data-label="Sponsored link or ad">A "Sponsored" or "Ad" label</td>
 </tr>
 </tbody>
 </table></div>

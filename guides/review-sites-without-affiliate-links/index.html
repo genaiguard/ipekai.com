@@ -23,14 +23,22 @@ a{color:#2438d6}
 a:focus-visible{outline:3px solid #97a8ff;outline-offset:2px}
 blockquote{margin:1rem 0;padding:.2rem 1rem;border-left:3px solid #ced4da;color:#495057}
 code{font-size:.92em;background:#f1f3f5;padding:.1em .3em;border-radius:.25em;word-break:break-all}
-pre{overflow-x:auto;background:#f1f3f5;padding:1rem;border-radius:.5rem}
-pre code{background:none;padding:0;word-break:normal}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f3f5;padding:1rem;border-radius:.5rem}
+pre code{background:none;padding:0;word-break:break-all}
 .table-wrap{overflow-x:auto;margin:1rem 0}
 table{border-collapse:collapse;width:100%;font-size:.92rem}
 th,td{border:1px solid #dee2e6;padding:.45rem .6rem;text-align:left;vertical-align:top}
 th{background:#f8f9fa}
 img{max-width:100%;height:auto}
 hr{border:0;border-top:1px solid #dee2e6;margin:2rem 0}
+td a,td code{overflow-wrap:anywhere}
+@media (max-width:640px){
+  .table-wrap table,.table-wrap tbody,.table-wrap tr,.table-wrap td{display:block;width:auto}
+  .table-wrap thead{display:none}
+  .table-wrap tr{border:1px solid #dee2e6;border-radius:.6rem;margin:0 0 .8rem;padding:.5rem .75rem;background:#fff}
+  .table-wrap td{border:0;padding:.3rem 0}
+  .table-wrap td[data-label]::before{content:attr(data-label);display:block;font-size:.78rem;font-weight:600;color:#6c757d}
+}
 .site-foot{text-align:center;font-size:.85rem;color:#6c757d;padding:0 5% 2.5rem}
 .site-foot a{color:#6c757d}
 </style>
@@ -121,22 +129,22 @@ hr{border:0;border-top:1px solid #dee2e6;margin:2rem 0}
 </thead>
 <tbody>
 <tr>
-<td>Consumer Reports (US)</td>
-<td>"an independent, nonprofit member organization" (<a href="https://www.consumerreports.org/about-us/our-partners/commercial-partners" rel="noopener">partners page</a>)</td>
-<td>"we may earn an affiliate commission" when you shop through retailer links (same page)</td>
-<td>"we buy every product we rate and don't sell ads", its chief executive told the <a href="https://www.cjr.org/business_of_news/consumer-reports-wirecutter.php" rel="noopener">Columbia Journalism Review in 2018</a></td>
+<td data-label="Organisation">Consumer Reports (US)</td>
+<td data-label="Main funding, in its own words">"an independent, nonprofit member organization" (<a href="https://www.consumerreports.org/about-us/our-partners/commercial-partners" rel="noopener">partners page</a>)</td>
+<td data-label="Affiliate commission">"we may earn an affiliate commission" when you shop through retailer links (same page)</td>
+<td data-label="How products reach the testers">"we buy every product we rate and don't sell ads", its chief executive told the <a href="https://www.cjr.org/business_of_news/consumer-reports-wirecutter.php" rel="noopener">Columbia Journalism Review in 2018</a></td>
 </tr>
 <tr>
-<td>Which? (UK)</td>
-<td>"mainly involves member subscriptions to our commercial products and services" (<a href="https://www.which.co.uk/about-which/who-we-are/overview/" rel="noopener">who we are</a>)</td>
-<td>"gets commission from some retailer websites" (same page)</td>
-<td>"we buy nearly all of the products we test" (<a href="https://www.which.co.uk/about-which/testing-and-research/8281/our-statement-of-editorial-independence" rel="noopener">editorial independence</a>)</td>
+<td data-label="Organisation">Which? (UK)</td>
+<td data-label="Main funding, in its own words">"mainly involves member subscriptions to our commercial products and services" (<a href="https://www.which.co.uk/about-which/who-we-are/overview/" rel="noopener">who we are</a>)</td>
+<td data-label="Affiliate commission">"gets commission from some retailer websites" (same page)</td>
+<td data-label="How products reach the testers">"we buy nearly all of the products we test" (<a href="https://www.which.co.uk/about-which/testing-and-research/8281/our-statement-of-editorial-independence" rel="noopener">editorial independence</a>)</td>
 </tr>
 <tr>
-<td>CHOICE (Australia)</td>
-<td>"Membership fees provide most of our income" (<a href="https://www.choice.com.au/about-us/how-choice-is-run/how-choice-is-funded" rel="noopener">how CHOICE is funded</a>)</td>
-<td>"CHOICE may earn a commission" if you click a link and buy (same page)</td>
-<td>"wherever possible, we buy the products we test from retailers or via mystery shoppers" (same page)</td>
+<td data-label="Organisation">CHOICE (Australia)</td>
+<td data-label="Main funding, in its own words">"Membership fees provide most of our income" (<a href="https://www.choice.com.au/about-us/how-choice-is-run/how-choice-is-funded" rel="noopener">how CHOICE is funded</a>)</td>
+<td data-label="Affiliate commission">"CHOICE may earn a commission" if you click a link and buy (same page)</td>
+<td data-label="How products reach the testers">"wherever possible, we buy the products we test from retailers or via mystery shoppers" (same page)</td>
 </tr>
 </tbody>
 </table></div>

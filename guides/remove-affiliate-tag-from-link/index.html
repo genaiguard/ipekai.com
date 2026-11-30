@@ -23,14 +23,22 @@ a{color:#2438d6}
 a:focus-visible{outline:3px solid #97a8ff;outline-offset:2px}
 blockquote{margin:1rem 0;padding:.2rem 1rem;border-left:3px solid #ced4da;color:#495057}
 code{font-size:.92em;background:#f1f3f5;padding:.1em .3em;border-radius:.25em;word-break:break-all}
-pre{overflow-x:auto;background:#f1f3f5;padding:1rem;border-radius:.5rem}
-pre code{background:none;padding:0;word-break:normal}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f3f5;padding:1rem;border-radius:.5rem}
+pre code{background:none;padding:0;word-break:break-all}
 .table-wrap{overflow-x:auto;margin:1rem 0}
 table{border-collapse:collapse;width:100%;font-size:.92rem}
 th,td{border:1px solid #dee2e6;padding:.45rem .6rem;text-align:left;vertical-align:top}
 th{background:#f8f9fa}
 img{max-width:100%;height:auto}
 hr{border:0;border-top:1px solid #dee2e6;margin:2rem 0}
+td a,td code{overflow-wrap:anywhere}
+@media (max-width:640px){
+  .table-wrap table,.table-wrap tbody,.table-wrap tr,.table-wrap td{display:block;width:auto}
+  .table-wrap thead{display:none}
+  .table-wrap tr{border:1px solid #dee2e6;border-radius:.6rem;margin:0 0 .8rem;padding:.5rem .75rem;background:#fff}
+  .table-wrap td{border:0;padding:.3rem 0}
+  .table-wrap td[data-label]::before{content:attr(data-label);display:block;font-size:.78rem;font-weight:600;color:#6c757d}
+}
 .site-foot{text-align:center;font-size:.85rem;color:#6c757d;padding:0 5% 2.5rem}
 .site-foot a{color:#6c757d}
 </style>
@@ -127,34 +135,34 @@ hr{border:0;border-top:1px solid #dee2e6;margin:2rem 0}
 </thead>
 <tbody>
 <tr>
-<td>Amazon product link</td>
-<td><code>amazon.com/dp/B0EXAMPLE1?tag=examplereviews-20</code></td>
-<td><code>tag=</code> (and <code>ascsubtag=</code> if present)</td>
-<td><code>amazon.com/dp/</code> and the product code</td>
+<td data-label="Link type">Amazon product link</td>
+<td data-label="What it looks like"><code>amazon.com/dp/B0EXAMPLE1?tag=examplereviews-20</code></td>
+<td data-label="The affiliate part"><code>tag=</code> (and <code>ascsubtag=</code> if present)</td>
+<td data-label="What to keep"><code>amazon.com/dp/</code> and the product code</td>
 </tr>
 <tr>
-<td>eBay listing</td>
-<td><code>ebay.com/itm/123456789012?mkevt=1&amp;...&amp;campid=5330000000</code></td>
-<td><code>mkevt</code>, <code>mkcid</code>, <code>mkrid</code>, <code>campid</code>, <code>toolid</code>, <code>customid</code></td>
-<td><code>ebay.com/itm/</code>, the listing number, and <code>var=</code> if present</td>
+<td data-label="Link type">eBay listing</td>
+<td data-label="What it looks like"><code>ebay.com/itm/123456789012?mkevt=1&amp;...&amp;campid=5330000000</code></td>
+<td data-label="The affiliate part"><code>mkevt</code>, <code>mkcid</code>, <code>mkrid</code>, <code>campid</code>, <code>toolid</code>, <code>customid</code></td>
+<td data-label="What to keep"><code>ebay.com/itm/</code>, the listing number, and <code>var=</code> if present</td>
 </tr>
 <tr>
-<td>Affiliate network link</td>
-<td><code>awin1.com/cread.php?...&amp;ued=https%3A%2F%2F...</code></td>
-<td>The whole network address</td>
-<td>The store address inside it, decoded</td>
+<td data-label="Link type">Affiliate network link</td>
+<td data-label="What it looks like"><code>awin1.com/cread.php?...&amp;ued=https%3A%2F%2F...</code></td>
+<td data-label="The affiliate part">The whole network address</td>
+<td data-label="What to keep">The store address inside it, decoded</td>
 </tr>
 <tr>
-<td>Short link</td>
-<td><code>amzn.to/4ExAmPl</code>, <code>geni.us/ExampleKettle</code></td>
-<td>Hidden until opened</td>
-<td>Nothing to keep: search the store yourself</td>
+<td data-label="Link type">Short link</td>
+<td data-label="What it looks like"><code>amzn.to/4ExAmPl</code>, <code>geni.us/ExampleKettle</code></td>
+<td data-label="The affiliate part">Hidden until opened</td>
+<td data-label="What to keep">Nothing to keep: search the store yourself</td>
 </tr>
 <tr>
-<td>Site's own redirect</td>
-<td><code>example-reviews.com/go/kettle/</code></td>
-<td>Hidden until opened</td>
-<td>Nothing to keep: search the store yourself</td>
+<td data-label="Link type">Site's own redirect</td>
+<td data-label="What it looks like"><code>example-reviews.com/go/kettle/</code></td>
+<td data-label="The affiliate part">Hidden until opened</td>
+<td data-label="What to keep">Nothing to keep: search the store yourself</td>
 </tr>
 </tbody>
 </table></div>
