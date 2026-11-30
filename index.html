@@ -142,16 +142,32 @@
             color: var(--grey-2);
             white-space: nowrap;
         }
-        .poster-r .poster-sub { margin-top: 18px !important; }
+        .poster-r .poster-sub { margin-top: 0 !important; }
         .poster-sub a { color: var(--link); text-decoration: none; }
         .poster-sub a:hover { text-decoration: underline; text-underline-offset: 3px; }
-        .rot { display: inline-grid; vertical-align: top; }
-        .rot-w { grid-area: 1 / 1; white-space: nowrap; opacity: 0; }
-        .rot-w.is-on { opacity: 1; }
-        .rot-w.in { animation: rotIn .75s cubic-bezier(.2, .8, .2, 1) both; }
-        .rot-w.out { animation: rotOut .55s cubic-bezier(.55, 0, .85, .4) both; }
-        @keyframes rotIn { from { opacity: 0; transform: translateY(.42em); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
-        @keyframes rotOut { from { opacity: 1; transform: none; filter: none; } to { opacity: 0; transform: translateY(-.42em); filter: blur(6px); } }
+        /* the rotating word rolls through a masked line, like an odometer:
+           only transform animates, and the mask fades the top and bottom edges */
+        .rot {
+            display: inline-grid;
+            vertical-align: top;
+            padding: .26em .12em .26em 0;
+            margin: -.26em -.12em 0 0;
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 17%, #000 83%, transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0, #000 17%, #000 83%, transparent 100%);
+            overflow: hidden;
+        }
+        .rot-w {
+            grid-area: 1 / 1;
+            white-space: nowrap;
+            opacity: 0;
+            transform: translate3d(0, 125%, 0);
+            will-change: transform;
+        }
+        .rot-w.is-on { opacity: 1; transform: none; }
+        .rot-w.in { animation: rotIn .8s cubic-bezier(.4, 0, .12, 1) both; }
+        .rot-w.out { animation: rotOut .8s cubic-bezier(.4, 0, .12, 1) both; }
+        @keyframes rotIn { from { transform: translate3d(0, 125%, 0); opacity: 1; } to { transform: translate3d(0, 0, 0); opacity: 1; } }
+        @keyframes rotOut { 0%, 99% { opacity: 1; } from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, -125%, 0); opacity: 0; } }
         .run-name { display: inline-block; }
         .run-name.swap { animation: swap .45s var(--ease-out); }
         @keyframes swap { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
@@ -404,7 +420,6 @@
             .poster-hello, .poster-sub { margin-left: 0 !important; }
             .poster-big { font-size: clamp(42px, 12vw, 84px); }
             .poster-big--serif { font-size: clamp(50px, 14.5vw, 92px); padding-right: 0; }
-            .poster-big--serif.px { filter: none; }
             .poster-r::before { display: none; }
             .poster-obj { margin: 6px 0 40px; }
             .poster-l .poster-sub { display: none; }
@@ -494,7 +509,7 @@
                 </div>
 
                 <div class="poster-r">
-                    <p class="poster-big poster-big--serif px intro intro--2"><span class="sr-only">products, services, operations and solutions.</span><span class="rot" aria-hidden="true"><span class="rot-w is-on">products.</span><span class="rot-w">services.</span><span class="rot-w">operations.</span><span class="rot-w">solutions.</span></span></p>
+                    <p class="poster-big poster-big--serif intro intro--2"><span class="sr-only">products, services, operations and solutions.</span><span class="rot" aria-hidden="true"><span class="rot-w is-on">products.</span><span class="rot-w">services.</span><span class="rot-w">operations.</span><span class="rot-w">solutions.</span></span></p>
                     <p class="poster-sub intro intro--4" aria-live="polite">running: <a class="run-name" href="#about" data-go="about">@ipekai</a></p>
                 </div>
             </div>
