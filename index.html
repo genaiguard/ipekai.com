@@ -103,7 +103,7 @@
         .js .panel--welcome { display: none; }
         .js .panel--welcome.is-active { display: grid; }
         .poster {
-            --chip: clamp(240px, min(42vh, 30vw), 430px);
+            --obj: clamp(240px, min(42vh, 30vw), 430px);
             display: grid;
             grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
             align-items: center;
@@ -147,10 +147,9 @@
         .run-name.swap { animation: swap .45s var(--ease-out); }
         @keyframes swap { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
-        /* the chip */
-        .poster-chip { position: relative; width: var(--chip); aspect-ratio: 1; perspective: 1100px; }
-        .chip-float { width: 100%; height: 100%; animation: float 6.5s ease-in-out infinite; }
-        .chip {
+        /* the receipt printer */
+        .poster-obj { position: relative; width: var(--obj); aspect-ratio: 1; }
+        .obj {
             appearance: none;
             border: 0;
             padding: 0;
@@ -160,35 +159,36 @@
             width: 100%;
             height: 100%;
             cursor: pointer;
-            border-radius: 18%;
-            transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--press, 1));
-            transition: transform .6s var(--ease-out);
+            border-radius: 12%;
+            transform: scale(var(--press, 1));
+            transition: transform .25s var(--ease-out);
             -webkit-tap-highlight-color: transparent;
         }
-        .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
-        .chip svg {
+        .obj:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+        .obj svg {
             display: block;
             width: 100%;
             height: 100%;
             overflow: visible;
-            filter: drop-shadow(0 28px 26px rgba(30, 26, 21, .16)) drop-shadow(0 6px 8px rgba(30, 26, 21, .12));
+            filter: drop-shadow(0 22px 20px rgba(30, 26, 21, .14)) drop-shadow(0 5px 7px rgba(30, 26, 21, .1));
+            transition: opacity .7s ease;
         }
-        .chip-shadow {
+        .obj-shadow {
             position: absolute;
-            left: 20%;
-            right: 20%;
-            bottom: -11%;
-            height: 8%;
+            left: 14%;
+            right: 14%;
+            bottom: -1%;
+            height: 9%;
             border-radius: 50%;
-            background: radial-gradient(closest-side, rgba(30, 26, 21, .2), rgba(30, 26, 21, 0));
-            animation: shadow 6.5s ease-in-out infinite;
+            background: radial-gradient(closest-side, rgba(30, 26, 21, .24), rgba(30, 26, 21, 0));
             pointer-events: none;
+            z-index: 0;
         }
-        .chip-hint {
+        .obj-hint {
             position: absolute;
             left: 0;
             right: 0;
-            bottom: -21%;
+            bottom: -9%;
             text-align: center;
             font: 400 11px/1 var(--font-mono);
             letter-spacing: .18em;
@@ -196,8 +196,8 @@
             color: var(--subtle);
             transition: opacity .6s;
         }
-        .chip-hint.is-gone { opacity: 0; }
-        .chip-3d {
+        .obj-hint.is-gone { opacity: 0; }
+        .obj-3d {
             position: absolute;
             left: -25%;
             top: -25%;
@@ -206,23 +206,18 @@
             pointer-events: none;
             opacity: 0;
             transition: opacity .7s ease;
+            z-index: 1;
         }
-        .chip svg { transition: opacity .7s ease; }
-        .has-3d .chip-3d { opacity: 1; }
-        .has-3d .chip svg { opacity: 0; }
-        .has-3d .chip { transform: none; }
-        .has-3d .chip-float, .has-3d .chip-shadow { animation: none; }
-        .led { opacity: 0; transition: opacity .16s linear; }
-        .led.on { opacity: 1; }
-        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-        @keyframes shadow { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.88); opacity: .7; } }
+        .obj { position: relative; z-index: 2; }
+        .has-3d .obj-3d { opacity: 1; }
+        .has-3d .obj svg { opacity: 0; }
 
         /* entrance */
         .intro { animation: rise .9s var(--ease-out) both; }
         .intro--2 { animation-delay: .08s; }
         .intro--3 { animation-delay: .16s; }
         .intro--4 { animation-delay: .3s; }
-        .intro-chip { animation: drop 1.1s cubic-bezier(.2, .9, .3, 1.15) .1s both; }
+        .intro-obj { animation: drop 1.1s cubic-bezier(.2, .9, .3, 1.15) .1s both; }
         @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
         @keyframes drop { from { opacity: 0; transform: translateY(-60px) rotate(-8deg) scale(.92); } to { opacity: 1; transform: none; } }
 
@@ -254,33 +249,55 @@
         .work { display: flex; flex-direction: column; }
         .work-body { flex: 1; display: flex; flex-direction: column; }
         .work-links { margin-top: auto; }
+        /* every product picture sits in the same small browser window on grid paper */
         .work-preview {
             position: relative;
             display: block;
-            aspect-ratio: 16 / 9;
+            padding: 6.5% 8% 7%;
             border-radius: 10px;
             overflow: hidden;
-            background: var(--tint, #efefec);
+            background-color: #ebe8e1;
+            background-image:
+                linear-gradient(to right, rgba(30, 26, 21, .055) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(30, 26, 21, .055) 1px, transparent 1px);
+            background-size: 16px 16px;
         }
-        .work-preview img {
+        .shot {
             display: block;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: var(--pos, 50% 50%);
-            transition: transform .7s var(--ease-out);
+            border-radius: 9px;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 16px 34px rgba(30, 26, 21, .14), 0 2px 6px rgba(30, 26, 21, .06), 0 0 0 1px rgba(30, 26, 21, .06);
+            transition: transform .6s var(--ease-out), box-shadow .6s var(--ease-out);
         }
-        .work:hover .work-preview img { transform: scale(1.025); }
-        .work-preview--inset img {
+        .work:hover .shot { transform: translateY(-5px); box-shadow: 0 26px 46px rgba(30, 26, 21, .18), 0 3px 8px rgba(30, 26, 21, .07), 0 0 0 1px rgba(30, 26, 21, .06); }
+        .shot-bar {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            height: 24px;
+            padding: 0 11px;
+            background: linear-gradient(#fbfbfa, #f1f1ef);
+            border-bottom: 1px solid #e6e6e3;
+        }
+        .shot-bar i { width: 7px; height: 7px; border-radius: 50%; background: #dcdcd7; transition: background .2s; }
+        .work:hover .shot-bar i:nth-child(1) { background: #ff5f57; }
+        .work:hover .shot-bar i:nth-child(2) { background: #febc2e; }
+        .work:hover .shot-bar i:nth-child(3) { background: #28c840; }
+        .shot-bar span {
             position: absolute;
-            left: 8%;
-            top: 10%;
-            width: 84%;
-            height: auto;
-            border-radius: 8px 8px 0 0;
-            box-shadow: 0 12px 32px rgba(30, 26, 21, .14), 0 0 0 1px rgba(30, 26, 21, .05);
+            left: 50%;
+            transform: translateX(-50%);
+            max-width: calc(100% - 96px);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            font: 400 10.5px/1 var(--font-mono);
+            letter-spacing: .03em;
+            color: var(--grey);
         }
-        .work:hover .work-preview--inset img { transform: translateY(-4px); }
+        .shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: var(--pos, 50% 50%); }
         .work-body { padding: 18px 16px 14px; }
         .work-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 16px; margin: 2px 0 12px; }
         .work-head .work-title { margin: 0; }
@@ -322,7 +339,6 @@
         .work-links span { color: var(--grey-2); border-bottom-style: dashed; }
         .work--wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
         .work--wide .work-body { padding: 18px 28px; }
-        .work-preview--fit img { object-fit: contain; }
         .work--past { filter: grayscale(1); opacity: .62; transition: opacity .4s var(--ease-out), filter .4s var(--ease-out), transform .4s var(--ease-out), box-shadow .4s var(--ease-out); }
         .work--past:hover { opacity: .85; }
 
@@ -369,7 +385,7 @@
         @media (max-width: 900px) {
             .panel--welcome { padding: 88px 20px 150px; }
             .poster {
-                --chip: clamp(200px, min(62vw, 36vh), 320px);
+                --obj: clamp(200px, min(62vw, 36vh), 320px);
                 grid-template-columns: 1fr;
                 justify-items: center;
                 row-gap: 10px;
@@ -379,9 +395,9 @@
             .poster-hello, .poster-sub { margin-left: 0 !important; }
             .poster-big { font-size: clamp(46px, 13vw, 88px); }
             .poster-big--serif { font-size: clamp(54px, 15vw, 100px); padding-right: 0; }
-            .poster-chip { margin: 14px 0 58px; }
+            .poster-obj { margin: 6px 0 40px; }
             .poster-l .poster-sub { display: none; }
-            .chip-hint { bottom: -19%; }
+            .obj-hint { bottom: -8%; }
             .works { grid-template-columns: 1fr; }
             .work--wide { display: block; }
             .work--wide .work-body { padding: 18px 16px 14px; }
@@ -394,10 +410,9 @@
             .work-title { font-size: 36px; }
         }
         @media (max-height: 620px) and (min-width: 901px) {
-            .poster { --chip: clamp(200px, 40vh, 300px); }
+            .poster { --obj: clamp(200px, 40vh, 300px); }
         }
         @media (prefers-reduced-motion: reduce) {
-            .chip-float, .chip-shadow { animation: none; }
         }
     </style>
 </head>
@@ -438,77 +453,33 @@
                     <p class="poster-sub intro intro--3">ai-powered, since 2024</p>
                 </div>
 
-                <div class="poster-chip intro-chip">
-                    <div class="chip-float">
-                        <button class="chip" type="button" aria-label="Show the next product on the chip">
-                            <svg viewBox="0 0 400 400" aria-hidden="true" focusable="false">
-                                <defs>
-                                    <linearGradient id="pinG" x1="0" y1="0" x2="1" y2="0">
-                                        <stop offset="0" stop-color="#b78f2d"/>
-                                        <stop offset=".45" stop-color="#f6dd8f"/>
-                                        <stop offset="1" stop-color="#c49a35"/>
-                                    </linearGradient>
-                                    <linearGradient id="bodyG" x1="0" y1="0" x2="1" y2="1">
-                                        <stop offset="0" stop-color="#40454f"/>
-                                        <stop offset=".55" stop-color="#2a2e36"/>
-                                        <stop offset="1" stop-color="#1b1e24"/>
-                                    </linearGradient>
-                                    <linearGradient id="lidG" x1="0" y1="0" x2="1" y2="1">
-                                        <stop offset="0" stop-color="#fbfbf9"/>
-                                        <stop offset=".5" stop-color="#e3e4e5"/>
-                                        <stop offset="1" stop-color="#cfd1d4"/>
-                                    </linearGradient>
-                                    <radialGradient id="sheenG" cx=".3" cy=".25" r=".75">
-                                        <stop offset="0" stop-color="#fff" stop-opacity=".85"/>
-                                        <stop offset=".45" stop-color="#fff" stop-opacity=".12"/>
-                                        <stop offset="1" stop-color="#fff" stop-opacity="0"/>
-                                    </radialGradient>
-                                    <linearGradient id="glassG" x1="0" y1="0" x2="1" y2="1">
-                                        <stop offset="0" stop-color="#fff" stop-opacity=".10"/>
-                                        <stop offset=".35" stop-color="#fff" stop-opacity=".02"/>
-                                        <stop offset="1" stop-color="#fff" stop-opacity="0"/>
-                                    </linearGradient>
-                                    <filter id="ledGlow" x="-20%" y="-20%" width="140%" height="140%">
-                                        <feGaussianBlur stdDeviation="2.6" result="b"/>
-                                        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-                                    </filter>
-                                    <rect id="pin" x="-7" y="22" width="14" height="40" rx="3.5"/>
-                                    <g id="pinRow">
-                                        <use href="#pin" x="101"/><use href="#pin" x="129.5"/><use href="#pin" x="158"/><use href="#pin" x="186.5"/>
-                                        <use href="#pin" x="213.5"/><use href="#pin" x="242"/><use href="#pin" x="270.5"/><use href="#pin" x="299"/>
-                                    </g>
-                                </defs>
-                                <!-- pins on four sides -->
-                                <g fill="url(#pinG)">
-                                    <use href="#pinRow"/>
-                                    <use href="#pinRow" transform="rotate(90 200 200)"/>
-                                    <use href="#pinRow" transform="rotate(180 200 200)"/>
-                                    <use href="#pinRow" transform="rotate(270 200 200)"/>
-                                </g>
-                                <!-- package: side wall, then top -->
-                                <rect x="54" y="62" width="292" height="292" rx="42" fill="#121418"/>
-                                <rect x="54" y="54" width="292" height="292" rx="42" fill="url(#bodyG)"/>
-                                <rect x="55.5" y="55.5" width="289" height="289" rx="40.5" fill="none" stroke="#fff" stroke-opacity=".13"/>
-                                <circle cx="84" cy="84" r="6.5" fill="#15171c" stroke="#fff" stroke-opacity=".07"/>
-                                <!-- lid -->
-                                <rect x="88" y="92" width="224" height="224" rx="24" fill="#0f1114" opacity=".5"/>
-                                <rect x="88" y="88" width="224" height="224" rx="24" fill="url(#lidG)"/>
-                                <rect class="chip-sheen" x="88" y="88" width="224" height="224" rx="24" fill="url(#sheenG)"/>
-                                <rect x="88.5" y="88.5" width="223" height="223" rx="23.5" fill="none" stroke="#000" stroke-opacity=".08"/>
-                                <!-- LED matrix window -->
-                                <rect x="104" y="104" width="192" height="150" rx="12" fill="#121419"/>
-                                <rect x="104" y="104" width="192" height="150" rx="12" fill="none" stroke="#000" stroke-opacity=".35"/>
-                                <g class="leds-off" fill="#262a32"></g>
-                                <g class="leds-on" fill="#ffc21a" filter="url(#ledGlow)"></g>
-                                <rect x="104" y="104" width="192" height="150" rx="12" fill="url(#glassG)" pointer-events="none"/>
-                                <!-- engraving -->
-                                <text x="200" y="283" text-anchor="middle" font-family="DM Mono, ui-monospace, monospace" font-weight="500" font-size="15" letter-spacing="5.5" fill="#85888e">IPEKAI</text>
-                                <text x="200" y="299" text-anchor="middle" font-family="DM Mono, ui-monospace, monospace" font-size="8.5" letter-spacing="3.4" fill="#a2a5aa">SOLUTIONS</text>
-                            </svg>
-                        </button>
-                    </div>
-                    <div class="chip-shadow" aria-hidden="true"></div>
-                    <p class="chip-hint" aria-hidden="true">tap the chip</p>
+                <div class="poster-obj intro-obj">
+                    <button class="obj" type="button" aria-label="Print the next product receipt">
+                        <svg viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+                            <rect x="96" y="238" width="208" height="40" rx="15" fill="#2a2d34"/>
+                            <g class="fb-paper">
+                                <path d="M128 72 l8 -8 l8 8 l8 -8 l8 8 l8 -8 l8 8 l8 -8 l8 8 l8 -8 l8 8 l8 -8 l8 8 l8 -8 l8 8 l8 -8 l8 8 l8 -8 l8 8 V268 H128 Z" fill="#fbfaf5" stroke="#e2dfd6"/>
+                                <text x="200" y="102" text-anchor="middle" font-family="DM Mono, ui-monospace, monospace" font-weight="500" font-size="17" letter-spacing="4.5" fill="#26231e">IPEKAI</text>
+                                <text x="200" y="117" text-anchor="middle" font-family="DM Mono, ui-monospace, monospace" font-size="7.5" letter-spacing="3" fill="#8a867d">SOLUTIONS</text>
+                                <path d="M140 131 H260" stroke="#b9b5ab" stroke-dasharray="3 3"/>
+                                <text class="fb-title" x="200" y="157" text-anchor="middle" font-family="DM Mono, ui-monospace, monospace" font-weight="500" font-size="13" fill="#26231e">6 PRODUCTS</text>
+                                <text class="fb-sub" x="200" y="175" text-anchor="middle" font-family="DM Mono, ui-monospace, monospace" font-size="8" letter-spacing="1" fill="#26231e">EST. 2024</text>
+                                <path d="M140 189 H260" stroke="#b9b5ab" stroke-dasharray="3 3"/>
+                                <g fill="#26231e"><rect x="141" y="200" width="3" height="24"/><rect x="147" y="200" width="1.5" height="24"/><rect x="152" y="200" width="4" height="24"/><rect x="160" y="200" width="2" height="24"/><rect x="165" y="200" width="1.5" height="24"/><rect x="170" y="200" width="5" height="24"/><rect x="179" y="200" width="2" height="24"/><rect x="184" y="200" width="3" height="24"/><rect x="191" y="200" width="1.5" height="24"/><rect x="196" y="200" width="4" height="24"/><rect x="204" y="200" width="2" height="24"/><rect x="209" y="200" width="3" height="24"/><rect x="216" y="200" width="1.5" height="24"/><rect x="221" y="200" width="5" height="24"/><rect x="230" y="200" width="2" height="24"/><rect x="235" y="200" width="3" height="24"/><rect x="242" y="200" width="1.5" height="24"/><rect x="247" y="200" width="4" height="24"/><rect x="255" y="200" width="2.5" height="24"/></g>
+                            </g>
+                            <rect x="70" y="262" width="260" height="104" rx="24" fill="#efece4"/>
+                            <rect x="70" y="262" width="260" height="104" rx="24" fill="none" stroke="#000" stroke-opacity=".06"/>
+                            <rect x="116" y="258" width="168" height="8" rx="4" fill="#0c0d10"/>
+                            <rect x="112" y="266" width="176" height="4" rx="2" fill="#cfd0d2"/>
+                            <text x="98" y="326" font-family="DM Mono, ui-monospace, monospace" font-weight="500" font-size="16" letter-spacing="5" fill="#8f8c84">IPEKAI</text>
+                            <text x="99" y="343" font-family="DM Mono, ui-monospace, monospace" font-size="7.5" letter-spacing="2.6" fill="#aaa79f">SOLUTIONS</text>
+                            <circle cx="296" cy="314" r="11" fill="#2a2d34"/>
+                            <circle cx="296" cy="313" r="8.5" fill="#ffbf00"/>
+                            <circle cx="296" cy="342" r="3.2" fill="#ffb000"/>
+                        </svg>
+                    </button>
+                    <div class="obj-shadow" aria-hidden="true"></div>
+                    <p class="obj-hint" aria-hidden="true">tap the printer</p>
                 </div>
 
                 <div class="poster-r">
@@ -526,8 +497,9 @@
 
                     <!-- TagLogger -->
                     <article class="work">
-                        <a class="work-preview" href="https://www.taglogger.com" target="_blank" rel="noopener" tabindex="-1" style="--tint:#fff">
-                            <img src="TagLogger.webp" width="2400" height="1200" alt="TagLogger - location visibility for tools, vehicles, and field equipment" loading="lazy">
+                        <a class="work-preview" href="https://www.taglogger.com" target="_blank" rel="noopener" tabindex="-1">
+                            <span class="shot"><span class="shot-bar"><i></i><i></i><i></i><span>taglogger.com</span></span>
+                            <img src="TagLogger.webp" width="2400" height="1200" alt="TagLogger - location visibility for tools, vehicles, and field equipment" loading="lazy"></span>
                         </a>
                         <div class="work-body">
                             <div class="work-head">
@@ -554,7 +526,8 @@
                     <!-- WebMonitor -->
                     <article class="work">
                         <a class="work-preview" href="https://www.webmonitor.fyi" target="_blank" rel="noopener" tabindex="-1">
-                            <img src="WebMonitor.jpg" width="1200" height="630" alt="WebMonitor.fyi - AI that watches the web for you, dashboard showing active price and restock monitors" loading="lazy">
+                            <span class="shot"><span class="shot-bar"><i></i><i></i><i></i><span>webmonitor.fyi</span></span>
+                            <img src="WebMonitor.jpg" width="1200" height="630" alt="WebMonitor.fyi - AI that watches the web for you, dashboard showing active price and restock monitors" loading="lazy"></span>
                         </a>
                         <div class="work-body">
                             <div class="work-head">
@@ -580,7 +553,8 @@
                     <!-- StoryInColor -->
                     <article class="work">
                         <a class="work-preview" href="https://www.storyincolor.com" target="_blank" rel="noopener" tabindex="-1">
-                            <img src="StoryInColor.webp" width="1200" height="630" alt="StoryInColor - editorial AI photo readings, magazine-quality palm, face, aura and more" loading="lazy">
+                            <span class="shot"><span class="shot-bar"><i></i><i></i><i></i><span>storyincolor.com</span></span>
+                            <img src="StoryInColor.webp" width="1200" height="630" alt="StoryInColor - editorial AI photo readings, magazine-quality palm, face, aura and more" loading="lazy"></span>
                         </a>
                         <div class="work-body">
                             <div class="work-head">
@@ -604,8 +578,9 @@
 
                     <!-- Inbox Transaction Viewer -->
                     <article class="work">
-                        <a class="work-preview work-preview--inset" href="inbox-transaction-viewer/" tabindex="-1" style="--tint:#e5eef9">
-                            <img src="Inbox Transaction Viewer.webp" width="2112" height="1518" alt="Inbox Transaction Viewer - Gmail Stripe integration showing customer data" loading="lazy">
+                        <a class="work-preview" href="inbox-transaction-viewer/" tabindex="-1">
+                            <span class="shot" style="--pos:50% 0"><span class="shot-bar"><i></i><i></i><i></i><span>ipekai.com/inbox-transaction-viewer</span></span>
+                            <img src="Inbox Transaction Viewer.webp" width="2112" height="1518" alt="Inbox Transaction Viewer - Gmail Stripe integration showing customer data" loading="lazy"></span>
                         </a>
                         <div class="work-body">
                             <div class="work-head">
@@ -628,8 +603,9 @@
 
                     <!-- PaidOrNot (formerly Affiliate Link Detector) -->
                     <article class="work">
-                        <a class="work-preview work-preview--fit" href="/paidornot/" tabindex="-1" style="--tint:linear-gradient(rgb(241,236,224),rgb(223,215,197))">
-                            <img src="paidornot-card-2.webp" width="2560" height="1280" alt="PaidOrNot - who gets paid on this page? 13 paid links on this page, paid next to not paid" loading="lazy">
+                        <a class="work-preview" href="/paidornot/" tabindex="-1">
+                            <span class="shot"><span class="shot-bar"><i></i><i></i><i></i><span>ipekai.com/paidornot</span></span>
+                            <img src="paidornot-card-2.webp" width="2560" height="1280" alt="PaidOrNot - who gets paid on this page? 13 paid links on this page, paid next to not paid" loading="lazy"></span>
                         </a>
                         <div class="work-body">
                             <div class="work-head">
@@ -671,7 +647,8 @@
                     <!-- CleanLot -->
                     <article class="work">
                         <a class="work-preview" href="/cleanlot/" tabindex="-1">
-                            <img src="cleanlot-card.webp" width="960" height="600" alt="CleanLot - one car search sorted by lowest price, before and after: the $2,995 car first instead of a $35,725 sponsored banner" loading="lazy">
+                            <span class="shot"><span class="shot-bar"><i></i><i></i><i></i><span>ipekai.com/cleanlot</span></span>
+                            <img src="cleanlot-card.webp" width="960" height="600" alt="CleanLot - one car search sorted by lowest price, before and after: the $2,995 car first instead of a $35,725 sponsored banner" loading="lazy"></span>
                         </a>
                         <div class="work-body">
                             <div class="work-head">
@@ -705,7 +682,8 @@
                     <!-- Drone Range Extender -->
                     <article class="work work--wide work--past">
                         <div class="work-preview">
-                            <img src="RangeExtenderApp.webp" width="1536" height="1024" alt="Drone Range Extender - Mobile app interface for drone signal amplification" loading="lazy">
+                            <span class="shot"><span class="shot-bar"><i></i><i></i><i></i><span>drone-range-extender.com</span></span>
+                            <img src="RangeExtenderApp.webp" width="1536" height="1024" alt="Drone Range Extender - Mobile app interface for drone signal amplification" loading="lazy"></span>
                         </div>
                         <div class="work-body">
                             <div class="work-head">
@@ -792,14 +770,7 @@
         </a>
         <a class="dock-item" href="#about" data-go="about">
             <span class="dock-icon">
-                <svg viewBox="0 0 50 50" aria-hidden="true">
-                    <rect x="3" y="3" width="44" height="44" rx="12" fill="#fff" stroke="#000" stroke-opacity=".07"/>
-                    <g fill="#d7b153"><rect x="17" y="8" width="3" height="6" rx="1"/><rect x="23.5" y="8" width="3" height="6" rx="1"/><rect x="30" y="8" width="3" height="6" rx="1"/><rect x="17" y="36" width="3" height="6" rx="1"/><rect x="23.5" y="36" width="3" height="6" rx="1"/><rect x="30" y="36" width="3" height="6" rx="1"/><rect x="8" y="17" width="6" height="3" rx="1"/><rect x="8" y="23.5" width="6" height="3" rx="1"/><rect x="8" y="30" width="6" height="3" rx="1"/><rect x="36" y="17" width="6" height="3" rx="1"/><rect x="36" y="23.5" width="6" height="3" rx="1"/><rect x="36" y="30" width="6" height="3" rx="1"/></g>
-                    <rect x="12.5" y="12.5" width="25" height="25" rx="6" fill="#2a2e36"/>
-                    <rect x="17" y="17" width="16" height="16" rx="3.5" fill="#e6e7e8"/>
-                    <rect x="19.5" y="19.5" width="11" height="8" rx="1.5" fill="#15171c"/>
-                    <circle cx="23" cy="23.5" r="1.3" fill="#ffc21a"/><circle cx="27" cy="23.5" r="1.3" fill="#ffc21a"/>
-                </svg>
+                <svg viewBox="0 0 50 50" aria-hidden="true"><rect x="3" y="3" width="44" height="44" rx="12" fill="#fff" stroke="#000" stroke-opacity=".07"/><path d="M16 11l3-2.5 3 2.5 3-2.5 3 2.5 3-2.5 3 2.5V27H16z" fill="#fbfaf5" stroke="#d8d4ca"/><path d="M19.5 15h11M19.5 18.5h11M19.5 22h7" stroke="#a7a399" stroke-width="1.3" stroke-linecap="round"/><rect x="12" y="24" width="26" height="6" rx="3" fill="#2a2d34"/><rect x="8" y="27" width="34" height="14" rx="5" fill="#ebe8e0"/><rect x="15" y="26.6" width="20" height="1.6" rx=".8" fill="#0c0d10"/><circle cx="35.5" cy="34" r="2.4" fill="#ffbf00"/></svg>
             </span>
             <span class="dock-label">about</span>
         </a>
@@ -823,223 +794,88 @@
     (function () {
         var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        /* ---------- pixel glyphs, 16 x 12 ---------- */
-        var G = {
-            ai: [
-                '................',
-                '................',
-                '...##....#####..',
-                '..#..#.....#....',
-                '.#....#....#....',
-                '.#....#....#....',
-                '.######....#....',
-                '.#....#....#....',
-                '.#....#....#....',
-                '.#....#..#####..',
-                '................',
-                '................'
-            ],
-            taglogger: [
-                '................',
-                '.....######.....',
-                '....#......#....',
-                '...#..####..#...',
-                '...#.#....#.#...',
-                '...#.#....#.#...',
-                '...#..####..#...',
-                '....#......#....',
-                '.....#....#.....',
-                '......#..#......',
-                '.......##.......',
-                '................'
-            ],
-            webmonitor: [
-                '................',
-                '................',
-                '.....######.....',
-                '...##......##...',
-                '..#....##....#..',
-                '.#....####....#.',
-                '.#....####....#.',
-                '..#....##....#..',
-                '...##......##...',
-                '.....######.....',
-                '................',
-                '................'
-            ],
-            storyincolor: [
-                '................',
-                '.##############.',
-                '.#............#.',
-                '.#.........##.#.',
-                '.#.........##.#.',
-                '.#.....#......#.',
-                '.#....###.....#.',
-                '.#...#####.#..#.',
-                '.#..#########.#.',
-                '.##############.',
-                '.##############.',
-                '................'
-            ],
-            inbox: [
-                '................',
-                '................',
-                '.##############.',
-                '.##..........##.',
-                '.#.#........#.#.',
-                '.#..#......#..#.',
-                '.#...#....#...#.',
-                '.#....####....#.',
-                '.#............#.',
-                '.#............#.',
-                '.##############.',
-                '................'
-            ],
-            paidornot: [
-                '................',
-                '.......##.......',
-                '.....######.....',
-                '....##.##.##....',
-                '....##.##.......',
-                '.....#####......',
-                '......#####.....',
-                '.......##.##....',
-                '....##.##.##....',
-                '.....######.....',
-                '.......##.......',
-                '................'
-            ],
-            cleanlot: [
-                '................',
-                '................',
-                '................',
-                '....######......',
-                '...#..#...#.....',
-                '..#...#....#....',
-                '.##############.',
-                '.#............#.',
-                '.#.##......##.#.',
-                '.##############.',
-                '...##......##...',
-                '................'
-            ],
-            drone: [
-                '................',
-                '.####......####.',
-                '...#........#...',
-                '...##......##...',
-                '....##....##....',
-                '.....######.....',
-                '.....#.##.#.....',
-                '.....######.....',
-                '....##....##....',
-                '...##......##...',
-                '...#........#...',
-                '.####......####.'
-            ]
-        };
+        /* ---------- the receipt printer ----------
+           Each receipt only uses words from this site. /assets/printer3d.js
+           prints them in 3D; without WebGL the SVG printer shows the name. */
+        var today = (function () {
+            var d = new Date();
+            return ('0' + (d.getMonth() + 1)).slice(-2) + '/' + ('0' + d.getDate()).slice(-2) + '/' + String(d.getFullYear()).slice(-2);
+        })();
+        var RECEIPTS = [
+            { handle: '@ipekai', href: '#about', go: 'about', intro: true, title: 'IPEKAI',
+              text: 'AI-powered products and digital solutions.',
+              items: [['TagLogger', 'LIVE'], ['WebMonitor', 'LIVE'], ['StoryInColor', 'LIVE'], ['Inbox Transaction Viewer', 'LIVE'], ['PaidOrNot', 'LIVE'], ['CleanLot', 'COMING SOON']],
+              total: '6 PRODUCTS', foot: 'EST. 2024 · TAP TO PRINT' },
+            { handle: '@taglogger', href: 'https://www.taglogger.com', title: 'TagLogger',
+              text: 'Find My–compatible asset tracking for teams.',
+              rows: [['Status', 'LIVE'], ['Web', 'taglogger.com'], ['Runs on', 'Android, iOS, Web']] },
+            { handle: '@webmonitor', href: 'https://www.webmonitor.fyi', title: 'WebMonitor',
+              text: 'Tell WebMonitor what to watch for in plain English — no selectors, no regex.',
+              rows: [['Status', 'LIVE'], ['Web', 'webmonitor.fyi'], ['Customers', '360+'], ['Checks', '500k+']] },
+            { handle: '@storyincolor', href: 'https://www.storyincolor.com', title: 'StoryInColor',
+              text: 'Upload a single photo and receive a magazine-quality editorial reading.',
+              rows: [['Status', 'LIVE'], ['Web', 'storyincolor.com'], ['Readings', '11']] },
+            { handle: '@inbox-transaction-viewer', href: 'inbox-transaction-viewer/', title: 'Inbox Transaction Viewer',
+              text: 'View Stripe customer data directly in Gmail.',
+              rows: [['Status', 'LIVE'], ['Works in', 'Gmail']] },
+            { handle: '@paidornot', href: '/paidornot/', title: 'PaidOrNot',
+              text: 'Who gets paid when you click?',
+              rows: [['Status', 'LIVE'], ['Price', 'Free'], ['Languages', '6']] },
+            { handle: '@cleanlot', href: '/cleanlot/', title: 'CleanLot',
+              text: 'Your sort order is the order you see.',
+              rows: [['Status', 'COMING SOON'], ['Price', 'Free'], ['Blocks', '130+ domains']] }
+        ];
 
-
-        var NS = 'http://www.w3.org/2000/svg';
-
-        /* ---------- the chip ---------- */
-        var chip = (function () {
-            var btn = document.querySelector('.chip');
-            var svg = btn.querySelector('svg');
-            var offG = svg.querySelector('.leds-off');
-            var onG = svg.querySelector('.leds-on');
-            var hint = document.querySelector('.chip-hint');
+        var printer = (function () {
+            var btn = document.querySelector('.obj');
+            var box = document.querySelector('.poster-obj');
+            var hint = document.querySelector('.obj-hint');
             var label = document.querySelector('.run-name');
-            var tilt = btn;
-            var sheen = svg.getElementById ? svg.getElementById('sheenG') : document.getElementById('sheenG');
-            var COLS = 16, ROWS = 12, P = 11, X0 = 200 - (COLS - 1) * P / 2, Y0 = 179 - (ROWS - 1) * P / 2;
-            var dots = [];
-            for (var y = 0; y < ROWS; y++) {
-                for (var x = 0; x < COLS; x++) {
-                    var off = document.createElementNS(NS, 'circle');
-                    off.setAttribute('cx', X0 + x * P); off.setAttribute('cy', Y0 + y * P); off.setAttribute('r', 3.7);
-                    offG.appendChild(off);
-                    var on = document.createElementNS(NS, 'circle');
-                    on.setAttribute('cx', X0 + x * P); on.setAttribute('cy', Y0 + y * P); on.setAttribute('r', 3.9);
-                    on.setAttribute('class', 'led');
-                    on.style.transitionDelay = (reduce ? 0 : Math.round(Math.random() * 280)) + 'ms';
-                    onG.appendChild(on);
-                    dots.push(on);
-                }
-            }
-            var RUN = [
-                { g: 'ai', name: '@ipekai', href: '#about', go: 'about' },
-                { g: 'taglogger', name: '@taglogger', href: 'https://www.taglogger.com' },
-                { g: 'webmonitor', name: '@webmonitor', href: 'https://www.webmonitor.fyi' },
-                { g: 'storyincolor', name: '@storyincolor', href: 'https://www.storyincolor.com' },
-                { g: 'inbox', name: '@inbox-transaction-viewer', href: 'inbox-transaction-viewer/' },
-                { g: 'paidornot', name: '@paidornot', href: '/paidornot/' },
-                { g: 'cleanlot', name: '@cleanlot', href: '/cleanlot/' }
-            ];
-            var i = 0, timer = null, live = false;
+            var fbTitle = document.querySelector('.fb-title');
+            var fbSub = document.querySelector('.fb-sub');
+            var i = 0, printed = 0, timer = null, live = false, hovering = false;
 
-            function draw(rows) {
-                for (var y = 0; y < ROWS; y++) {
-                    for (var x = 0; x < COLS; x++) {
-                        dots[y * COLS + x].classList.toggle('on', rows[y].charAt(x) === '#');
-                    }
-                }
-            }
-            function apply(animate) {
-                var item = RUN[i];
-                draw(G[item.g]);
-                window.__chipRows = G[item.g];
-                document.dispatchEvent(new CustomEvent('chip:draw', { detail: { rows: G[item.g], animate: !!animate } }));
-                label.textContent = item.name;
-                label.href = item.href;
-                if (item.go) label.setAttribute('data-go', item.go); else label.removeAttribute('data-go');
-                if (/^https?:/.test(item.href)) { label.target = '_blank'; label.rel = 'noopener'; }
+            function print(animate) {
+                var r = RECEIPTS[i];
+                printed += 1;
+                r.date = today;
+                label.textContent = r.handle;
+                label.href = r.href;
+                if (r.go) label.setAttribute('data-go', r.go); else label.removeAttribute('data-go');
+                if (/^https?:/.test(r.href)) { label.target = '_blank'; label.rel = 'noopener'; }
                 else { label.removeAttribute('target'); label.removeAttribute('rel'); }
                 if (animate && !reduce) { label.classList.remove('swap'); void label.offsetWidth; label.classList.add('swap'); }
+                fbTitle.textContent = r.intro ? r.total : r.title.toUpperCase();
+                fbSub.textContent = r.intro ? 'EST. 2024' : r.rows[0][0].toUpperCase() + ': ' + r.rows[0][1];
+                window.__receipt = r;
+                window.__receiptIndex = printed;
+                document.dispatchEvent(new CustomEvent('printer:print', { detail: { receipt: r, index: printed, animate: !!animate } }));
             }
-            function next() { i = (i + 1) % RUN.length; apply(true); }
+            function next() { i = (i + 1) % RECEIPTS.length; print(true); }
             function schedule() {
                 clearInterval(timer);
-                if (live && !reduce) timer = setInterval(next, 3200);
+                if (live && !reduce) timer = setInterval(function () { if (!hovering) next(); }, 6500);
             }
             btn.addEventListener('click', function () {
                 next();
                 schedule();
                 hint.classList.add('is-gone');
-                document.dispatchEvent(new CustomEvent('chip:press'));
+                document.dispatchEvent(new CustomEvent('printer:press'));
                 if (!reduce) {
-                    btn.style.setProperty('--press', '.95');
+                    btn.style.setProperty('--press', '.97');
                     setTimeout(function () { btn.style.setProperty('--press', '1'); }, 140);
                 }
             });
+            box.addEventListener('mouseenter', function () { hovering = true; });
+            box.addEventListener('mouseleave', function () { hovering = false; });
 
-            /* tilt toward the pointer, sheen follows */
-            var poster = document.querySelector('.panel--welcome');
-            if (!reduce && window.matchMedia('(hover: hover)').matches) {
-                poster.addEventListener('pointermove', function (e) {
-                    var r = btn.getBoundingClientRect();
-                    var dx = (e.clientX - (r.left + r.width / 2)) / (window.innerWidth / 2);
-                    var dy = (e.clientY - (r.top + r.height / 2)) / (window.innerHeight / 2);
-                    dx = Math.max(-1, Math.min(1, dx)); dy = Math.max(-1, Math.min(1, dy));
-                    tilt.style.setProperty('--ry', (dx * 14).toFixed(2) + 'deg');
-                    tilt.style.setProperty('--rx', (-dy * 12).toFixed(2) + 'deg');
-                    if (sheen) { sheen.setAttribute('cx', (.5 + dx * .35).toFixed(3)); sheen.setAttribute('cy', (.45 + dy * .35).toFixed(3)); }
-                });
-                poster.addEventListener('pointerleave', function () {
-                    tilt.style.setProperty('--ry', '0deg');
-                    tilt.style.setProperty('--rx', '0deg');
-                });
-            }
-
-            apply(false);
-            return {
-                toggle: function (on) { live = on; schedule(); }
-            };
+            print(false);
+            return { toggle: function (on) { live = on; schedule(); } };
         })();
 
         /* ---------- panels: welcome / products / guides / about ----------
            Scrolling down on the hero flicks it away, the product cards land
-           one by one in a small fanned deck where the chip was, then deal out
+           one by one in a small fanned deck where the printer was, then deal out
            to the grid. Scrolling up at the top of the grid pushes the cards
            down and drops the hero back in. */
         var panels = {};
@@ -1068,7 +904,7 @@
                 if (a.getAttribute('data-go') === name) a.setAttribute('aria-current', 'page');
                 else a.removeAttribute('aria-current');
             });
-            chip.toggle(name === 'welcome');
+            printer.toggle(name === 'welcome');
             document.body.setAttribute('data-panel', name);
             document.dispatchEvent(new CustomEvent('panel', { detail: name }));
             if (!first) {
@@ -1232,6 +1068,6 @@
         show(fromHash());
     })();
     </script>
-    <script type="module" src="/assets/chip3d.js"></script>
+    <script type="module" src="/assets/printer3d.js"></script>
 </body>
 </html>
