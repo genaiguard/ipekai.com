@@ -110,8 +110,10 @@
             column-gap: clamp(6px, 1.4vw, 26px);
             width: min(1380px, 100%);
         }
-        .poster-l { justify-self: end; align-self: end; }
-        .poster-r { justify-self: start; align-self: end; }
+        .poster-l { justify-self: end; align-self: center; }
+        .poster-r { justify-self: start; align-self: center; }
+        /* same height as the small "We build" line, so the two big words sit level */
+        .poster-r::before { content: ""; display: block; height: calc(16px * 1.2 + 4px); }
         .poster p { margin: 0; }
         .poster-hello {
             margin: 0 0 4px 6px !important;
@@ -128,7 +130,7 @@
         .poster-big--serif {
             font-family: var(--font-serif);
             font-style: italic;
-            font-size: clamp(60px, 8.2vw, 136px);
+            font-size: clamp(56px, 7.6vw, 128px);
             line-height: .98;
             letter-spacing: -.012em;
             padding-right: .08em;
@@ -143,6 +145,13 @@
         .poster-r .poster-sub { margin-top: 18px !important; }
         .poster-sub a { color: var(--link); text-decoration: none; }
         .poster-sub a:hover { text-decoration: underline; text-underline-offset: 3px; }
+        .rot { display: inline-grid; vertical-align: top; }
+        .rot-w { grid-area: 1 / 1; white-space: nowrap; opacity: 0; }
+        .rot-w.is-on { opacity: 1; }
+        .rot-w.in { animation: rotIn .75s cubic-bezier(.2, .8, .2, 1) both; }
+        .rot-w.out { animation: rotOut .55s cubic-bezier(.55, 0, .85, .4) both; }
+        @keyframes rotIn { from { opacity: 0; transform: translateY(.42em); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+        @keyframes rotOut { from { opacity: 1; transform: none; filter: none; } to { opacity: 0; transform: translateY(-.42em); filter: blur(6px); } }
         .run-name { display: inline-block; }
         .run-name.swap { animation: swap .45s var(--ease-out); }
         @keyframes swap { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
@@ -394,10 +403,11 @@
             .poster-l, .poster-r { justify-self: center; }
             .poster-hello, .poster-sub { margin-left: 0 !important; }
             .poster-big { font-size: clamp(42px, 12vw, 84px); }
-            .poster-big--serif { font-size: clamp(54px, 15vw, 100px); padding-right: 0; }
+            .poster-big--serif { font-size: clamp(50px, 14.5vw, 92px); padding-right: 0; }
+            .poster-big--serif.px { filter: none; }
+            .poster-r::before { display: none; }
             .poster-obj { margin: 6px 0 40px; }
             .poster-l .poster-sub { display: none; }
-            .poster-l .poster-big + .poster-big { margin-top: -2px !important; }
             .obj-hint { bottom: -8%; }
             .works { grid-template-columns: 1fr; }
             .work--wide { display: block; }
@@ -449,9 +459,8 @@
         <section class="panel panel--welcome is-active" id="welcome" data-panel="welcome" tabindex="-1" aria-label="Welcome">
             <div class="poster">
                 <div class="poster-l">
-                    <p class="poster-hello intro">hello, world.</p>
-                    <p class="poster-big intro intro--2">We build</p>
-                    <p class="poster-big intro intro--3">AI-powered</p>
+                    <p class="poster-hello intro">We build</p>
+                    <p class="poster-big intro intro--2">AI-powered</p>
                     <p class="poster-sub intro intro--4">since 2024</p>
                 </div>
 
@@ -485,7 +494,7 @@
                 </div>
 
                 <div class="poster-r">
-                    <p class="poster-big poster-big--serif px intro intro--2">products.</p>
+                    <p class="poster-big poster-big--serif px intro intro--2"><span class="sr-only">products, services, operations and solutions.</span><span class="rot" aria-hidden="true"><span class="rot-w is-on">products.</span><span class="rot-w">services.</span><span class="rot-w">operations.</span><span class="rot-w">solutions.</span></span></p>
                     <p class="poster-sub intro intro--4" aria-live="polite">running: <a class="run-name" href="#about" data-go="about">@ipekai</a></p>
                 </div>
             </div>
@@ -873,6 +882,24 @@
 
             print(false);
             return { toggle: function (on) { live = on; schedule(); } };
+        })();
+
+        /* ---------- the rotating word: products. services. operations. solutions. ---------- */
+        (function () {
+            var words = [].slice.call(document.querySelectorAll('.rot-w'));
+            if (words.length < 2 || reduce) return;
+            var at = 0;
+            setInterval(function () {
+                if (document.hidden || document.body.getAttribute('data-panel') !== 'welcome') return;
+                var old = words[at];
+                at = (at + 1) % words.length;
+                var next = words[at];
+                old.classList.remove('in', 'is-on');
+                old.classList.add('out');
+                next.classList.remove('out');
+                void next.offsetWidth;
+                next.classList.add('in', 'is-on');
+            }, 2600);
         })();
 
         /* ---------- panels: welcome / products / guides / about ----------
