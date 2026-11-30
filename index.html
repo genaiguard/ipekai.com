@@ -110,8 +110,8 @@
             column-gap: clamp(6px, 1.4vw, 26px);
             width: min(1380px, 100%);
         }
-        .poster-l { justify-self: end; }
-        .poster-r { justify-self: start; }
+        .poster-l { justify-self: end; align-self: end; }
+        .poster-r { justify-self: start; align-self: end; }
         .poster p { margin: 0; }
         .poster-hello {
             margin: 0 0 4px 6px !important;
@@ -120,7 +120,7 @@
             color: var(--text);
         }
         .poster-big {
-            font: 400 clamp(54px, 7.6vw, 122px)/1.12 var(--font-sans);
+            font: 400 clamp(50px, 6.4vw, 108px)/1.06 var(--font-sans);
             letter-spacing: -.022em;
             color: var(--label);
             white-space: nowrap;
@@ -128,7 +128,7 @@
         .poster-big--serif {
             font-family: var(--font-serif);
             font-style: italic;
-            font-size: clamp(62px, 8.7vw, 140px);
+            font-size: clamp(60px, 8.2vw, 136px);
             line-height: .98;
             letter-spacing: -.012em;
             padding-right: .08em;
@@ -393,10 +393,11 @@
             }
             .poster-l, .poster-r { justify-self: center; }
             .poster-hello, .poster-sub { margin-left: 0 !important; }
-            .poster-big { font-size: clamp(46px, 13vw, 88px); }
+            .poster-big { font-size: clamp(42px, 12vw, 84px); }
             .poster-big--serif { font-size: clamp(54px, 15vw, 100px); padding-right: 0; }
             .poster-obj { margin: 6px 0 40px; }
             .poster-l .poster-sub { display: none; }
+            .poster-l .poster-big + .poster-big { margin-top: -2px !important; }
             .obj-hint { bottom: -8%; }
             .works { grid-template-columns: 1fr; }
             .work--wide { display: block; }
@@ -450,7 +451,8 @@
                 <div class="poster-l">
                     <p class="poster-hello intro">hello, world.</p>
                     <p class="poster-big intro intro--2">We build</p>
-                    <p class="poster-sub intro intro--3">ai-powered, since 2024</p>
+                    <p class="poster-big intro intro--3">AI-powered</p>
+                    <p class="poster-sub intro intro--4">since 2024</p>
                 </div>
 
                 <div class="poster-obj intro-obj">
