@@ -320,7 +320,8 @@
         .work--wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
         .work--wide .work-body { padding: 18px 28px; }
         .work-preview--fit img { object-fit: contain; }
-        .work--past .work-preview img { filter: grayscale(.4); opacity: .9; }
+        .work--past { filter: grayscale(1); opacity: .62; transition: opacity .4s var(--ease-out), filter .4s var(--ease-out), transform .4s var(--ease-out), box-shadow .4s var(--ease-out); }
+        .work--past:hover { opacity: .85; }
 
         /* ---------------- about ---------------- */
         .panel--about { min-height: 100vh; min-height: 100svh; padding: 104px 24px 200px; }
@@ -339,10 +340,10 @@
         .print img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
         .print figcaption { position: absolute; left: 14px; bottom: 12px; font: 400 12px/1 var(--font-mono); letter-spacing: .06em; color: var(--grey); }
         .print--back { width: 60%; right: 0; top: 4%; transform: rotate(6deg); }
-        .print--back img { object-position: 60% 50%; }
+        .print--back img { object-position: 0 50%; }
         .print--back figcaption { left: auto; right: 14px; }
         .print--front { width: 66%; left: 0; top: 24%; transform: rotate(-5deg); }
-        .print--front img { object-position: 0 50%; }
+        .print--front img { object-position: 50% 50%; }
         .stamp {
             position: absolute;
             right: 22px;
@@ -666,12 +667,12 @@
 
                     <!-- CleanLot -->
                     <article class="work">
-                        <a class="work-preview" href="cleanlot.html" tabindex="-1">
+                        <a class="work-preview" href="/cleanlot/" tabindex="-1">
                             <img src="cleanlot-card.webp" width="960" height="600" alt="CleanLot - one car search sorted by lowest price, before and after: the $2,995 car first instead of a $35,725 sponsored banner" loading="lazy">
                         </a>
                         <div class="work-body">
                             <div class="work-head">
-                                <h3 class="work-title"><a href="cleanlot.html">CleanLot</a></h3>
+                                <h3 class="work-title"><a href="/cleanlot/">CleanLot</a></h3>
                                 <span class="pill pill--soon"><i></i>Coming soon</span>
                             </div>
                             <p class="work-desc">Your sort order is the order you see. A free Chrome extension that hides sponsored listings, promoted listings and ads on autotrader.com. Coming soon to the Chrome Web Store.</p>
@@ -694,7 +695,7 @@
                                     <li><a href="/cleanlot/autotrader-beyond-radius/">What "Beyond Radius" means on Autotrader</a></li>
                                 </ul>
                             </details>
-                            <div class="work-links"><a href="cleanlot.html">Learn more →</a><a href="cleanlot.html#guides">Autotrader guides →</a></div>
+                            <div class="work-links"><a href="/cleanlot/">Learn more →</a><a href="/cleanlot/#guides">Autotrader guides →</a></div>
                         </div>
                     </article>
 
@@ -730,13 +731,13 @@
             <div class="about">
                 <div class="prints" aria-hidden="true">
                     <figure class="print print--back">
-                        <img src="RangeExtenderApp.webp" alt="" loading="lazy">
-                        <figcaption>drone range extender</figcaption>
+                        <img src="WebMonitor.jpg" alt="" loading="lazy">
+                        <figcaption>webmonitor.fyi</figcaption>
                     </figure>
                     <figure class="print print--front">
-                        <img src="WebMonitor.jpg" alt="" loading="lazy">
+                        <img src="TagLogger.webp" alt="" loading="lazy">
                         <span class="stamp">EST 2024</span>
-                        <figcaption>webmonitor.fyi</figcaption>
+                        <figcaption>taglogger.com</figcaption>
                     </figure>
                     <svg class="clip" viewBox="0 0 40 110" fill="none">
                         <defs>
@@ -757,7 +758,7 @@
                     <div class="notes">
                         <div class="note">
                             <p class="note-name">products.txt</p>
-                            <p><a href="https://www.taglogger.com" target="_blank" rel="noopener">TagLogger</a>, <a href="https://www.webmonitor.fyi" target="_blank" rel="noopener">WebMonitor</a>, <a href="https://www.storyincolor.com" target="_blank" rel="noopener">StoryInColor</a>, <a href="inbox-transaction-viewer/">Inbox Transaction Viewer</a>, <a href="affiliate-link-detector.html">PaidOrNot</a>, <a href="cleanlot.html">CleanLot</a>.</p>
+                            <p><a href="https://www.taglogger.com" target="_blank" rel="noopener">TagLogger</a>, <a href="https://www.webmonitor.fyi" target="_blank" rel="noopener">WebMonitor</a>, <a href="https://www.storyincolor.com" target="_blank" rel="noopener">StoryInColor</a>, <a href="inbox-transaction-viewer/">Inbox Transaction Viewer</a>, <a href="affiliate-link-detector.html">PaidOrNot</a>, <a href="/cleanlot/">CleanLot</a>.</p>
                         </div>
                         <div class="note">
                             <p class="note-name">past.txt</p>
@@ -970,7 +971,7 @@
                 { g: 'storyincolor', name: '@storyincolor', href: 'https://www.storyincolor.com' },
                 { g: 'inbox', name: '@inbox-transaction-viewer', href: 'inbox-transaction-viewer/' },
                 { g: 'paidornot', name: '@paidornot', href: 'affiliate-link-detector.html' },
-                { g: 'cleanlot', name: '@cleanlot', href: 'cleanlot.html' }
+                { g: 'cleanlot', name: '@cleanlot', href: '/cleanlot/' }
             ];
             var i = 0, timer = null, live = false;
 
