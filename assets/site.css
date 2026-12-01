@@ -528,7 +528,10 @@ td a, td code { overflow-wrap: anywhere; }
   .brand-mark { width: 30px; height: 30px; }
   .brand-name { font-size: 13px; letter-spacing: .18em; }
   .brand-name span { display: none; }
+  .head-links { gap: 14px; }
   .head-links a { font-size: 12px; letter-spacing: .1em; }
+  /* contact is in the dock on phones */
+  .head-links a[href^="mailto:"] { display: none; }
   .page { padding: 100px 20px 32px; }
   .page h2 { margin-top: 64px; }
   .page ul, .page ol { padding: 2px 18px; }
