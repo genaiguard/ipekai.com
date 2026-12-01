@@ -10,8 +10,8 @@
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/site.js" defer></script>
 <style>
-.cl-soon{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 12px;border-radius:999px;background:#fff;border:1px solid rgba(30,26,21,.08);font:400 13px/1.2 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--label)}
-.cl-soon::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 3px rgba(255,191,0,.22)}
+.cl-install{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 22px;border-radius:999px;background:var(--ink);color:#fff!important;text-decoration:none!important;font:500 13px/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;box-shadow:0 6px 18px rgba(30,26,21,.18);transition:transform .2s,box-shadow .2s}
+.cl-install:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(30,26,21,.22)}
 .cl-note{margin-top:.5rem;font:400 13px/1.5 var(--font-mono);letter-spacing:.02em;color:var(--grey-2)}
 .cl-proof td:last-child{text-align:right;white-space:nowrap;font:500 14px/1.6 var(--font-mono);color:var(--ink)}
 .cl-proof tr.real td{color:#0b7a55;font-weight:600}
@@ -33,7 +33,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 
-<!-- SoftwareApplication. Add installUrl and sameAs once the Chrome Web Store listing is live. -->
+<!-- SoftwareApplication. installUrl and sameAs use the ID-only Chrome Web Store address, which survives listing renames. -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -42,6 +42,8 @@
   "alternateName": ["CleanLot"],
   "description": "Free Chrome extension that hides sponsored listings, promoted listings and ads on autotrader.com, so the sort order you chose is the order you see. No data collected.",
   "url": "https://ipekai.com/cleanlot/",
+  "installUrl": "https://chromewebstore.google.com/detail/ecieepbgpghfmlonfegbibjdhfmjnoko",
+  "sameAs": ["https://chromewebstore.google.com/detail/ecieepbgpghfmlonfegbibjdhfmjnoko"],
   "applicationCategory": "BrowserApplication",
   "applicationSubCategory": "Shopping",
   "operatingSystem": "Chrome",
@@ -79,7 +81,7 @@
       "name": "Is CleanLot free?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. CleanLot is free and needs no account. It is coming soon to the Chrome Web Store."
+        "text": "Yes. CleanLot is free and needs no account. Install it from the Chrome Web Store."
       }
     },
     {
@@ -149,7 +151,7 @@
   <header>
     <h1>CleanLot: an ad blocker for Autotrader that keeps your sort order</h1>
     <p>CleanLot is a free Chrome extension that hides sponsored listings, promoted listings and ads on autotrader.com, so the sort order you chose is the order you see.</p>
-    <p><span class="cl-soon">Coming soon to the Chrome Web Store</span></p>
+    <p><a class="cl-install" href="https://chromewebstore.google.com/detail/ecieepbgpghfmlonfegbibjdhfmjnoko">Add CleanLot to Chrome</a></p>
     <p class="cl-note">Free. No account. No data collected.</p>
     <figure>
       <img src="/cleanlot/img/screenshot-1.webp" width="1280" height="800" fetchpriority="high"
@@ -214,7 +216,7 @@
   <section id="faq">
     <h2>Frequently asked questions</h2>
     <h3>Is CleanLot free?</h3>
-    <p>Yes. CleanLot is free and needs no account. It is coming soon to the Chrome Web Store.</p>
+    <p>Yes. CleanLot is free and needs no account. Install it from the <a href="https://chromewebstore.google.com/detail/ecieepbgpghfmlonfegbibjdhfmjnoko">Chrome Web Store</a>.</p>
     <h3>Does CleanLot collect any data?</h3>
     <p>No. CleanLot has no servers, no accounts and no analytics. Your settings and counters stay in your browser's extension storage. If you use Chrome sync, Chrome may copy the settings between your own devices.</p>
     <h3>Does CleanLot work on Autotrader UK or Autotrader Canada?</h3>
