@@ -32,17 +32,10 @@ body.doc-page{--accent:#17604f}
   border-radius:999px;background:#fff;font:400 12px/1.2 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--label)}
 .page .tt-facts li::before{content:"";position:static;flex:none;width:7px;height:7px;border-radius:50%;background:var(--spruce);
   box-shadow:0 0 0 3px rgba(23,96,79,.16)}
-.page .tt-shot{margin:36px 0 0;padding:clamp(12px,2.6vw,22px);background:var(--spruce);border-radius:var(--radius)}
-.page .tt-shot img{width:100%;border:0;border-radius:8px;box-shadow:0 18px 40px rgba(0,0,0,.28)}
-.page .tt-shot figcaption{margin-top:14px;text-align:center;color:rgba(255,255,255,.82)}
-.tt-shot--narrow{display:none}
-@media (max-width:860px){
-  .tt-shot--wide{display:none}
-  .page .tt-shot--narrow{display:block;padding-bottom:14px}
-  .page .tt-shot--narrow img{max-width:320px;margin:0 auto;border-radius:6px;
-    -webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
-  .page .tt-shot--narrow figcaption{margin-top:4px}
-}
+.page figure.tt-pic{margin:22px 0 0}
+.page .tt-pic img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 2px 4px rgba(26,26,24,.06),0 16px 36px rgba(15,69,57,.16)}
+.page .tt-pic--hero{margin-top:36px}
+.page .tt-pic figcaption{margin-top:12px;font-size:14px;text-align:center;color:var(--grey)}
 .page .tt-kicker{counter-increment:sec;margin:84px 0 14px;font:500 13px/1.3 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--grey-2)}
 .page .tt-kicker::before{content:counter(sec,decimal-leading-zero);margin-right:14px;color:var(--accent)}
 .page .tt-kicker + h2{margin-top:0;counter-increment:none}
@@ -54,21 +47,6 @@ body.doc-page{--accent:#17604f}
 .page .tt-legend li{display:flex;align-items:center;gap:8px;padding:0;border:0}
 .page .tt-legend li::before{content:none}
 .tt-legend svg{width:18px;height:18px;flex:none}
-.tt-well{display:flex;justify-content:center;align-items:flex-start;margin:22px 0 0;padding:clamp(16px,3.4vw,28px);background:var(--spruce-tint);border-radius:var(--radius)}
-.tt-well img{display:block;border-radius:8px;outline:1px solid rgba(26,26,24,.16);box-shadow:0 2px 4px rgba(26,26,24,.05),0 14px 32px rgba(15,69,57,.14);background:#fff}
-.tt-well--panel img{width:320px}
-.tt-fade{-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
-@media (min-width:761px){
-  .tt-feature--side{display:grid;grid-template-columns:minmax(0,1fr) 352px;gap:30px;align-items:start}
-  .tt-feature--side .tt-text{position:sticky;top:40px;padding-top:8px}
-  .tt-feature--side .tt-well{margin:0;padding:16px}
-}
-@media (max-width:640px){
-  .tt-well--rows{justify-content:flex-start;padding:14px 0 14px 14px}
-  .tt-well--rows img{border-radius:6px 0 0 6px;-webkit-mask-image:linear-gradient(90deg,#000 75%,transparent);mask-image:linear-gradient(90deg,#000 75%,transparent)}
-}
-.tt-well--setup{background:var(--surface);border:1px solid var(--line)}
-.tt-well--setup img{outline:0;box-shadow:none;border-radius:0}
 .tt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:24px 0 22px}
 .tt-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px 20px}
 .page .tt-box h3{margin:0 0 10px;font:500 12px/1.4 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--grey)}
@@ -107,16 +85,16 @@ body.doc-page{--accent:#17604f}
   .page .tt-actions .btn{width:100%;justify-content:center}
 }
 </style>
-<title>Telltag: Customer payment details for Gmail™ | Chrome extension</title>
-<meta name="description" content="See what a customer pays and whether something is wrong, beside their email in Gmail™. Free, read-only. Works with Stripe. Formerly InboxTransactionViewer.">
+<title>Telltag: Customer billing &amp; subscriptions for Gmail™ | Chrome extension</title>
+<meta name="description" content="See each customer&#x27;s subscriptions, payments, MRR and failed charges beside their email in Gmail™. Read-only and free. Works with Stripe. Formerly InboxTransactionViewer.">
 <link rel="canonical" href="https://ipekai.com/telltag/">
 <link rel="alternate" hreflang="en" href="https://ipekai.com/telltag/">
 <link rel="alternate" hreflang="x-default" href="https://ipekai.com/telltag/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ipekai.com">
 <meta property="og:url" content="https://ipekai.com/telltag/">
-<meta property="og:title" content="Telltag: Customer payment details for Gmail™">
-<meta property="og:description" content="Before you reply to a customer, see what they pay and whether something is wrong, beside their email. Read-only. Works with Stripe.">
+<meta property="og:title" content="Telltag: Customer billing &amp; subscriptions for Gmail™">
+<meta property="og:description" content="See each customer&#x27;s subscriptions, payments, MRR and failed charges beside their email. Read-only and free. Works with Stripe.">
 <meta property="og:image" content="https://ipekai.com/telltag/img/og.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -125,8 +103,8 @@ body.doc-page{--accent:#17604f}
 <meta property="og:locale" content="en_US">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Telltag: Customer payment details for Gmail™">
-<meta name="twitter:description" content="Before you reply to a customer, see what they pay and whether something is wrong, beside their email. Read-only. Works with Stripe.">
+<meta name="twitter:title" content="Telltag: Customer billing &amp; subscriptions for Gmail™">
+<meta name="twitter:description" content="See each customer&#x27;s subscriptions, payments, MRR and failed charges beside their email. Read-only and free. Works with Stripe.">
 <meta name="twitter:image" content="https://ipekai.com/telltag/img/og.png">
 <meta name="twitter:image:alt" content="Telltag: know what a customer pays before you reply. The Telltag panel with an invented customer: estimated MRR €147.00, total paid €3,381.00, next renewal Dec 14, 2026.">
 <script type="application/ld+json">
@@ -135,7 +113,7 @@ body.doc-page{--accent:#17604f}
  "@type": "SoftwareApplication",
  "name": "Telltag",
  "alternateName": [
-  "Telltag: Customer payment details for Gmail™",
+  "Telltag: Customer billing & subscriptions for Gmail™",
   "InboxTransactionViewer",
   "Inbox Transaction Viewer"
  ],
@@ -148,7 +126,7 @@ body.doc-page{--accent:#17604f}
  "applicationCategory": "BrowserApplication",
  "applicationSubCategory": "Workflow & Planning",
  "operatingSystem": "Chrome 140 or later",
- "softwareVersion": "2.0.0",
+ "softwareVersion": "2.0.1",
  "inLanguage": [
   "en",
   "es",
@@ -173,11 +151,11 @@ body.doc-page{--accent:#17604f}
   "Look up any address from the toolbar popup"
  ],
  "screenshot": [
-  "https://ipekai.com/telltag/img/hero-inbox-panel.webp",
-  "https://ipekai.com/telltag/img/panel-customer.webp",
-  "https://ipekai.com/telltag/img/inbox-marks.webp",
-  "https://ipekai.com/telltag/img/panel-warnings.webp",
-  "https://ipekai.com/telltag/img/setup-permissions.webp"
+  "https://ipekai.com/telltag/img/shot-1.webp",
+  "https://ipekai.com/telltag/img/shot-2.webp",
+  "https://ipekai.com/telltag/img/shot-3.webp",
+  "https://ipekai.com/telltag/img/shot-4.webp",
+  "https://ipekai.com/telltag/img/shot-5.webp"
  ],
  "image": "https://ipekai.com/telltag/img/og.png",
  "publisher": {
@@ -266,27 +244,18 @@ body.doc-page{--accent:#17604f}
 <main id="content" class="tt page" tabindex="-1">
 
 <header>
-  <h1><span class="sr-only">Telltag: </span>Know what a customer pays before you reply</h1>
-  <p>Telltag shows what a customer pays and whether something is wrong (a failed payment, a plan set to cancel, an open dispute) beside their email in Gmail™. It marks their emails in your inbox and reads from your Stripe account. For founders and small teams who answer support themselves.</p>
+  <h1><span class="sr-only">Telltag: </span>Customer billing &amp; subscriptions for Gmail™</h1>
+  <p>See each customer’s subscriptions, payments, MRR and failed charges beside their email. Read-only and free. Works with Stripe.</p>
+  <p>Who it’s for: founders, freelancers and small support teams who bill customers through Stripe and answer email in Gmail.</p>
   <div class="tt-actions">
     <a class="btn" href="https://chromewebstore.google.com/detail/mailfnnagpmjbhpajaccjnhecaccceak?utm_source=ipekai.com&amp;utm_medium=website&amp;utm_campaign=telltag-hero">Add Telltag to Chrome<span class="sr-only"> (Chrome Web Store)</span><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 14 14 6M7.5 6H14v6.5"/></svg></a>
     <a class="tt-more" href="#how">See how it works</a>
   </div>
-  
+  <p class="tt-rollout">Version 2.0.1 is rolling out: until the Chrome Web Store brings it to you, the tag appears in the subject instead of before the sender.</p>
   <ul class="tt-facts"><li>Free</li><li>No account</li><li>Read-only</li><li>7 languages</li><li>Formerly InboxTransactionViewer</li></ul>
-  <figure class="tt-shot tt-shot--wide">
-    <picture>
-      <source media="(max-width: 860px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
-      <img src="/telltag/img/hero-inbox-panel.webp" width="1200" height="750" fetchpriority="high" alt="An inbox with a small tag beside an email from Maya Okafor, her email open, and the Telltag panel beside it: estimated MRR €147.00, total paid €3,381.00, next renewal Dec 14, 2026, the Team plan and her recent payments. Invented example data.">
-    </picture>
-    <figcaption>Telltag’s own panel and marks, drawn by its code, on a stand-in mail screen with invented customers.</figcaption>
-  </figure>
-  <figure class="tt-shot tt-shot--narrow">
-    <picture>
-      <source media="(min-width: 861px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
-      <img src="/telltag/img/hero-panel-top.webp" width="320" height="410" fetchpriority="high" alt="The Telltag panel for Maya Okafor: estimated MRR €147.00, total paid €3,381.00, next renewal Dec 14, 2026, and her Team plan. Invented example data.">
-    </picture>
-    <figcaption>Telltag’s own panel, drawn by its code, with an invented customer.</figcaption>
+  <figure class="tt-pic tt-pic--hero">
+    <img src="/telltag/img/shot-1.webp" width="1280" height="800" fetchpriority="high" alt="Know what they pay before you reply. A Gmail™ window with an email from Maya Okafor open and the Telltag panel docked beside it: estimated MRR €147.00, total paid €3,381.00, next renewal Dec 14, 2026, the Team plan, active, and her recent payments. Invented example data.">
+    <figcaption>Telltag’s own panel, drawn by its code, in a stand-in Gmail™ window with invented customers.</figcaption>
   </figure>
 </header>
 
@@ -295,39 +264,35 @@ body.doc-page{--accent:#17604f}
   <h2 id="how-h">Two places in your mail, nothing to switch to</h2>
   <div class="tt-feature">
     <h3>Marks in your inbox</h3>
-    <p>A small tag appears at the start of the subject of each email from a customer. It changes shape when a customer’s subscription is past due or unpaid, so you know before you open the email.</p>
+    <p>A small tag appears before the name of each customer who emails you, and their name sits in a light green pill. The tag changes shape when a customer’s subscription is past due or unpaid, so you know before you open the email.</p>
     <ul class="tt-legend">
       <li><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="#17604f" fill-rule="evenodd" d="M2.146 7.354L7.354 2.146A0.5 0.5 0 0 1 7.707 2L12.25 2A1.75 1.75 0 0 1 14 3.75L14 12.25A1.75 1.75 0 0 1 12.25 14L3.75 14A1.75 1.75 0 0 1 2 12.25L2 7.707A0.5 0.5 0 0 1 2.146 7.354ZM5.75 5A0.75 0.75 0 0 0 5 5.75L5 7.25A0.75 0.75 0 0 0 5.75 8L7.25 8A0.75 0.75 0 0 0 8 7.25L8 5.75A0.75 0.75 0 0 0 7.25 5Z"/></svg><span>Customer</span></li>
       <li><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="#a3223c" fill-rule="evenodd" d="M1.146 7.354L7.354 1.146A0.5 0.5 0 0 1 7.707 1L13 1A2 2 0 0 1 15 3L15 13A2 2 0 0 1 13 15L3 15A2 2 0 0 1 1 13L1 7.707A0.5 0.5 0 0 1 1.146 7.354ZM8.4 4A0.4 0.4 0 0 0 8 4.4L8 9.6A0.4 0.4 0 0 0 8.4 10L9.6 10A0.4 0.4 0 0 0 10 9.6L10 4.4A0.4 0.4 0 0 0 9.6 4ZM8.4 11A0.4 0.4 0 0 0 8 11.4L8 12.6A0.4 0.4 0 0 0 8.4 13L9.6 13A0.4 0.4 0 0 0 10 12.6L10 11.4A0.4 0.4 0 0 0 9.6 11Z"/></svg><span>Customer, needs attention</span></li>
     </ul>
     <p class="tt-note">A mark means the sender’s address is on a customer record in your account, as of the last update of your customer list.</p>
-    <div class="tt-well tt-well--rows"><picture><source media="(max-width: 640px)" srcset="/telltag/img/inbox-marks-narrow.webp" width="324" height="225"><img src="/telltag/img/inbox-marks.webp" width="584" height="225" loading="lazy" decoding="async" alt="Five rows of an inbox. Maya Okafor’s row has the customer tag; Jonas Weber’s row has the tag with an exclamation mark, because he needs attention. The other senders have no mark."></picture></div>
+    <figure class="tt-pic"><img src="/telltag/img/shot-2.webp" width="1280" height="800" loading="lazy" decoding="async" alt="See which emails come from customers. A Gmail™ inbox: Maya Okafor’s row has the customer tag before her name, which sits in a light green pill; Jonas Weber’s row has the tag with an exclamation mark, because he needs attention. The other senders have no mark. Invented example data."></figure>
   </div>
-  <div class="tt-feature tt-feature--side">
-    <div class="tt-text">
-      <h3>The panel beside the email</h3>
-      <p>Open an email from a customer and their billing appears beside it: estimated MRR, total paid, next renewal, subscriptions, recent payments and invoices with their status, and a button that opens their customer record.</p>
-      <p class="tt-note">Amounts stay in their own currency and are never added across currencies. Estimated MRR counts active and past-due subscriptions per month, before discounts; the label in the panel shows the full rule when you point at it.</p>
-    </div>
-    <div class="tt-well tt-well--panel"><img src="/telltag/img/panel-customer.webp" width="320" height="939" loading="lazy" decoding="async" alt="The Telltag panel for Maya Okafor: customer since Mar 14, 2024; estimated MRR €147.00; total paid €3,381.00; next renewal Dec 14, 2026; Team plan × 3, active; recent payments and invoices, all paid; the button Open customer record. Invented example data."></div>
+  <div class="tt-feature">
+    <h3>The panel beside the email</h3>
+    <p>Open an email from a customer and their billing appears beside it: estimated MRR, total paid, next renewal, subscriptions, recent payments and invoices with their status, and a button that opens their customer record.</p>
+    <p class="tt-note">Amounts stay in their own currency and are never added across currencies. Estimated MRR counts active and past-due subscriptions per month, before discounts; the label in the panel shows the full rule when you point at it.</p>
+    <figure class="tt-pic"><img src="/telltag/img/shot-5.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Inside your inbox: no new app, no CRM. A Gmail™ window with the inbox, Maya Okafor’s email open and the Telltag panel docked on the right: estimated MRR €147.00, total paid €3,381.00, next renewal Dec 14, 2026, Team plan × 3, active, recent payments all paid. Beside it: customer list kept as salted hashes, payment details in memory only, usage statistics off unless you agree, no account and no server of ours. Invented example data."></figure>
   </div>
-  <div class="tt-feature tt-feature--side">
-    <div class="tt-text">
-      <h3>Warning signs first</h3>
-      <p>When something is wrong, it is the first thing in the panel, above the numbers: payment failed, past due, canceling, trial ending, open dispute or recent refund.</p>
-      <p class="tt-note">So you can answer “why was I charged?” or “my card stopped working” without opening another tab.</p>
-    </div>
-    <div class="tt-well tt-well--panel"><img class="tt-fade" src="/telltag/img/panel-warnings.webp" width="320" height="440" loading="lazy" decoding="async" alt="The Telltag panel for Jonas Weber, starting with a red warning: Payment failed on Nov 26, 2026, card declined, and Subscription is past due. Below it, estimated MRR $29.00 and total paid ¥12,000 and $493.00. Invented example data."></div>
+  <div class="tt-feature">
+    <h3>Warning signs first</h3>
+    <p>When something is wrong, it is the first thing in the panel, above the numbers: payment failed, past due, canceling, trial ending, open dispute or recent refund.</p>
+    <p class="tt-note">So you can answer “why was I charged?” or “my card stopped working” without opening another tab.</p>
+    <figure class="tt-pic"><img src="/telltag/img/shot-3.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Catch payment problems before you reply. The Telltag panel for Jonas Weber, starting with a red warning: payment failed on Nov 26, 2026, card declined, and one more. Below it, estimated MRR $29.00, total paid ¥12,000 and $493.00, next renewal Dec 26, 2026, the Pro plan past due and the Starter plan cancelled. Invented example data."></figure>
   </div>
 </section>
 
 <section id="setup" aria-labelledby="setup-h">
   <p class="tt-kicker">Setup</p>
-  <h2 id="setup-h">Set up in four steps</h2>
+  <h2 id="setup-h">Set up in three steps</h2>
   <p>A setup page opens when you add Telltag. It walks you through the key and tests it.</p>
-  <ol><li>Read what Telltag reads, stores and sends, and press “Agree and continue”.</li><li>Open the API keys page from setup and create a restricted key with the listed Read permissions.</li><li>Paste the key and press “Test connection”. Any missing permission is named.</li><li>When the setup page says “Ready”, press “Open Gmail”.</li></ol>
+  <ol><li>On the setup page, open the API keys page and click “Create secret key”. Choose “Sharing with a third-party service”, then “Custom permissions”, and set the seven listed permissions to Read. Click “Create key”, confirm when asked (security key or email), and copy the key.</li><li>Paste the key and press “Agree and connect”. Any missing permission is named.</li><li>When the setup page says “Ready”, press “Open Gmail”.</li></ol>
   <p class="tt-note">The permissions: Customers, Charges and Refunds, Subscriptions, Invoices and Products: Read. Payment Disputes and Events: Read, optional. Everything else: None.</p>
-  <div class="tt-well tt-well--setup"><picture><source media="(max-width: 640px)" srcset="/telltag/img/setup-permissions-narrow.webp" width="270" height="340"><img src="/telltag/img/setup-permissions.webp" width="416" height="340" loading="lazy" decoding="async" alt="The setup page after Test connection: seven permissions, each marked Allowed: Customers, Charges and Refunds, Subscriptions, Invoices, Products, Payment Disputes and Events."></picture></div>
+  <figure class="tt-pic"><img src="/telltag/img/shot-4.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Connect with a restricted, read-only key. The setup page: step 1, Create a read-only key, with the button Open the API keys page; after the key is tested, seven permissions, each marked Allowed: Customers, Charges and Refunds, Subscriptions, Invoices, Products, Payment Disputes and Events. Nothing in your account changes."></figure>
 </section>
 
 <section id="data" aria-labelledby="data-h">
