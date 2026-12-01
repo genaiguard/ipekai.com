@@ -13,6 +13,7 @@
 <style>
 @font-face{font-family:"Source Serif 4";font-style:normal;font-weight:600;font-display:swap;
   src:url(/telltag/fonts/SourceSerif4-Semibold.woff2) format("woff2")}
+body.doc-page{--accent:#17604f}
 .tt{
   --spruce:#17604f; --spruce-deep:#0f4539; --spruce-tint:#e6f0ec;
   --tt-serif:"Source Serif 4","Source Serif Pro",Charter,Cambria,Georgia,serif;
@@ -148,7 +149,15 @@
  "applicationSubCategory": "Workflow & Planning",
  "operatingSystem": "Chrome 140 or later",
  "softwareVersion": "2.0.0",
- "inLanguage": "en",
+ "inLanguage": [
+  "en",
+  "es",
+  "de",
+  "it",
+  "ja",
+  "fr",
+  "zh-CN"
+ ],
  "isAccessibleForFree": true,
  "offers": {
   "@type": "Offer",
@@ -157,7 +166,7 @@
  },
  "featureList": [
   "Panel beside an open email: subscriptions, recent payments and invoices with their status, and a link to the customer record",
-  "Warning signs first: payment failed, past due, cancelling, trial ending, open dispute, recent refund",
+  "Warning signs first: payment failed, past due, canceling, trial ending, open dispute, recent refund",
   "Estimated MRR and total paid, per currency, never converted",
   "Inbox marks on rows from customers, with a second shape when one needs attention",
   "Read-only: sends only read requests to Stripe",
@@ -260,10 +269,11 @@
   <h1><span class="sr-only">Telltag: </span>Know what a customer pays before you reply</h1>
   <p>Telltag shows what a customer pays and whether something is wrong (a failed payment, a plan set to cancel, an open dispute) beside their email in Gmail™. It marks their emails in your inbox and reads from your Stripe account. For founders and small teams who answer support themselves.</p>
   <div class="tt-actions">
-    <a class="btn" href="https://chromewebstore.google.com/detail/mailfnnagpmjbhpajaccjnhecaccceak">Add to Chrome<span class="sr-only"> (Chrome Web Store)</span><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 14 14 6M7.5 6H14v6.5"/></svg></a>
+    <a class="btn" href="https://chromewebstore.google.com/detail/mailfnnagpmjbhpajaccjnhecaccceak">Add Telltag to Chrome<span class="sr-only"> (Chrome Web Store)</span><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 14 14 6M7.5 6H14v6.5"/></svg></a>
     <a class="tt-more" href="#how">See how it works</a>
   </div>
-  <ul class="tt-facts"><li>Free</li><li>No account</li><li>Read-only</li><li>Formerly InboxTransactionViewer</li></ul>
+  
+  <ul class="tt-facts"><li>Free</li><li>No account</li><li>Read-only</li><li>7 languages</li><li>Formerly InboxTransactionViewer</li></ul>
   <figure class="tt-shot tt-shot--wide">
     <picture>
       <source media="(max-width: 860px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
@@ -304,7 +314,7 @@
   <div class="tt-feature tt-feature--side">
     <div class="tt-text">
       <h3>Warning signs first</h3>
-      <p>When something is wrong, it is the first thing in the panel, above the numbers: payment failed, past due, cancelling, trial ending, open dispute or recent refund.</p>
+      <p>When something is wrong, it is the first thing in the panel, above the numbers: payment failed, past due, canceling, trial ending, open dispute or recent refund.</p>
       <p class="tt-note">So you can answer “why was I charged?” or “my card stopped working” without opening another tab.</p>
     </div>
     <div class="tt-well tt-well--panel"><img class="tt-fade" src="/telltag/img/panel-warnings.webp" width="320" height="440" loading="lazy" decoding="async" alt="The Telltag panel for Jonas Weber, starting with a red warning: Payment failed on Nov 26, 2026, card declined, and Subscription is past due. Below it, estimated MRR $29.00 and total paid ¥12,000 and $493.00. Invented example data."></div>
@@ -350,7 +360,7 @@
   <h2 id="end-h">Add Telltag to Chrome</h2>
   <p>Free. No account. Read-only. Needs Chrome 140 or later.</p>
   <p>Questions or a problem? Write to <a href="mailto:info@ipekai.com">info@ipekai.com</a>.</p>
-  <a class="btn" href="https://chromewebstore.google.com/detail/mailfnnagpmjbhpajaccjnhecaccceak">Add to Chrome<span class="sr-only"> (Chrome Web Store)</span><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 14 14 6M7.5 6H14v6.5"/></svg></a>
+  <a class="btn" href="https://chromewebstore.google.com/detail/mailfnnagpmjbhpajaccjnhecaccceak">Add Telltag to Chrome<span class="sr-only"> (Chrome Web Store)</span><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 14 14 6M7.5 6H14v6.5"/></svg></a>
 </section>
 
 </main>
@@ -358,7 +368,7 @@
   <p><a href="/telltag/">Telltag</a> · <a href="/telltag/privacy/">Privacy policy</a> · <a href="mailto:info@ipekai.com">info@ipekai.com</a></p>
   <p>Telltag is an independent product and is not affiliated with, endorsed by or sponsored by Stripe or Google. Stripe is a trademark of Stripe, LLC. Gmail is a trademark of Google LLC. Use of this trademark is subject to Google Permissions.</p>
   <p>Made by IPEK AI, which also builds AI agents for businesses: <a href="/services/">AI services</a>.</p>
-  <p>&copy; 2024–2026 IPEK AI</p>
+  <p>© 2024–2026 IPEK AI</p>
 </footer>
 <nav class="dock" aria-label="Sections">
   <a class="dock-item" href="/#products" aria-current="true"><span class="dock-icon"><svg viewBox="0 0 50 50" aria-hidden="true"><path d="M4 13.5A3.5 3.5 0 0 1 7.5 10h11.2a3 3 0 0 1 2.1.9l3 3h18.7a3.5 3.5 0 0 1 3.5 3.5V38a3.5 3.5 0 0 1-3.5 3.5h-35A3.5 3.5 0 0 1 4 38z" fill="#8fbcf1"/><rect x="8" y="16" width="34" height="14" rx="2" fill="#fff"/><rect x="10" y="14" width="30" height="10" rx="2" fill="#f4f4f2"/><path class="folder-flap" d="M4 20.5A3.5 3.5 0 0 1 7.5 17h35a3.5 3.5 0 0 1 3.5 3.5V38a3.5 3.5 0 0 1-3.5 3.5h-35A3.5 3.5 0 0 1 4 38z" fill="#b6d6fb"/><path d="M4.6 21h40.8" stroke="#fff" stroke-opacity=".7" class="folder-flap"/></svg></span><span class="dock-label">products</span></a>
