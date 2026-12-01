@@ -32,6 +32,11 @@
 
   form.addEventListener('focusin', function () { if (!startedAt) startedAt = Date.now(); });
 
+  function invalid(field) {
+    [form.name, form.email, form.message].forEach(function (f) { f.removeAttribute('aria-invalid'); });
+    if (field) { field.setAttribute('aria-invalid', 'true'); field.focus(); }
+  }
+
   function say(text, kind, html) {
     msg.className = 'form-msg' + (kind ? ' ' + kind : '');
     if (html) msg.innerHTML = html; else msg.textContent = text;
@@ -56,10 +61,11 @@
       fillTimeMs: startedAt ? Date.now() - startedAt : 0,
       origin: location.origin
     };
-    if (d.name.length < 2) { say('Please enter your name.', 'err'); form.name.focus(); return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) { say('Please enter a valid email address.', 'err'); form.email.focus(); return; }
-    if (d.message.length < 10) { say('Please add a few words about the workflow.', 'err'); form.message.focus(); return; }
+    if (d.name.length < 2) { say('Please enter your name.', 'err'); invalid(form.name); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) { say('Please enter a valid email address.', 'err'); invalid(form.email); return; }
+    if (d.message.length < 10) { say('Please add a few words about the workflow.', 'err'); invalid(form.message); return; }
 
+    invalid(null);
     button.disabled = true;
     say('Sending…');
     fetch(ENDPOINT, {

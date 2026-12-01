@@ -3,20 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IPEK AI - AI Solution and Services</title>
-    <meta name="description" content="IPEKAI Solutions - AI-powered products and digital solutions. TagLogger, WebMonitor, StoryInColor, Telltag, PaidOrNot, CleanLot, and more.">
-    <meta name="keywords" content="digital products, AI solutions, TagLogger, WebMonitor, StoryInColor, Telltag, PaidOrNot, CleanLot, cybersecurity">
+    <title>IPEKAI Solutions: AI Products and AI Implementation Services</title>
+    <meta name="description" content="We build and run our own AI products, from WebMonitor to Telltag, and AI agents for small and mid-sized teams: a working demo in 1–2 weeks, live in 4–12 weeks.">
+    <meta name="keywords" content="AI implementation services, AI agents, managed AI services, AI readiness assessment, TagLogger, WebMonitor, Telltag, PaidOrNot, CleanLot, StoryInColor">
     <meta name="author" content="IPEK AI">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://ipekai.com/">
-    <meta property="og:title" content="IPEK AI - AI Solution and Services">
-    <meta property="og:description" content="IPEKAI Solutions - AI-powered products and digital solutions. TagLogger, WebMonitor, StoryInColor, and more.">
+    <meta property="og:title" content="IPEKAI Solutions: AI products and AI implementation services">
+    <meta property="og:description" content="AI products we build and run ourselves, and AI agents for small and mid-sized teams: a working demo in 1–2 weeks, live in your tools in 4–12 weeks.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://ipekai.com/">
     <meta property="og:site_name" content="IPEK AI">
+    <meta property="og:image" content="https://ipekai.com/og/home.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="We build AI-powered products: the IPEKAI home page, with a receipt printer printing the product list.">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="IPEK AI - AI Solution and Services">
-    <meta name="twitter:description" content="IPEKAI Solutions - AI-powered products and digital solutions. TagLogger, WebMonitor, StoryInColor, and more.">
+    <meta name="twitter:image" content="https://ipekai.com/og/home.jpg">
+    <meta name="twitter:title" content="IPEKAI Solutions: AI products and AI implementation services">
+    <meta name="twitter:description" content="AI products we build and run ourselves, and AI agents for small and mid-sized teams: a working demo in 1–2 weeks, live in your tools in 4–12 weeks.">
     
     <!-- Structured Data -->
     <script type="application/ld+json">
@@ -24,12 +29,12 @@
       "@context": "https://schema.org",
       "@type": "Organization",
       "name": "IPEKAI Solutions",
-      "url": "https://ipekai.com",
-      "description": "AI-powered products and digital solutions. We build software with a background in cybersecurity and engineering-first compliance.",
+      "url": "https://ipekai.com/",
+      "description": "IPEKAI builds and runs its own AI products and builds AI agents for small and mid-sized teams: assessment, implementation and managed AI agents. Background in cybersecurity and compliance.",
       "foundingDate": "2024",
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
-        "name": "Digital Products",
+        "name": "Products and services",
         "itemListElement": [
           {
             "@type": "SoftwareApplication",
@@ -54,6 +59,39 @@
             "url": "https://www.storyincolor.com",
             "applicationCategory": "MultimediaApplication",
             "operatingSystem": "Web"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "Telltag",
+            "description": "A Chrome extension that shows a customer's Stripe payments, and whether something is wrong, beside their email in Gmail.",
+            "url": "https://ipekai.com/telltag/",
+            "applicationCategory": "BrowserApplication",
+            "operatingSystem": "Chrome"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "PaidOrNot",
+            "description": "A free Chrome extension that shows which links on a page are affiliate links, who is credited, and whether the page discloses it.",
+            "url": "https://ipekai.com/paidornot/",
+            "applicationCategory": "BrowserApplication",
+            "operatingSystem": "Chrome"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "CleanLot",
+            "description": "A free Chrome extension that hides sponsored listings, promoted listings and ads on autotrader.com.",
+            "url": "https://ipekai.com/cleanlot/",
+            "applicationCategory": "BrowserApplication",
+            "operatingSystem": "Chrome"
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "AI implementation services",
+              "description": "Accelerated Opportunity Assessment (1–2 weeks), Build & Launch (4–12 weeks) and Managed AI Agents for small and mid-sized teams.",
+              "url": "https://ipekai.com/services/"
+            }
           }
         ]
       }
@@ -167,7 +205,7 @@
         .rot-w.in { animation: rotIn .8s cubic-bezier(.4, 0, .12, 1) both; }
         .rot-w.out { animation: rotOut .8s cubic-bezier(.4, 0, .12, 1) both; }
         @keyframes rotIn { from { transform: translate3d(0, 125%, 0); opacity: 1; } to { transform: translate3d(0, 0, 0); opacity: 1; } }
-        @keyframes rotOut { 0%, 99% { opacity: 1; } from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, -125%, 0); opacity: 0; } }
+        @keyframes rotOut { from { transform: translate3d(0, 0, 0); opacity: 1; } 70% { opacity: 1; } to { transform: translate3d(0, -140%, 0); opacity: 0; } }
         .run-name { display: inline-block; }
         .run-name.swap { animation: swap .45s var(--ease-out); }
         @keyframes swap { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
@@ -364,6 +402,13 @@
         .work-links span { color: var(--grey-2); border-bottom-style: dashed; }
         .work--wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
         .work--wide .work-body { padding: 18px 28px; }
+        /* the services card: these products, then your workflow */
+        .work--svc .work-preview { color: var(--ink); text-decoration: none; }
+        .svc-mini { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 22px; aspect-ratio: 16 / 9; align-content: center; background: #fff; }
+        .svc-mini-step { display: flex; flex-direction: column; gap: 6px; padding: 14px 14px 16px; border-radius: 10px; background: #f7f7f5; border: 1px solid var(--line); }
+        .svc-mini-step b { font: 500 11px/1.2 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+        .svc-mini-step em { font: 400 italic clamp(22px, 2vw, 28px)/1.05 var(--font-serif); color: var(--ink); }
+        .svc-mini-step span { font-size: 13px; line-height: 1.4; color: var(--text); }
         .work--past { filter: grayscale(1); opacity: .62; transition: opacity .4s var(--ease-out), filter .4s var(--ease-out), transform .4s var(--ease-out), box-shadow .4s var(--ease-out); }
         .work--past:hover { opacity: .85; }
 
@@ -402,7 +447,7 @@
         .about-copy p { margin: 0 0 16px; font-size: 17px; line-height: 1.7; color: var(--text); }
         .about-copy .panel-title { margin-bottom: 22px; }
         .about-copy .notes { margin-top: 26px; }
-        .about-copy .note p { margin: 0; font-size: 16px; line-height: 1.6; }
+        .about-copy .note p:not(.note-name) { margin: 0; font-size: 16px; line-height: 1.6; }
         .note a { color: var(--ink); text-decoration-color: rgba(30, 26, 21, .25); text-underline-offset: 3px; }
         .note a:hover { color: var(--accent); }
 
@@ -431,14 +476,17 @@
             .prints { width: min(440px, 100%); margin: 0 auto; }
         }
         @media (max-width: 720px) {
+            .svc-mini { padding: 14px; gap: 8px; }
+            .svc-mini-step { padding: 10px 10px 12px; }
+            .svc-mini-step b { font-size: 9.5px; letter-spacing: .08em; }
+            .svc-mini-step em { font-size: 20px; }
+            .svc-mini-step span { display: none; }
             .panel--products { padding: 90px 14px 170px; }
             .panel--about { padding: 90px 20px 170px; }
             .work-title { font-size: 36px; }
         }
         @media (max-height: 620px) and (min-width: 901px) {
             .poster { --obj: clamp(200px, 40vh, 300px); }
-        }
-        @media (prefers-reduced-motion: reduce) {
         }
     </style>
 </head>
@@ -469,7 +517,7 @@
     </header>
 
     <main id="main" role="main" aria-label="Products and solutions">
-        <h1 class="sr-only">IPEKAI Solutions: AI-powered products and digital solutions</h1>
+        <h1 class="sr-only">IPEKAI Solutions: AI products we build and run, and AI implementation services</h1>
 
         <!-- ============ WELCOME ============ -->
         <section class="panel panel--welcome is-active" id="welcome" data-panel="welcome" tabindex="-1" aria-label="Welcome">
@@ -477,7 +525,7 @@
                 <div class="poster-l">
                     <p class="poster-hello intro">We build</p>
                     <p class="poster-big intro intro--2">AI-powered</p>
-                    <p class="poster-sub intro intro--4">since 2024</p>
+                    <p class="poster-sub intro intro--4">since 2024 · <a href="/services/">AI services →</a></p>
                 </div>
 
                 <div class="poster-obj intro-obj">
@@ -588,7 +636,7 @@
                                 <h3 class="work-title"><a href="/telltag/">Telltag</a></h3>
                                 <span class="pill"><i></i>Live</span>
                             </div>
-                            <p class="work-desc">Know what a customer pays before you reply. A free Chrome extension that shows a customer's payments, and whether something is wrong, beside their email in your inbox. Formerly Inbox Transaction Viewer.</p>
+                            <p class="work-desc">Know what a customer pays before you reply. A free Chrome extension that shows a customer's payments, and whether something is wrong, beside their email in Gmail, from your Stripe account. Formerly InboxTransactionViewer.</p>
                             <details class="note feat">
                                 <summary>features.txt</summary>
                                 <ul>
@@ -691,18 +739,38 @@
                                 <h3 class="work-title"><a href="https://www.storyincolor.com" target="_blank" rel="noopener">StoryInColor</a></h3>
                                 <span class="pill"><i></i>Live</span>
                             </div>
-                            <p class="work-desc">Upload a single photo and receive a magazine-quality editorial reading. Choose from 11 readings — palm, face, aura, iridology, handwriting, beauty report, hairstyle analysis, color analysis, skincare, style audit, and coloring page. Each output is a durable, shareable portrait spread.</p>
+                            <p class="work-desc">Upload a single photo and receive a magazine-quality editorial reading. Choose from 11 readings — palm, face, aura, iridology, handwriting, beauty report, hairstyle analysis, color analysis, skincare, style audit, and coloring page. Each output is a shareable portrait spread. For self-reflection and entertainment.</p>
                             <details class="note feat">
                                 <summary>features.txt</summary>
                                 <ul>
                                     <li>11 readings: palm, face, aura, iridology, handwriting, beauty, hairstyle, color, skincare, style, coloring</li>
-                                    <li>Magazine-quality portrait outputs (editorial, Vogue-leaning aesthetic)</li>
+                                    <li>Magazine-quality portrait outputs in an editorial style</li>
                                     <li>Personalized quiz before every reading</li>
                                     <li>Coloring page reading is free</li>
                                     <li>For self-reflection and entertainment</li>
                                 </ul>
                             </details>
                             <div class="work-links"><a href="https://www.storyincolor.com" target="_blank" rel="noopener">storyincolor.com ↗</a></div>
+                        </div>
+                    </article>
+
+                    <!-- Services: your workflow, built the way we build our products -->
+                    <article class="work work--wide work--svc">
+                        <a class="work-preview" href="/services/" tabindex="-1">
+                            <span class="shot"><span class="shot-bar"><i></i><i></i><i></i><span>ipekai.com/services</span></span>
+                            <span class="svc-mini">
+                                <span class="svc-mini-step"><b>01 · Assess</b><em>1–2 weeks</em><span>A working demo on your data</span></span>
+                                <span class="svc-mini-step"><b>02 · Build</b><em>4–12 weeks</em><span>Agents live in your tools</span></span>
+                                <span class="svc-mini-step"><b>03 · Operate</b><em>Monthly</em><span>We run and improve them</span></span>
+                            </span></span>
+                        </a>
+                        <div class="work-body">
+                            <div class="work-head">
+                                <h3 class="work-title"><a href="/services/">Your workflow</a></h3>
+                                <span class="pill"><i></i>AI services</span>
+                            </div>
+                            <p class="work-desc">We build and run the products above ourselves. We build AI agents for your team the same way: a working demo on your data in 1–2 weeks, live in your tools in 4–12 weeks, and we keep them running.</p>
+                            <div class="work-links"><a href="/services/">AI services →</a><a href="/services/#results">Client results →</a></div>
                         </div>
                     </article>
 
@@ -744,7 +812,7 @@
                     </figure>
                     <figure class="print print--front">
                         <img src="TagLogger.webp" alt="" loading="lazy">
-                        <span class="stamp">EST 2024</span>
+                        <span class="stamp">EST. 2024</span>
                         <figcaption>taglogger.com</figcaption>
                     </figure>
                     <svg class="clip" viewBox="0 0 40 110" fill="none">
@@ -760,7 +828,7 @@
                 </div>
 
                 <div class="about-copy">
-                    <h2 class="panel-title px" id="about-title">About us</h2>
+                    <h2 class="panel-title" id="about-title">About us</h2>
                     <p>We build AI-powered products and digital solutions.</p>
                     <p>Our background includes 10+ years of experience in cybersecurity—turning complex regulations into engineering-first solutions and scaling compliance programs.</p>
                     <div class="notes">
@@ -770,7 +838,7 @@
                         </div>
                         <div class="note">
                             <p class="note-name">services.txt</p>
-                            <p>AI transformation for small and mid-sized teams: <a href="/services/">assessment, implementation and managed AI agents</a>.</p>
+                            <p>We run our own AI products in production every day, and build AI agents for small and mid-sized teams the same way: <a href="/services/">assessment, implementation and managed AI agents</a>.</p>
                         </div>
                         <div class="note">
                             <p class="note-name">past.txt</p>
@@ -824,8 +892,8 @@
         </a>
     </nav>
 
-    <p class="corner corner--l">&copy; 2024 IPEK AI</p>
-    <p class="corner corner--r">Last updated 11/26</p>
+    <p class="corner corner--l">&copy; 2024–2026 IPEK AI</p>
+    <p class="corner corner--r">Last updated 12/26</p>
 
     <script>
     (function () {
@@ -843,6 +911,9 @@
               text: 'AI-powered products and digital solutions.',
               items: [['TagLogger', 'LIVE'], ['WebMonitor', 'LIVE'], ['Telltag', 'LIVE'], ['PaidOrNot', 'LIVE'], ['CleanLot', 'LIVE'], ['StoryInColor', 'LIVE']],
               total: '6 PRODUCTS', foot: 'EST. 2024 · TAP TO PRINT' },
+            { handle: '@services', href: '/services/', title: 'AI services',
+              text: 'AI that works in weeks. And we run it.',
+              rows: [['Assess', '1–2 weeks'], ['Build', '4–12 weeks'], ['Operate', 'Monthly']] },
             { handle: '@taglogger', href: 'https://www.taglogger.com', title: 'TagLogger',
               text: 'Find My–compatible asset tracking for teams.',
               rows: [['Status', 'LIVE'], ['Web', 'taglogger.com'], ['Runs on', 'Android, iOS, Web']] },

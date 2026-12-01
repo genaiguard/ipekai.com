@@ -45,7 +45,7 @@
   grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
   align-items: center;
   gap: clamp(24px, 4vw, 64px);
-  padding: 110px 0 60px;
+  padding: 110px 0 150px;
 }
 .kicker {
   display: inline-flex;
@@ -194,8 +194,9 @@
 .principles p:not(.note-name) { margin: 0; font-size: 15.5px; line-height: 1.6; color: var(--text); }
 
 /* ---------- FAQ ---------- */
-.faq { display: flex; flex-direction: column; gap: 10px; }
-.faq-item { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 0 22px; }
+.faq { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.faq-item { padding: 0 26px; border-top: 1px solid var(--line-soft); }
+.faq-item:first-child { border-top: 0; }
 .faq-item summary { list-style: none; display: flex; justify-content: space-between; gap: 18px; padding: 18px 0; cursor: pointer; font: 500 17px/1.4 var(--font-sans); color: var(--ink); }
 .faq-item summary::-webkit-details-marker { display: none; }
 .faq-item summary::after { content: "+"; flex: none; font: 400 20px/1 var(--font-mono); color: var(--grey-2); transition: transform .3s var(--ease-out); }
@@ -215,7 +216,7 @@
 }
 .contact .sec-kicker { color: var(--amber); }
 .contact h2 { color: #fff; }
-.contact-copy > p { margin: 0 0 18px; font-size: 17px; line-height: 1.6; color: #d9d5cb; }
+.contact-copy > p:not(.sec-kicker):not(.contact-alt) { margin: 0 0 18px; font-size: 17px; line-height: 1.6; color: #d9d5cb; }
 .contact-points { margin: 22px 0; padding: 0; list-style: none; }
 .contact-points li { position: relative; padding: 10px 0 10px 26px; border-top: 1px solid rgba(255, 255, 255, .1); font-size: 15.5px; color: #efece4; }
 .contact-points li::before { content: "→"; position: absolute; left: 0; color: var(--amber); font-family: var(--font-mono); }
@@ -237,7 +238,7 @@
   transition: border-color .2s, background .2s;
 }
 .contact-form textarea { resize: vertical; min-height: 120px; }
-.contact-form input::placeholder, .contact-form textarea::placeholder { color: #7f7b73; }
+.contact-form input::placeholder, .contact-form textarea::placeholder { color: #a29e95; }
 .contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--amber); background: rgba(255, 255, 255, .09); }
 .contact-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .contact-form .btn { align-self: flex-start; margin-top: 6px; background: var(--amber); color: var(--ink) !important; box-shadow: 0 8px 22px rgba(255, 191, 0, .25); border: 0; cursor: pointer; }
@@ -328,8 +329,8 @@
 .more b { display: block; font: 400 italic 28px/1.05 var(--font-serif); color: var(--ink); }
 .more span { display: block; margin-top: 8px; font-size: 14px; line-height: 1.45; color: var(--text); }
 .use-proof { margin-top: 10px !important; font: 400 12.5px/1.55 var(--font-mono); color: var(--grey) !important; }
-.use-proof a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(0, 102, 204, .3); }
-.use-proof a:hover { border-color: currentColor; }
+.use-proof a { color: var(--ink); text-decoration: underline; text-decoration-color: rgba(30, 26, 21, .28); text-underline-offset: 3px; }
+.use-proof a:hover { color: var(--accent); text-decoration-color: currentColor; }
 @media (max-width: 1000px) { .cases { grid-template-columns: 1fr; } .more { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 720px) {
   .rstats { grid-template-columns: 1fr; }
@@ -340,4 +341,22 @@
   .case-metrics div { display: flex; align-items: baseline; gap: 12px; }
   .case-metrics span { margin-top: 0; }
   .more { grid-template-columns: 1fr; }
+}
+
+/* ---------- consistency pass ---------- */
+/* back cards of the hero deck show their title only (their lists were half covered) */
+.deck-card--1 ul, .deck-card--2 ul { visibility: hidden; }
+/* the three offers line up: step, name, pill, text and list on shared rows */
+@media (min-width: 1001px) {
+  .offers { grid-template-rows: auto auto auto 1fr auto; }
+  .offer { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; }
+  .offer .pill { justify-self: start; }
+}
+.case-top { flex-wrap: wrap; }
+.case-sector { white-space: nowrap; }
+.case-metrics b { white-space: nowrap; }
+@media (max-width: 720px) {
+  .case-use { display: none; }
+  .cta-band .btn { height: auto; padding: 14px 22px; line-height: 1.35; text-align: left; }
+  .svc-foot { margin-left: 16px; margin-right: 16px; }
 }
