@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- FeedScrub app icon: a bold F made of the lines of a feed. An E has three lines; here the third one
+       is being taken out: it has come loose from the stem and slides out past the tile's right edge,
+       fading. What stays is the F.
+       Grid: every edge on a multiple of 8 units, so each edge is a whole pixel at 16, 32 and 48 px
+       (stem 3 px wide, arms and the loose line 2 px tall at 16 px).
+       Palette: tile #0F1E3C (navy), F #F6F0E1 (cream), the line being removed #606876 (the cream at about
+       35% over the navy: a piece of the F fading out). No gold in the icon.
+       The loose line's right end follows the tile's corner arc (r 28). -->
+  <rect width="128" height="128" rx="28" fill="#0F1E3C"/>
+  <path fill="#606876" d="M80 88H128V100A28 28 0 0 1 127.713 104H80Z"/>
+  <path fill="#F6F0E1" d="M32 24H104V40H56V56H88V72H56V104H32Z"/>
+</svg>
