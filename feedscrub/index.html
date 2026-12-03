@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&amp;family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+<style>
+body.doc-page{--accent:#0F1E3C}
+.fs{
+  --navy:#0F1E3C; --navy-deep:#0A1530; --navy-tint:#E7EAF1;
+  --accent:var(--navy);
+}
+.fs-skip{position:absolute;left:16px;top:-80px;z-index:200;background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;
+  font:400 13px/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+.fs-skip:focus{top:16px}
+.fs:focus{outline:0}
+.btn svg{width:16px;height:16px;flex:none}
+.page .fs-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin:28px 0 16px}
+.page a.fs-more{font:400 13px/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--label)}
+.page .fs-soon{display:inline-flex;align-items:center;gap:10px;min-height:46px;margin:0;padding:10px 20px 10px 16px;border-radius:999px;
+  background:#fff;border:1px solid rgba(30,26,21,.12);font:500 13px/1.3 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--label)}
+.page .fs-soon::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 3px rgba(255,191,0,.22)}
+.page ul.fs-facts{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;background:none;border:0;border-radius:0}
+.page .fs-facts li{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 11px;border:1px solid rgba(30,26,21,.08);
+  border-radius:999px;background:#fff;font:400 12px/1.2 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--label)}
+.page .fs-facts li::before{content:"";position:static;flex:none;width:7px;height:7px;border-radius:50%;background:var(--navy);
+  box-shadow:0 0 0 3px rgba(15,30,60,.16)}
+.page figure.fs-pic{margin:22px 0 0}
+.page .fs-pic img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 2px 4px rgba(26,26,24,.06),0 16px 36px rgba(10,21,48,.16)}
+.page .fs-pic--hero{margin-top:36px}
+.page .fs-pic figcaption{margin-top:12px;font-size:14px;text-align:center;color:var(--grey)}
+.page .fs-kicker{counter-increment:sec;margin:84px 0 14px;font:500 13px/1.3 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--grey-2)}
+.page .fs-kicker::before{content:counter(sec,decimal-leading-zero);margin-right:14px;color:var(--accent)}
+.page .fs-kicker + h2{margin-top:0;counter-increment:none}
+.page .fs-kicker + h2::before{content:none}
+.fs-feature{margin-top:44px}
+.page .fs-feature h3{margin-top:0}
+.page .fs-note{font-size:15px;line-height:1.55;color:var(--grey)}
+.page ul.fs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto;column-gap:12px;row-gap:0;margin:24px 0 22px;padding:0;background:none;border:0;border-radius:0}
+.page .fs-grid li{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0;margin:0;padding:18px 22px 20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);font-size:15px;line-height:1.6}
+.page .fs-grid li + li{border-top:1px solid var(--line)}
+.page .fs-grid li::before{content:none}
+.page .fs-grid strong{display:block;margin:0 0 10px;font:500 12px/1.4 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--grey)}
+.page .fs-grid li.fs-default{border-color:var(--navy)}
+.page .fs-grid li.fs-default strong{color:var(--navy)}
+@media (max-width:640px){.page ul.fs-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:12px}.page .fs-grid li{grid-row:auto;grid-template-rows:none}}
+.fs-faq{margin:24px 0 0;padding:2px 26px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.fs-faq details + details{border-top:1px solid var(--line-soft)}
+.fs-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 0}
+.fs-faq summary::-webkit-details-marker{display:none}
+.page .fs-faq summary h3{margin:0;font:500 17px/1.4 var(--font-sans);letter-spacing:-.005em}
+.fs-faq summary::after{content:"";flex:none;width:8px;height:8px;border-right:1.5px solid var(--grey);border-bottom:1.5px solid var(--grey);
+  transform:translateY(-25%) rotate(45deg);transition:transform .2s var(--ease-out)}
+.fs-faq details[open] summary::after{transform:translateY(25%) rotate(-135deg)}
+.fs-faq summary:hover h3{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.doc-side .toc a.is-active{font-weight:500}
+.page .fs-faq .fs-answer p{margin:0 0 18px;font-size:16px}
+.page .fs-faq .fs-answer ul{margin:0 0 18px;padding:0;background:none;border:0;border-radius:0}
+.page .fs-faq .fs-answer li{padding:5px 0 5px 22px;font-size:16px}
+.page .fs-faq .fs-answer li + li{border-top:0}
+.page .fs-faq .fs-answer li::before{top:calc(5px + .8em - 3px)}
+.fs-end{margin-top:84px;padding:clamp(26px,5vw,42px);background:var(--navy);border-radius:var(--radius);color:#fff}
+.page .fs-end h2{margin:0 0 12px;color:#fff;counter-increment:none}
+.page .fs-end h2::before{content:none}
+.page .fs-end p{margin:0 0 6px;color:rgba(255,255,255,.9)}
+.page .fs-end a:not(.btn){color:#fff;text-decoration-color:rgba(255,255,255,.5)}
+.page .fs-end .btn{margin-top:22px;background:#fff;color:var(--ink)!important;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.page .fs-end .fs-soon{margin-top:22px;color:var(--ink);border-color:transparent;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.fs-end :focus-visible{outline-color:#fff}
+.page .fs-langs ul{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 22px;padding:0;background:none;border:0;border-radius:0;
+  font:400 12px/1.6 var(--font-mono);letter-spacing:.12em;text-transform:uppercase}
+.page .fs-langs li{padding:0;border:0}
+.page .fs-langs li::before{content:none}
+.page .fs-langs a{color:var(--grey-2);text-decoration:none}
+.page .fs-langs [aria-current]{color:var(--ink)}
+.page .fs-lang-note{font:400 13px/1.5 var(--font-mono);color:var(--grey-2)}
+@media (max-width:720px){
+  .page .fs-kicker{margin-top:64px}
+  .fs-end{margin-top:64px}
+  .fs-faq{padding:2px 18px}
+}
+@media (max-width:480px){
+  .page .fs-actions .btn,.page .fs-actions .fs-soon,.page .fs-end .fs-soon{width:100%;justify-content:center}
+  .page .fs-soon{padding-left:12px;padding-right:12px;font-size:12px;letter-spacing:.06em;text-align:center}
+}
+</style>
+<title>FeedScrub: Porn Blocker &amp; NSFW Filter That Removes Thirst Traps | Chrome extension</title>
+<meta name="description" content="Scrub the feed. Stay focused. Removes porn and thirst traps from X, Instagram, Reddit, YouTube and search. Blocks adult sites.">
+<link rel="canonical" href="https://ipekai.com/feedscrub/">
+<link rel="alternate" hreflang="en" href="https://ipekai.com/feedscrub/">
+<link rel="alternate" hreflang="x-default" href="https://ipekai.com/feedscrub/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ipekai.com">
+<meta property="og:url" content="https://ipekai.com/feedscrub/">
+<meta property="og:title" content="FeedScrub: Porn Blocker &amp; NSFW Filter That Removes Thirst Traps">
+<meta property="og:description" content="Scrub the feed. Stay focused. Removes porn and thirst traps from X, Instagram, Reddit, YouTube and search. Blocks adult sites.">
+<meta property="og:image" content="https://ipekai.com/og/feedscrub.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Scrub the feed. Stay focused. The FeedScrub popup open over a mock social feed with neutral placeholder pictures: 14 removed on this page.">
+<meta property="og:locale" content="en_US">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FeedScrub: Porn Blocker &amp; NSFW Filter That Removes Thirst Traps">
+<meta name="twitter:description" content="Scrub the feed. Stay focused. Removes porn and thirst traps from X, Instagram, Reddit, YouTube and search. Blocks adult sites.">
+<meta name="twitter:image" content="https://ipekai.com/og/feedscrub.jpg">
+<meta name="twitter:image:alt" content="Scrub the feed. Stay focused. The FeedScrub popup open over a mock social feed with neutral placeholder pictures: 14 removed on this page.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ "name": "FeedScrub",
+ "alternateName": [
+  "FeedScrub: Porn Blocker & NSFW Filter That Removes Thirst Traps"
+ ],
+ "description": "In Chrome on your computer, FeedScrub takes out what pulls a man away from his goals: porn, thirst traps, and suggestive posts and ads. It is a porn blocker and NSFW filter, and more than that: adult sites do not open, and in your feeds, your searches and the sites you read, those posts, pictures and ads are taken off the page.",
+ "url": "https://ipekai.com/feedscrub/",
+ "applicationCategory": "BrowserApplication",
+ "applicationSubCategory": "Workflow & Planning",
+ "operatingSystem": "Chrome 120 or later",
+ "softwareVersion": "1.2.0",
+ "inLanguage": [
+  "de",
+  "en",
+  "es",
+  "fr",
+  "it",
+  "ja",
+  "tr"
+ ],
+ "isAccessibleForFree": true,
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "featureList": [
+  "Thirst traps are gone, too. So are suggestive ads. The post is removed and the page closes up behind it.",
+  "Adult sites stop at your goal. More than 47,000 adult sites do not open. You see the line you wrote, not a lecture.",
+  "Works on the sites you use every day. Whole posts go on X, Instagram, Reddit, YouTube and more. On every other site, pictures and ads are checked.",
+  "Checked on your computer. Words and pictures are checked inside your browser, by a model that comes with FeedScrub. No account, no sign-up."
+ ],
+ "screenshot": [
+  "https://ipekai.com/feedscrub/img/shot-1.webp",
+  "https://ipekai.com/feedscrub/img/shot-2.webp",
+  "https://ipekai.com/feedscrub/img/shot-3.webp",
+  "https://ipekai.com/feedscrub/img/shot-4.webp",
+  "https://ipekai.com/feedscrub/img/shot-5.webp"
+ ],
+ "image": "https://ipekai.com/og/feedscrub.jpg",
+ "publisher": {
+  "@type": "Organization",
+  "name": "IPEK AI",
+  "url": "https://ipekai.com/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Does it catch thirst traps, or only porn?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Both. Explicit pictures are only part of the sexual content you scroll past. The default level also takes out what is made to pull you in without being explicit: thirst traps, “link in bio” promotion next to sexual wording, and bait headlines. It reads the words of a post, bios, emoji codes and the sites’ own “sensitive” (NSFW) marks, and an AI model on your computer looks at pictures, video previews and moments from the video itself. Three levels: Explicit only: porn and nudity. Suggestive (default): also thirst traps, suggestive ads and bait. Strict: also swimwear, lingerie shops and anything borderline. Raising the level acts at once. Lowering it applies when a page is reloaded: what is already removed stays removed until then, and the popup offers a Reload button."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it work on X, Instagram, Reddit and YouTube?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, in Chrome on a desktop or laptop, not on a phone. On X, Instagram and Facebook it works on the pages you see when you are signed in to them. X (Twitter), Instagram, Facebook, Reddit and TikTok: the whole post goes, promoted posts included. YouTube: thumbnails, Shorts and sponsored videos on search, home and watch pages; in the player, a commercial it catches is hidden and muted. Search engines, Google and Bing included: web results go, and in image search the whole tile goes and the grid closes up. Any other site: pictures and videos are checked, and the “around the web” boxes under news and tabloid articles are taken out."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What happens to suggestive ads?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "From the default level up, they are held to a stricter limit than the rest of the page, and a sponsored box goes as a whole when its words or any of its pictures cross the line. That covers dating, enhancement-pill and AI-girlfriend advertising, and anything sold with swimwear, lingerie, underwear or shapewear pictures or wording, mainstream brands included. Some ordinary clothing promotions go too. Neutral ones stay: this is not an ad blocker."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it just blur them?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. A blurred box still asks to be clicked. Here the post or picture is taken off the page and the page closes up, so there is nothing left to click. “Show what was removed” in the popup outlines what it took out when you want to check its work. The number on its icon counts what went on each page, and the popup keeps an all-time total."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How is it different from SafeSearch or a site blocker?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "SafeSearch cleans up one search engine, and an adult content blocker that only knows addresses stops at the address bar. Neither reaches your feed or the page you are reading. FeedScrub does those jobs as well: more than 47,000 adult sites will not open (you see the goal you wrote at setup, not a lecture), and SafeSearch can be forced on in Settings. Then it goes through the pages you do open."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does anything flash up first?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pictures and video previews stay hidden until checked; on a slower computer that can take a moment. A tab opened in the background is checked before you switch to it. Some background pictures are looked at just after they appear."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it see my browsing?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It reads the pages you open, because that is how it filters them, and it does so on your computer, inside your browser. The words are checked there, and the pictures by a model that is inside the extension. No account, no sign-up. To check a picture, it is fetched once more from the site that already showed it to you, without your cookies. The privacy policy has the details."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why is the download about 100 MB?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Because the model that checks pictures is inside it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I lock it with a password?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, with the optional commitment lock: loosening any setting takes a passphrase held by someone you trust, or a waiting period (say 30 minutes). Tightening is always instant. The lock guards FeedScrub’s own settings; Chrome can still turn any extension off."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What if it gets something wrong?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No filter is perfect. It will miss some things and sometimes take out something harmless, for example fashion, swimwear or fitness photos. Pause a site (15 minutes, 1 hour, until tomorrow), put it on the never-filter list, or switch off a platform in Settings. Settings also has a link for writing to us."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is it free?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Everything in this version is free."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body class="doc-page">
+<a class="fs-skip" href="#content">Skip to content</a>
+<svg class="svg-defs" aria-hidden="true" focusable="false"><filter id="pixelate" x="-4%" y="-10%" width="108%" height="120%"><feFlood x="1" y="1" width="1" height="1"/><feComposite width="3" height="3"/><feTile result="grid"/><feComposite in="SourceGraphic" in2="grid" operator="in"/><feMorphology operator="dilate" radius="1"/></filter></svg>
+<header class="site-head">
+  <a class="brand" href="/" aria-label="IPEKAI Solutions, home"><svg class="brand-mark" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="18" height="18" rx="4.5"/><rect x="14" y="14" width="8" height="8" rx="1.5"/><path d="M14 9V5M18 9V3.5M22 9V5M14 27v4M18 27v5.5M22 27v4M9 14H5M9 18H3.5M9 22H5M27 14h4M27 18h5.5M27 22h4"/></svg><span class="brand-name">IPEKAI <span>Solutions</span></span></a>
+  <nav class="head-links" aria-label="Site"><a href="/#products" aria-current="true">Products</a><a href="/services/">Services</a><a href="/#about">About</a><a href="mailto:info@ipekai.com">Email</a></nav>
+</header>
+<aside class="doc-side" aria-label="On this page">
+  <a class="back" href="/#products"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3 4.5 7l4 4"/></svg>Back</a>
+  <ol class="toc"></ol>
+</aside>
+<main id="content" class="fs page" tabindex="-1">
+
+<header>
+  <h1><span class="sr-only">FeedScrub: </span>Scrub the feed. Stay focused.</h1>
+  <p>In Chrome on your computer, FeedScrub takes out what pulls a man away from his goals: porn, thirst traps, and suggestive posts and ads. It is a porn blocker and NSFW filter, and more than that: adult sites do not open, and in your feeds, your searches and the sites you read, those posts, pictures and ads are taken off the page.</p>
+  <p>The name says what it does: it scrubs your feed. Your mind stays on your work, your family and what you are building.</p>
+  <p>What it is for: a feed you can scroll at your desk or with family in the room, and your attention left where you want it.</p>
+  <div class="fs-actions">
+    <!-- STORE BUTTON (hero): placeholder until the store id is known. Set store_item_id in store/publisher.json and run design/web-page/build.py; this badge then becomes the button "Add FeedScrub to Chrome" to https://chromewebstore.google.com/detail/STORE-ID?utm_source=ipekai.com&utm_medium=website&utm_campaign=feedscrub-hero -->
+    <p class="fs-soon">Coming to the Chrome Web Store</p>
+    <a class="fs-more" href="#how">See how it works</a>
+  </div>
+  <ul class="fs-facts"><li>Free</li><li>No account</li><li>Chrome on a computer</li><li>7 languages</li></ul>
+  <figure class="fs-pic fs-pic--hero">
+    <img src="/feedscrub/img/shot-1.webp" width="1280" height="800" fetchpriority="high" alt="Scrub the feed. Stay focused. FeedScrub’s popup open over a mock social feed with neutral placeholder pictures; the feed has already closed up. The popup shows 14 removed on this page, the level set to Suggestive, and buttons to pause the site.">
+    <figcaption>FeedScrub’s own popup over a stand-in feed with placeholder pictures.</figcaption>
+  </figure>
+</header>
+
+<section id="how" aria-labelledby="how-h">
+  <p class="fs-kicker">How it works</p>
+  <h2 id="how-h">Thirst traps are gone, too</h2>
+  <p>So are suggestive ads. The post is removed and the page closes up behind it.</p>
+  <figure class="fs-pic"><img src="/feedscrub/img/shot-2.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Thirst traps are gone, too. One mock feed twice, side by side: on the left, as the site sends it, a post and a promoted post that FeedScrub takes out are drawn as hatched boxes marked Removed; on the right, as you see it, the same feed has closed up, the next posts have moved up, and the FeedScrub icon in the toolbar counts 2. Neutral placeholder pictures only."></figure>
+  <div class="fs-feature">
+    <h3>Three levels</h3>
+    <ul class="fs-grid"><li><strong>Explicit only</strong><span class="sr-only">: </span><span>porn and nudity</span></li><li class="fs-default"><strong>Suggestive (default)</strong><span class="sr-only">: </span><span>also thirst traps, suggestive ads and bait</span></li><li><strong>Strict</strong><span class="sr-only">: </span><span>also swimwear, lingerie shops and anything borderline</span></li></ul>
+    <p class="fs-note">Raising the level acts at once. Lowering it applies when a page is reloaded: what is already removed stays removed until then, and the popup offers a Reload button.</p>
+  </div>
+</section>
+
+<section id="adult-sites" aria-labelledby="adult-sites-h">
+  <p class="fs-kicker">Adult sites</p>
+  <h2 id="adult-sites-h">Adult sites stop at your goal</h2>
+  <p>More than 47,000 adult sites do not open. You see the line you wrote, not a lecture.</p>
+  <figure class="fs-pic"><img src="/feedscrub/img/shot-3.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Adult sites stop at your goal. The FeedScrub block page shown in place of an adult site: the goal line “Be the man my family can count on.” in large type, a button back to what matters and a button for a new tab. Nothing from the blocked site is on screen."></figure>
+</section>
+
+<section id="where" aria-labelledby="where-h">
+  <p class="fs-kicker">Where it works</p>
+  <h2 id="where-h">Works on the sites you use every day</h2>
+  <p>Whole posts go on X, Instagram, Reddit, YouTube and more. On every other site, pictures and ads are checked.</p>
+  <figure class="fs-pic"><img src="/feedscrub/img/shot-5.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Works on the sites you use every day. The Platforms section of the FeedScrub settings: X, Reddit, YouTube, Instagram, Facebook and TikTok, each with what FeedScrub handles there and its switch on."></figure>
+</section>
+
+<section id="privacy" aria-labelledby="privacy-h">
+  <p class="fs-kicker">Your data</p>
+  <h2 id="privacy-h">Checked on your computer</h2>
+  <p>Words and pictures are checked inside your browser, by a model that comes with FeedScrub. No account, no sign-up.</p>
+  <figure class="fs-pic"><img src="/feedscrub/img/shot-4.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Checked on your computer. A mock article about running routes, and beside it a card drawn for the picture: words are checked here; pictures are checked here, by a model inside the extension; no account, no sign-up."></figure>
+  <div class="fs-feature">
+    <h3>Limited use</h3>
+    <p>What FeedScrub reads on the pages you open is used for one purpose only: to find and remove the content described above, on your computer. This use follows the Chrome Web Store User Data Policy, including its Limited Use requirements.</p>
+  </div>
+  <p><a href="/feedscrub/privacy/">Read the full privacy policy</a></p>
+</section>
+
+<section id="faq" aria-labelledby="faq-h">
+  <p class="fs-kicker">Questions</p>
+  <h2 id="faq-h">Frequently asked questions</h2>
+  <div class="fs-faq">
+<details id="q1"><summary><h3>Does it catch thirst traps, or only porn?</h3></summary><div class="fs-answer"><p>Both. Explicit pictures are only part of the sexual content you scroll past. The default level also takes out what is made to pull you in without being explicit: thirst traps, “link in bio” promotion next to sexual wording, and bait headlines. It reads the words of a post, bios, emoji codes and the sites’ own “sensitive” (NSFW) marks, and an AI model on your computer looks at pictures, video previews and moments from the video itself. Three levels:</p><ul><li>Explicit only: porn and nudity</li><li>Suggestive (default): also thirst traps, suggestive ads and bait</li><li>Strict: also swimwear, lingerie shops and anything borderline</li></ul><p>Raising the level acts at once. Lowering it applies when a page is reloaded: what is already removed stays removed until then, and the popup offers a Reload button.</p></div></details>
+<details id="q2"><summary><h3>Does it work on X, Instagram, Reddit and YouTube?</h3></summary><div class="fs-answer"><p>Yes, in Chrome on a desktop or laptop, not on a phone. On X, Instagram and Facebook it works on the pages you see when you are signed in to them.</p><ul><li>X (Twitter), Instagram, Facebook, Reddit and TikTok: the whole post goes, promoted posts included</li><li>YouTube: thumbnails, Shorts and sponsored videos on search, home and watch pages; in the player, a commercial it catches is hidden and muted</li><li>Search engines, Google and Bing included: web results go, and in image search the whole tile goes and the grid closes up</li><li>Any other site: pictures and videos are checked, and the “around the web” boxes under news and tabloid articles are taken out</li></ul></div></details>
+<details id="q3"><summary><h3>What happens to suggestive ads?</h3></summary><div class="fs-answer"><p>From the default level up, they are held to a stricter limit than the rest of the page, and a sponsored box goes as a whole when its words or any of its pictures cross the line. That covers dating, enhancement-pill and AI-girlfriend advertising, and anything sold with swimwear, lingerie, underwear or shapewear pictures or wording, mainstream brands included. Some ordinary clothing promotions go too. Neutral ones stay: this is not an ad blocker.</p></div></details>
+<details id="q4"><summary><h3>Does it just blur them?</h3></summary><div class="fs-answer"><p>No. A blurred box still asks to be clicked. Here the post or picture is taken off the page and the page closes up, so there is nothing left to click. “Show what was removed” in the popup outlines what it took out when you want to check its work. The number on its icon counts what went on each page, and the popup keeps an all-time total.</p></div></details>
+<details id="q5"><summary><h3>How is it different from SafeSearch or a site blocker?</h3></summary><div class="fs-answer"><p>SafeSearch cleans up one search engine, and an adult content blocker that only knows addresses stops at the address bar. Neither reaches your feed or the page you are reading. FeedScrub does those jobs as well: more than 47,000 adult sites will not open (you see the goal you wrote at setup, not a lecture), and SafeSearch can be forced on in Settings. Then it goes through the pages you do open.</p></div></details>
+<details id="q6"><summary><h3>Does anything flash up first?</h3></summary><div class="fs-answer"><p>Pictures and video previews stay hidden until checked; on a slower computer that can take a moment. A tab opened in the background is checked before you switch to it. Some background pictures are looked at just after they appear.</p></div></details>
+<details id="q7"><summary><h3>Does it see my browsing?</h3></summary><div class="fs-answer"><p>It reads the pages you open, because that is how it filters them, and it does so on your computer, inside your browser. The words are checked there, and the pictures by a model that is inside the extension. No account, no sign-up. To check a picture, it is fetched once more from the site that already showed it to you, without your cookies. The <a href="/feedscrub/privacy/">privacy policy</a> has the details.</p></div></details>
+<details id="q8"><summary><h3>Why is the download about 100 MB?</h3></summary><div class="fs-answer"><p>Because the model that checks pictures is inside it.</p></div></details>
+<details id="q9"><summary><h3>Can I lock it with a password?</h3></summary><div class="fs-answer"><p>Yes, with the optional commitment lock: loosening any setting takes a passphrase held by someone you trust, or a waiting period (say 30 minutes). Tightening is always instant. The lock guards FeedScrub’s own settings; Chrome can still turn any extension off.</p></div></details>
+<details id="q10"><summary><h3>What if it gets something wrong?</h3></summary><div class="fs-answer"><p>No filter is perfect. It will miss some things and sometimes take out something harmless, for example fashion, swimwear or fitness photos. Pause a site (15 minutes, 1 hour, until tomorrow), put it on the never-filter list, or switch off a platform in Settings. Settings also has a link for writing to us.</p></div></details>
+<details id="q11"><summary><h3>Is it free?</h3></summary><div class="fs-answer"><p>Yes. Everything in this version is free.</p></div></details>
+  </div>
+</section>
+
+<section class="fs-end" id="support" aria-labelledby="end-h">
+  <h2 id="end-h">Scrub the feed. Stay focused.</h2>
+  <p>Free. No account. Needs Chrome 120 or later, on a computer.</p>
+  <p>Made for adults who filter their own browser; not a tool for parents, and not religious.</p>
+  <p><a href="mailto:info@ipekai.com">Something wrong? Write to us</a> (info@ipekai.com)</p>
+  <!-- STORE BUTTON (footer): placeholder until the store id is known. Set store_item_id in store/publisher.json and run design/web-page/build.py; this badge then becomes the button "Add FeedScrub to Chrome" to https://chromewebstore.google.com/detail/STORE-ID?utm_source=ipekai.com&utm_medium=website&utm_campaign=feedscrub-footer -->
+  <p class="fs-soon">Coming to the Chrome Web Store</p>
+</section>
+
+</main>
+<footer class="site-foot">
+  <p><a href="/feedscrub/">FeedScrub</a> · <a href="/feedscrub/privacy/">Privacy policy</a> · <a href="/feedscrub/terms/">Terms</a> · <a href="mailto:info@ipekai.com">info@ipekai.com</a></p>
+  <p>Published by IPEK AI. Not affiliated with any site named here. YouTube, Google and Chrome are trademarks of Google LLC. Use of these trademarks is subject to Google Permissions.</p>
+  <p>Made by IPEK AI, which also builds AI agents for businesses: <a href="/services/">AI services</a>.</p>
+  <p>© 2024–2026 IPEK AI</p>
+</footer>
+<nav class="dock" aria-label="Sections">
+  <a class="dock-item" href="/#products" aria-current="true"><span class="dock-icon"><svg viewBox="0 0 50 50" aria-hidden="true"><path d="M4 13.5A3.5 3.5 0 0 1 7.5 10h11.2a3 3 0 0 1 2.1.9l3 3h18.7a3.5 3.5 0 0 1 3.5 3.5V38a3.5 3.5 0 0 1-3.5 3.5h-35A3.5 3.5 0 0 1 4 38z" fill="#8fbcf1"/><rect x="8" y="16" width="34" height="14" rx="2" fill="#fff"/><rect x="10" y="14" width="30" height="10" rx="2" fill="#f4f4f2"/><path class="folder-flap" d="M4 20.5A3.5 3.5 0 0 1 7.5 17h35a3.5 3.5 0 0 1 3.5 3.5V38a3.5 3.5 0 0 1-3.5 3.5h-35A3.5 3.5 0 0 1 4 38z" fill="#b6d6fb"/><path d="M4.6 21h40.8" stroke="#fff" stroke-opacity=".7" class="folder-flap"/></svg></span><span class="dock-label">products</span></a>
+  <a class="dock-item" href="/services/"><span class="dock-icon"><svg viewBox="0 0 50 50" aria-hidden="true"><path d="M18.5 16v-3.2a3.3 3.3 0 0 1 3.3-3.3h6.4a3.3 3.3 0 0 1 3.3 3.3V16" fill="none" stroke="#d9663f" stroke-width="2.6"/><rect x="5" y="15" width="40" height="27" rx="6" fill="#ff8f66"/><path d="M5 25.5h40" stroke="#e8744d" stroke-width="2"/><rect x="5" y="15" width="40" height="10.5" rx="5" fill="#ffa784"/><rect x="21" y="22.5" width="8" height="6.5" rx="1.6" fill="#fff1e8" stroke="#e8744d"/></svg></span><span class="dock-label">services</span></a>
+  <a class="dock-item" href="/#about"><span class="dock-icon"><svg viewBox="0 0 50 50" aria-hidden="true"><rect x="3" y="3" width="44" height="44" rx="12" fill="#fff" stroke="#000" stroke-opacity=".07"/><path d="M16 11l3-2.5 3 2.5 3-2.5 3 2.5 3-2.5 3 2.5V27H16z" fill="#fbfaf5" stroke="#d8d4ca"/><path d="M19.5 15h11M19.5 18.5h11M19.5 22h7" stroke="#a7a399" stroke-width="1.3" stroke-linecap="round"/><rect x="12" y="24" width="26" height="6" rx="3" fill="#2a2d34"/><rect x="8" y="27" width="34" height="14" rx="5" fill="#ebe8e0"/><rect x="15" y="26.6" width="20" height="1.6" rx=".8" fill="#0c0d10"/><circle cx="35.5" cy="34" r="2.4" fill="#ffbf00"/></svg></span><span class="dock-label">about</span></a>
+  <a class="dock-item" href="mailto:info@ipekai.com"><span class="dock-icon"><svg viewBox="0 0 50 50" aria-hidden="true"><rect x="4" y="10" width="42" height="30" rx="5" fill="#fff3d1"/><path d="M7 14.5l18 13.5 18-13.5" fill="none" stroke="#e0ad45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="34" y="14" width="8" height="9.5" rx="1.2" fill="#ff8a65"/><path d="M35.5 16.5h5M35.5 19h5" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/></svg></span><span class="dock-label">contact</span></a>
+</nav>
+</body>
+</html>

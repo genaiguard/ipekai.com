@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&amp;family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+<style>
+body.doc-page{--accent:#0F1E3C}
+.fs{
+  --navy:#0F1E3C; --navy-deep:#0A1530; --navy-tint:#E7EAF1;
+  --accent:var(--navy);
+}
+.fs-skip{position:absolute;left:16px;top:-80px;z-index:200;background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;
+  font:400 13px/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+.fs-skip:focus{top:16px}
+.fs:focus{outline:0}
+.btn svg{width:16px;height:16px;flex:none}
+.page .fs-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin:28px 0 16px}
+.page a.fs-more{font:400 13px/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--label)}
+.page .fs-soon{display:inline-flex;align-items:center;gap:10px;min-height:46px;margin:0;padding:10px 20px 10px 16px;border-radius:999px;
+  background:#fff;border:1px solid rgba(30,26,21,.12);font:500 13px/1.3 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--label)}
+.page .fs-soon::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 3px rgba(255,191,0,.22)}
+.page ul.fs-facts{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;background:none;border:0;border-radius:0}
+.page .fs-facts li{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 11px;border:1px solid rgba(30,26,21,.08);
+  border-radius:999px;background:#fff;font:400 12px/1.2 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--label)}
+.page .fs-facts li::before{content:"";position:static;flex:none;width:7px;height:7px;border-radius:50%;background:var(--navy);
+  box-shadow:0 0 0 3px rgba(15,30,60,.16)}
+.page figure.fs-pic{margin:22px 0 0}
+.page .fs-pic img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 2px 4px rgba(26,26,24,.06),0 16px 36px rgba(10,21,48,.16)}
+.page .fs-pic--hero{margin-top:36px}
+.page .fs-pic figcaption{margin-top:12px;font-size:14px;text-align:center;color:var(--grey)}
+.page .fs-kicker{counter-increment:sec;margin:84px 0 14px;font:500 13px/1.3 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--grey-2)}
+.page .fs-kicker::before{content:counter(sec,decimal-leading-zero);margin-right:14px;color:var(--accent)}
+.page .fs-kicker + h2{margin-top:0;counter-increment:none}
+.page .fs-kicker + h2::before{content:none}
+.fs-feature{margin-top:44px}
+.page .fs-feature h3{margin-top:0}
+.page .fs-note{font-size:15px;line-height:1.55;color:var(--grey)}
+.page ul.fs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto;column-gap:12px;row-gap:0;margin:24px 0 22px;padding:0;background:none;border:0;border-radius:0}
+.page .fs-grid li{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0;margin:0;padding:18px 22px 20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);font-size:15px;line-height:1.6}
+.page .fs-grid li + li{border-top:1px solid var(--line)}
+.page .fs-grid li::before{content:none}
+.page .fs-grid strong{display:block;margin:0 0 10px;font:500 12px/1.4 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--grey)}
+.page .fs-grid li.fs-default{border-color:var(--navy)}
+.page .fs-grid li.fs-default strong{color:var(--navy)}
+@media (max-width:640px){.page ul.fs-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:12px}.page .fs-grid li{grid-row:auto;grid-template-rows:none}}
+.fs-faq{margin:24px 0 0;padding:2px 26px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.fs-faq details + details{border-top:1px solid var(--line-soft)}
+.fs-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 0}
+.fs-faq summary::-webkit-details-marker{display:none}
+.page .fs-faq summary h3{margin:0;font:500 17px/1.4 var(--font-sans);letter-spacing:-.005em}
+.fs-faq summary::after{content:"";flex:none;width:8px;height:8px;border-right:1.5px solid var(--grey);border-bottom:1.5px solid var(--grey);
+  transform:translateY(-25%) rotate(45deg);transition:transform .2s var(--ease-out)}
+.fs-faq details[open] summary::after{transform:translateY(25%) rotate(-135deg)}
+.fs-faq summary:hover h3{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.doc-side .toc a.is-active{font-weight:500}
+.page .fs-faq .fs-answer p{margin:0 0 18px;font-size:16px}
+.page .fs-faq .fs-answer ul{margin:0 0 18px;padding:0;background:none;border:0;border-radius:0}
+.page .fs-faq .fs-answer li{padding:5px 0 5px 22px;font-size:16px}
+.page .fs-faq .fs-answer li + li{border-top:0}
+.page .fs-faq .fs-answer li::before{top:calc(5px + .8em - 3px)}
+.fs-end{margin-top:84px;padding:clamp(26px,5vw,42px);background:var(--navy);border-radius:var(--radius);color:#fff}
+.page .fs-end h2{margin:0 0 12px;color:#fff;counter-increment:none}
+.page .fs-end h2::before{content:none}
+.page .fs-end p{margin:0 0 6px;color:rgba(255,255,255,.9)}
+.page .fs-end a:not(.btn){color:#fff;text-decoration-color:rgba(255,255,255,.5)}
+.page .fs-end .btn{margin-top:22px;background:#fff;color:var(--ink)!important;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.page .fs-end .fs-soon{margin-top:22px;color:var(--ink);border-color:transparent;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.fs-end :focus-visible{outline-color:#fff}
+.page .fs-langs ul{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 22px;padding:0;background:none;border:0;border-radius:0;
+  font:400 12px/1.6 var(--font-mono);letter-spacing:.12em;text-transform:uppercase}
+.page .fs-langs li{padding:0;border:0}
+.page .fs-langs li::before{content:none}
+.page .fs-langs a{color:var(--grey-2);text-decoration:none}
+.page .fs-langs [aria-current]{color:var(--ink)}
+.page .fs-lang-note{font:400 13px/1.5 var(--font-mono);color:var(--grey-2)}
+@media (max-width:720px){
+  .page .fs-kicker{margin-top:64px}
+  .fs-end{margin-top:64px}
+  .fs-faq{padding:2px 18px}
+}
+@media (max-width:480px){
+  .page .fs-actions .btn,.page .fs-actions .fs-soon,.page .fs-end .fs-soon{width:100%;justify-content:center}
+  .page .fs-soon{padding-left:12px;padding-right:12px;font-size:12px;letter-spacing:.06em;text-align:center}
+}
+</style>
+<title>FeedScrub terms of use</title>
+<meta name="description" content="The terms of use of FeedScrub, the Chrome extension by IPEK AI: what it does, no account, provided as is, made for adults.">
+<link rel="canonical" href="https://ipekai.com/feedscrub/terms/">
+<link rel="alternate" hreflang="en" href="https://ipekai.com/feedscrub/terms/">
+<link rel="alternate" hreflang="x-default" href="https://ipekai.com/feedscrub/terms/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ipekai.com">
+<meta property="og:url" content="https://ipekai.com/feedscrub/terms/">
+<meta property="og:title" content="FeedScrub terms of use">
+<meta property="og:description" content="The terms of use of FeedScrub, the Chrome extension by IPEK AI: what it does, no account, provided as is, made for adults.">
+<meta property="og:image" content="https://ipekai.com/og/feedscrub.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Scrub the feed. Stay focused. The FeedScrub popup open over a mock social feed with neutral placeholder pictures: 14 removed on this page.">
+<meta property="og:locale" content="en_US">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FeedScrub terms of use">
+<meta name="twitter:description" content="The terms of use of FeedScrub, the Chrome extension by IPEK AI: what it does, no account, provided as is, made for adults.">
+<meta name="twitter:image" content="https://ipekai.com/og/feedscrub.jpg">
+<meta name="twitter:image:alt" content="Scrub the feed. Stay focused. The FeedScrub popup open over a mock social feed with neutral placeholder pictures: 14 removed on this page.">
+</head>
+<body class="doc-page">
+<a class="fs-skip" href="#content">Skip to content</a>
+<svg class="svg-defs" aria-hidden="true" focusable="false"><filter id="pixelate" x="-4%" y="-10%" width="108%" height="120%"><feFlood x="1" y="1" width="1" height="1"/><feComposite width="3" height="3"/><feTile result="grid"/><feComposite in="SourceGraphic" in2="grid" operator="in"/><feMorphology operator="dilate" radius="1"/></filter></svg>
+<header class="site-head">
+  <a class="brand" href="/" aria-label="IPEKAI Solutions, home"><svg class="brand-mark" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="18" height="18" rx="4.5"/><rect x="14" y="14" width="8" height="8" rx="1.5"/><path d="M14 9V5M18 9V3.5M22 9V5M14 27v4M18 27v5.5M22 27v4M9 14H5M9 18H3.5M9 22H5M27 14h4M27 18h5.5M27 22h4"/></svg><span class="brand-name">IPEKAI <span>Solutions</span></span></a>
+  <nav class="head-links" aria-label="Site"><a href="/#products" aria-current="true">Products</a><a href="/services/">Services</a><a href="/#about">About</a><a href="mailto:info@ipekai.com">Email</a></nav>
+</header>
+<aside class="doc-side" aria-label="On this page">
+  <a class="back" href="/feedscrub/" aria-label="Back to the FeedScrub page"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3 4.5 7l4 4"/></svg>Back</a>
+  <ol class="toc"></ol>
+</aside>
+<main id="content" class="fs page" tabindex="-1">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/feedscrub/">FeedScrub</a> › Terms</nav>
+<article>
+<h1>FeedScrub terms of use</h1>
+<p><em>Last updated: 4 December 2026.</em></p>
+<p>FeedScrub is a browser extension for Chrome on a computer, published by IPEK AI (“we”, “us”). These terms are the rules for using it. By installing or using FeedScrub you accept them. What FeedScrub does with information is in its <a href="/feedscrub/privacy/">privacy policy</a>.</p>
+<h2 id="what-feedscrub-does">What FeedScrub does</h2>
+<p>FeedScrub takes porn, thirst traps, and suggestive posts and ads off the pages you open, and stops a list of adult sites from opening. Words are checked on your computer, inside your browser, and pictures by a model that comes with the extension. How strict it is, which sites it filters and whether it is on are your choices, in its popup and its settings.</p>
+<h2 id="free-no-account">Free, no account</h2>
+<p>Everything in this version is free. FeedScrub has no account and no sign-up.</p>
+<h2 id="made-for-adults">Made for adults</h2>
+<p>FeedScrub is made for adults who choose to filter their own browser. It is not a tool for parents.</p>
+<h2 id="no-promise-to-catch-everything">No promise to catch everything</h2>
+<p>No filter is perfect. FeedScrub will miss some things and will sometimes remove something harmless. It is a help in keeping your attention where you want it, not a guarantee. You can pause it on a site, put a site on the never-filter list, change the level or switch it off.</p>
+<h2 id="provided-as-is">Provided as is</h2>
+<p>FeedScrub is provided “as is” and “as available”, without warranties of any kind, whether express or implied, including any warranty that it is fit for a particular purpose or that it will work without interruption or error. This applies to the extent the law allows.</p>
+<h2 id="liability">Liability</h2>
+<p>To the extent the law allows, IPEK AI is not liable for any indirect, incidental, special or consequential damage, or for any loss of data, profit or opportunity, that comes from using FeedScrub or from not being able to use it, including from content it removed or did not remove. Nothing in these terms limits any liability that cannot be limited by law.</p>
+<h2 id="using-feedscrub">Using FeedScrub</h2>
+<p>You may use FeedScrub for your own browsing. Do not sell it, and do not pass on changed copies of it under the name FeedScrub.</p>
+<h2 id="other-sites">Other sites</h2>
+<p>FeedScrub works on websites run by others. Their content and their terms are their own. FeedScrub is not affiliated with, endorsed by, or sponsored by any site it works on.</p>
+<h2 id="names-and-trademarks">Names and trademarks</h2>
+<p>FeedScrub and its icon belong to IPEK AI. YouTube, Google and Chrome are trademarks of Google LLC. Use of these trademarks is subject to Google Permissions. Other names are trademarks of their owners and are used only to say where FeedScrub works.</p>
+<h2 id="stopping">Stopping</h2>
+<p>You can stop using FeedScrub at any time by removing it from Chrome. Removing it deletes what it keeps in your browser.</p>
+<h2 id="changes-to-these-terms">Changes to these terms</h2>
+<p>If these terms change, the new version is published on this page with a new date.</p>
+<h2 id="contact">Contact</h2>
+<p>IPEK AI, <a href="mailto:info@ipekai.com">info@ipekai.com</a></p>
+</article>
+</main>
+<footer class="site-foot">
+  <p><a href="/feedscrub/">FeedScrub</a> · <a href="/feedscrub/privacy/">Privacy policy</a> · <a href="/feedscrub/terms/">Terms</a> · <a href="mailto:info@ipekai.com">info@ipekai.com</a></p>
+  <p>Published by IPEK AI. Not affiliated with any site named here. YouTube, Google and Chrome are trademarks of Google LLC. Use of these trademarks is subject to Google Permissions.</p>
+  <p>Made by IPEK AI, which also builds AI agents for businesses: <a href="/services/">AI services</a>.</p>
+  <p>© 2024–2026 IPEK AI</p>
+</footer>
+<nav class="dock" aria-label="Sections">
+  <a class="dock-item" href="/#products" aria-current="true"><span class="dock-icon"><svg viewBox="0 0 50 50" aria-hidden="true"><path d="M4 13.5A3.5 3.5 0 0 1 7.5 10h11.2a3 3 0 0 1 2.1.9l3 3h18.7a3.5 3.5 0 0 1 3.5 3.5V38a3.5 3.5 0 0 1-3.5 3.5h-35A3.5 3.5 0 0 1 4 38z" fill="#8fbcf1"/><rect x="8" y="16" width="34" height="14" rx="2" fill="#fff"/><rect x="10" y="14" width="30" height="10" rx="2" fill="#f4f4f2"/><path class="folder-flap" d="M4 20.5A3.5 3.5 0 0 1 7.5 17h35a3.5 3.5 0 0 1 3.5 3.5V38a3.5 3.5 0 0 1-3.5 3.5h-35A3.5 3.5 0 0 1 4 38z" fill="#b6d6fb"/><path d="M4.6 21h40.8" stroke="#fff" stroke-opacity=".7" class="folder-flap"/></svg></span><span class="dock-label">products</span></a>
+  <a class="dock-item" href="/services/"><span class="dock-icon"><svg viewBox="0 0 50 50" aria-hidden="true"><path d="M18.5 16v-3.2a3.3 3.3 0 0 1 3.3-3.3h6.4a3.3 3.3 0 0 1 3.3 3.3V16" fill="none" stroke="#d9663f" stroke-width="2.6"/><rect x="5" y="15" width="40" height="27" rx="6" fill="#ff8f66"/><path d="M5 25.5h40" stroke="#e8744d" stroke-width="2"/><rect x="5" y="15" width="40" height="10.5" rx="5" fill="#ffa784"/><rect x="21" y="22.5" width="8" height="6.5" rx="1.6" fill="#fff1e8" stroke="#e8744d"/></svg></span><span class="dock-label">services</span></a>
+  <a class="dock-item" href="/#about"><span class="dock-icon"><svg viewBox="0 0 50 50" aria-hidden="true"><rect x="3" y="3" width="44" height="44" rx="12" fill="#fff" stroke="#000" stroke-opacity=".07"/><path d="M16 11l3-2.5 3 2.5 3-2.5 3 2.5 3-2.5 3 2.5V27H16z" fill="#fbfaf5" stroke="#d8d4ca"/><path d="M19.5 15h11M19.5 18.5h11M19.5 22h7" stroke="#a7a399" stroke-width="1.3" stroke-linecap="round"/><rect x="12" y="24" width="26" height="6" rx="3" fill="#2a2d34"/><rect x="8" y="27" width="34" height="14" rx="5" fill="#ebe8e0"/><rect x="15" y="26.6" width="20" height="1.6" rx=".8" fill="#0c0d10"/><circle cx="35.5" cy="34" r="2.4" fill="#ffbf00"/></svg></span><span class="dock-label">about</span></a>
+  <a class="dock-item" href="mailto:info@ipekai.com"><span class="dock-icon"><svg viewBox="0 0 50 50" aria-hidden="true"><rect x="4" y="10" width="42" height="30" rx="5" fill="#fff3d1"/><path d="M7 14.5l18 13.5 18-13.5" fill="none" stroke="#e0ad45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="34" y="14" width="8" height="9.5" rx="1.2" fill="#ff8a65"/><path d="M35.5 16.5h5M35.5 19h5" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/></svg></span><span class="dock-label">contact</span></a>
+</nav>
+</body>
+</html>
