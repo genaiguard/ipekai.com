@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>IPEKAI Solutions: AI Products and AI Implementation Services</title>
     <meta name="description" content="We build and run our own AI products, from WebMonitor to Telltag, and AI agents for small and mid-sized teams: a working demo in 1–2 weeks, live in 4–12 weeks.">
-    <meta name="keywords" content="AI implementation services, AI agents, managed AI services, AI readiness assessment, TagLogger, WebMonitor, Telltag, PaidOrNot, CleanLot, StoryInColor">
+    <meta name="keywords" content="AI implementation services, AI agents, managed AI services, AI readiness assessment, TagLogger, WebMonitor, Telltag, PaidOrNot, CleanLot, FeedScrub, StoryInColor">
     <meta name="author" content="IPEK AI">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://ipekai.com/">
@@ -81,6 +81,14 @@
             "name": "CleanLot",
             "description": "A free Chrome extension that hides sponsored listings, promoted listings and ads on autotrader.com.",
             "url": "https://ipekai.com/cleanlot/",
+            "applicationCategory": "BrowserApplication",
+            "operatingSystem": "Chrome"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "FeedScrub",
+            "description": "In Chrome on your computer, FeedScrub takes out what pulls a man away from his goals: porn, thirst traps, and suggestive posts and ads.",
+            "url": "https://ipekai.com/feedscrub/",
             "applicationCategory": "BrowserApplication",
             "operatingSystem": "Chrome"
           },
@@ -754,6 +762,32 @@
                         </div>
                     </article>
 
+                    <!-- FeedScrub -->
+                    <article class="work">
+                        <a class="work-preview" href="/feedscrub/" tabindex="-1">
+                            <span class="shot"><span class="shot-bar"><i></i><i></i><i></i><span>ipekai.com/feedscrub</span></span>
+                            <img src="/feedscrub/img/feedscrub-card.webp" width="1280" height="800" alt="FeedScrub - Scrub the feed. Stay focused. FeedScrub's popup over a mock feed with placeholder pictures: 14 removed on this page" loading="lazy"></span>
+                        </a>
+                        <div class="work-body">
+                            <div class="work-head">
+                                <h3 class="work-title"><a href="/feedscrub/">FeedScrub</a></h3>
+                                <span class="pill pill--soon"><i></i>Coming soon</span>
+                            </div>
+                            <p class="work-desc">Scrub the feed. Stay focused. In Chrome on your computer, FeedScrub takes out what pulls a man away from his goals: porn, thirst traps, and suggestive posts and ads.</p>
+                            <details class="note feat">
+                                <summary>features.txt</summary>
+                                <ul>
+                                    <li>Takes porn and thirst traps off the page</li>
+                                    <li>Suggestive posts and ads go too</li>
+                                    <li>More than 47,000 adult sites do not open</li>
+                                    <li>Words and pictures checked on your computer</li>
+                                    <li>Free, no account, no sign-up</li>
+                                </ul>
+                            </details>
+                            <div class="work-links"><a href="/feedscrub/">Learn more →</a></div>
+                        </div>
+                    </article>
+
                     <!-- Services: your workflow, built the way we build our products -->
                     <article class="work work--wide work--svc">
                         <a class="work-preview" href="/services/" tabindex="-1">
@@ -834,7 +868,7 @@
                     <div class="notes">
                         <div class="note">
                             <p class="note-name">products.txt</p>
-                            <p><a href="https://www.taglogger.com" target="_blank" rel="noopener">TagLogger</a>, <a href="https://www.webmonitor.fyi" target="_blank" rel="noopener">WebMonitor</a>, <a href="/telltag/">Telltag</a>, <a href="/paidornot/">PaidOrNot</a>, <a href="/cleanlot/">CleanLot</a>, <a href="https://www.storyincolor.com" target="_blank" rel="noopener">StoryInColor</a>.</p>
+                            <p><a href="https://www.taglogger.com" target="_blank" rel="noopener">TagLogger</a>, <a href="https://www.webmonitor.fyi" target="_blank" rel="noopener">WebMonitor</a>, <a href="/telltag/">Telltag</a>, <a href="/paidornot/">PaidOrNot</a>, <a href="/cleanlot/">CleanLot</a>, <a href="/feedscrub/">FeedScrub</a>, <a href="https://www.storyincolor.com" target="_blank" rel="noopener">StoryInColor</a>.</p>
                         </div>
                         <div class="note">
                             <p class="note-name">services.txt</p>
@@ -909,8 +943,8 @@
         var RECEIPTS = [
             { handle: '@ipekai', href: '#about', go: 'about', intro: true, title: 'IPEKAI',
               text: 'AI-powered products and digital solutions.',
-              items: [['TagLogger', 'LIVE'], ['WebMonitor', 'LIVE'], ['Telltag', 'LIVE'], ['PaidOrNot', 'LIVE'], ['CleanLot', 'LIVE'], ['StoryInColor', 'LIVE']],
-              total: '6 PRODUCTS', foot: 'EST. 2024 · TAP TO PRINT' },
+              items: [['TagLogger', 'LIVE'], ['WebMonitor', 'LIVE'], ['Telltag', 'LIVE'], ['PaidOrNot', 'LIVE'], ['CleanLot', 'LIVE'], ['FeedScrub', 'COMING SOON'], ['StoryInColor', 'LIVE']],
+              total: '7 PRODUCTS', foot: 'EST. 2024 · TAP TO PRINT' },
             { handle: '@services', href: '/services/', title: 'AI services',
               text: 'AI that works in weeks. And we run it.',
               rows: [['Assess', '1–2 weeks'], ['Build', '4–12 weeks'], ['Operate', 'Monthly']] },
@@ -929,6 +963,9 @@
             { handle: '@cleanlot', href: '/cleanlot/', title: 'CleanLot',
               text: 'Your sort order is the order you see.',
               rows: [['Status', 'LIVE'], ['Price', 'Free'], ['Blocks', '130+ domains']] },
+            { handle: '@feedscrub', href: '/feedscrub/', title: 'FeedScrub',
+              text: 'Scrub the feed. Stay focused.',
+              rows: [['Status', 'COMING SOON'], ['Price', 'Free'], ['Languages', '7']] },
             { handle: '@storyincolor', href: 'https://www.storyincolor.com', title: 'StoryInColor',
               text: 'Upload a single photo and receive a magazine-quality editorial reading.',
               rows: [['Status', 'LIVE'], ['Web', 'storyincolor.com'], ['Readings', '11']] }
