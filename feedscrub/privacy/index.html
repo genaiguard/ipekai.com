@@ -140,13 +140,13 @@ body.doc-page{--accent:#0F1E3C}
 <li>blocks requests to a list of adult sites, adult ad networks and "recommended content" ad widgets, using Chrome's built-in content-blocking system with lists that are inside the extension;</li>
 <li>if you switch it on, adds the "safe search" setting to your searches on the major search engines.</li>
 </ul>
-<p>To check a picture, FeedScrub downloads it a second time, straight from the website that hosts it, without your cookies. A video clip that the page itself does not allow to be inspected is checked the same way: FeedScrub loads the part being shown a second time from the site that serves it. These requests go only to the site the picture or clip already came from. FeedScrub makes no other requests, and it does not load code from the internet.</p>
+<p>To check a picture, FeedScrub downloads it itself, straight from the address the page gives for it, without your cookies. For most pictures that is a second download. A picture the page has not loaded yet is fetched by FeedScrub first, and on some search pages a small picture is fetched in a larger size from the same server. A video clip that the page itself does not allow to be inspected is checked the same way: FeedScrub loads the stretch being played, and the one after it, from the site that serves it. These requests go only to the servers the page itself names for its pictures and clips. FeedScrub makes no other requests, and it does not load code from the internet.</p>
 <h2 id="what-is-kept-on-your-computer">What is kept on your computer</h2>
 <p>FeedScrub keeps the following in your browser's own extension storage:</p>
 <ul>
 <li><strong>Your settings</strong>: strictness level, which shields are on, sites you chose never to filter, sites you paused, the optional commitment lock (a passphrase is stored only as a salted hash), the goal line you may have typed for the block page, and the date FeedScrub was installed. These are stored locally and are not synced to your Google account.</li>
-<li><strong>Counters</strong>: how many items were removed, in total and per day (last 45 days); these hold numbers only, no page addresses. For each open tab FeedScrub also keeps the count for that tab with the name of the site in it, until you close the browser.</li>
-<li><strong>A verdict cache</strong>: so that a picture is checked only once, FeedScrub remembers the result for up to 30 days. It stores a one-way hash of the picture's address with two scores. The address itself and the picture are not stored.</li>
+<li><strong>Counters</strong>: how many items were removed, in total and per day, and how many times per day the block page stopped an adult site (kept for the last 45 days on which there was something to count); these hold numbers only, no page addresses. For each open tab FeedScrub also keeps the count for that tab with the name of the site in it, until you close the tab or the browser.</li>
+<li><strong>A verdict cache</strong>: so that a picture is checked only once, FeedScrub remembers the result for about 30 days; older entries are deleted the next time FeedScrub starts. It stores a one-way hash of the picture's address with its scores and the time of the check. FeedScrub does not store the address itself or the picture. Like any picture your browser loads, the downloaded copy may stay in Chrome's own cache.</li>
 </ul>
 <p>Removing the extension deletes all of it. The counters can be reset on the settings page.</p>
 <h2 id="permissions-and-why-they-are-needed">Permissions and why they are needed</h2>
@@ -160,7 +160,7 @@ body.doc-page{--accent:#0F1E3C}
 <h2 id="children">Children</h2>
 <p>FeedScrub is made for adults. It is not a tool for parents and makes no promise to block everything.</p>
 <h2 id="other-parties">Other parties</h2>
-<p>FeedScrub does not sell information and does not pass information about you or your browsing to anyone. It is not affiliated with, endorsed by, or sponsored by X, Reddit, YouTube, Google, Instagram, Facebook, Meta, TikTok or any other site it works on; their names are used only to describe where the extension works.</p>
+<p>FeedScrub does not sell information and does not pass information about you or your browsing to anyone. A website you have open can notice that FeedScrub is at work on its own page, for example that one of its pictures was hidden or fetched again. FeedScrub is not affiliated with, endorsed by, or sponsored by X, Reddit, YouTube, Google, Instagram, Facebook, Meta, TikTok or any other site it works on; their names are used only to describe where the extension works.</p>
 <h2 id="limited-use">Limited use</h2>
 <p>What FeedScrub reads on the pages you open is used for one purpose only: to find and remove the content described above, on your computer. This use follows the Chrome Web Store User Data Policy, including its Limited Use requirements.</p>
 <h2 id="changes-to-this-policy">Changes to this policy</h2>
