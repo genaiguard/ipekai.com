@@ -48,6 +48,8 @@ body.doc-page{--accent:#0F1E3C}
 .page .fs-grid strong{display:block;margin:0 0 10px;font:500 12px/1.4 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--grey)}
 .page .fs-grid li.fs-default{border-color:var(--navy)}
 .page .fs-grid li.fs-default strong{color:var(--navy)}
+.page ul.fs-grid--more{grid-template-rows:none;grid-auto-rows:auto;row-gap:12px;margin-bottom:30px}
+.page .fs-feature h3 + ul.fs-grid--more{margin-top:14px}
 @media (max-width:640px){.page ul.fs-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:12px}.page .fs-grid li{grid-row:auto;grid-template-rows:none}}
 .fs-faq{margin:24px 0 0;padding:2px 26px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
 .fs-faq details + details{border-top:1px solid var(--line-soft)}
@@ -127,16 +129,16 @@ body.doc-page{--accent:#0F1E3C}
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/feedscrub/">FeedScrub</a> › Privacy policy</nav>
 <article>
 <h1>FeedScrub Privacy Policy</h1>
-<p><em>Last updated: 4 December 2026. This policy describes FeedScrub 1.2.0.</em></p>
-<p>FeedScrub is a browser extension for Chrome on a computer. It removes pornographic and sexualized content from the pages you open. This policy says what FeedScrub does with information. In short: the pages you open are checked on your computer, inside your browser, and FeedScrub does not send them to us. "We" and "us" mean IPEK AI, the publisher.</p>
+<p><em>Last updated: 19 December 2026. This policy describes FeedScrub 1.3.0.</em></p>
+<p>FeedScrub is a browser extension for Chrome on a computer. It removes from the pages you open the kinds of content you choose: pornographic and sexualized content, and, on six social sites, further kinds you can switch on and off, such as scam replies, engagement bait, clickbait or political posts. This policy says what FeedScrub does with information. In short: the pages you open are checked on your computer, inside your browser, and FeedScrub does not send them to us. "We" and "us" mean IPEK AI, the publisher.</p>
 <h2 id="what-feedscrub-sends-to-us">What FeedScrub sends to us</h2>
 <p>Nothing. FeedScrub does not send us the addresses or the content of the pages you open, your searches, pictures, what it removed, or your settings. It has no account and no sign-up, and it makes no request to a server of ours.</p>
 <h2 id="how-it-works-on-the-page">How it works on the page</h2>
 <p>FeedScrub runs on the pages you open so that it can filter them. On those pages it:</p>
 <ul>
-<li>checks the text of posts, headlines, ads and search results against word patterns that are inside the extension;</li>
+<li>checks the text of posts, replies, comments, headlines, video titles, ads and search results against word patterns that are inside the extension: on every page for sexual content, and on X, Reddit, YouTube, Instagram, Facebook and TikTok also for the kinds you have switched on there (scam and spam replies, engagement bait, clickbait, politics, gambling and crypto promotion) and for the words and names you added yourself. To find the same reply posted under several posts, it compares the replies on the open page with each other, in the tab's memory, without storing them;</li>
 <li>checks pictures and video frames with an image model that is inside the extension and runs on your own computer (in your browser, using WebGPU or WebAssembly);</li>
-<li>hides the items it finds, using style rules in your browser;</li>
+<li>hides the items it finds, using style rules in your browser; on those six sites this includes, if you switch them on, the recommendations and short-video shelves the site adds to the page;</li>
 <li>blocks requests to a list of adult sites, adult ad networks and "recommended content" ad widgets, using Chrome's built-in content-blocking system with lists that are inside the extension;</li>
 <li>if you switch it on, adds the "safe search" setting to your searches on the major search engines.</li>
 </ul>
@@ -144,14 +146,15 @@ body.doc-page{--accent:#0F1E3C}
 <h2 id="what-is-kept-on-your-computer">What is kept on your computer</h2>
 <p>FeedScrub keeps the following in your browser's own extension storage:</p>
 <ul>
-<li><strong>Your settings</strong>: strictness level, which shields are on, sites you chose never to filter, sites you paused, the optional commitment lock (a passphrase is stored only as a salted hash), the goal line you may have typed for the block page, and the date FeedScrub was installed. These are stored locally and are not synced to your Google account.</li>
+<li><strong>Your settings</strong>: strictness level, which shields are on, which of the other switches are on, the words and names you added to your own list, sites you chose never to filter, sites you paused, the optional commitment lock (a passphrase is stored only as a salted hash), the goal line you may have typed for the block page, and the date FeedScrub was installed. These are stored locally and are not synced to your Google account.</li>
 <li><strong>Counters</strong>: how many items were removed, in total and per day, and how many times per day the block page stopped an adult site (kept for the last 45 days on which there was something to count); these hold numbers only, no page addresses. For each open tab FeedScrub also keeps the count for that tab with the name of the site in it, until you close the tab or the browser.</li>
+<li><strong>Counts per switch</strong>: of the items removed, how many each of the other switches took, in total and, for each open tab, until you close the tab or the browser. These are numbers only.</li>
 <li><strong>A verdict cache</strong>: so that a picture is checked only once, FeedScrub remembers the result for about 30 days; older entries are deleted the next time FeedScrub starts. It stores a one-way hash of the picture's address with its scores and the time of the check. FeedScrub does not store the address itself or the picture. Like any picture your browser loads, the downloaded copy may stay in Chrome's own cache.</li>
 </ul>
 <p>Removing the extension deletes all of it. The counters can be reset on the settings page.</p>
 <h2 id="permissions-and-why-they-are-needed">Permissions and why they are needed</h2>
 <ul>
-<li><strong>Read and change data on all websites</strong>: sexualized content can appear on any page, so the filter has to run on any page. This access is used only to find and hide such content, and to download pictures (and video clips a page does not let it inspect) for the check on your computer described above.</li>
+<li><strong>Read and change data on all websites</strong>: the content FeedScrub removes can appear on any page, so the filter has to run on any page. This access is used only to find and hide the content you have chosen to remove (on six social sites this includes reading the text of posts, replies, comments and titles), and to download pictures (and video clips a page does not let it inspect) for the check on your computer described above.</li>
 <li><strong>Block content (declarativeNetRequest)</strong>: to block adult sites, adult ad networks and recommendation ad widgets, and to apply safe search if you enable it.</li>
 <li><strong>Storage</strong>: to keep your settings, counters and the verdict cache on your device.</li>
 <li><strong>Offscreen document</strong>: to run the image model once for the whole browser, instead of once in every tab.</li>
